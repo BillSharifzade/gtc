@@ -1,0 +1,2104 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green Train Center — концепт нового сайта</title>
+<meta name="description" content="Интерактивный концепт нового сайта и админ-панели учебного центра Green Train Center.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 800' fill='none' stroke='%2321a80c' stroke-width='64'%3E%3Cpath d='M550 148V72Q550 20 498 20H72Q20 20 20 72V498Q20 550 72 550H415'/%3E%3Cpath d='M680 400V305Q680 250 625 250H210Q155 250 155 305V725Q155 780 210 780H625Q680 780 680 725V640'/%3E%3Cpath d='M215 393H597M415 425V695'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<script>try{var t=JSON.parse(localStorage.getItem('gtc-concept-v1')||'{}');if(t.ui&&t.ui.theme)document.documentElement.dataset.theme=t.ui.theme}catch(e){}</script>
+<style>
+/* ============ Tokens ============ */
+:root{
+  --bg:#fff;--bg-2:#fafafa;--bg-3:#f2f2f2;--fg:#0a0a0a;--fg-2:#4a4a4a;--muted:#6e6e6e;--line:#ebebeb;--line-2:#dcdcdc;
+  --accent:#167a07;--accent-hover:#0f6205;--on-accent:#fff;--brand:#21a80c;--accent-soft:#edf7eb;--accent-line:#c9e8c3;
+  --warn:#975000;--warn-soft:#fff3dc;--danger:#c4271b;--danger-soft:#fdeceb;--info:#0b5bc0;--info-soft:#eaf2fd;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px -6px rgba(0,0,0,.08);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.04),0 24px 56px -20px rgba(0,0,0,.22);
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#000;--bg-2:#0a0a0a;--bg-3:#171717;--fg:#ededed;--fg-2:#a6a6a6;--muted:#8c8c8c;--line:#1f1f1f;--line-2:#2e2e2e;
+  --accent:#2fbf18;--accent-hover:#46d12e;--on-accent:#041c00;--brand:#2fbf18;--accent-soft:rgba(47,191,24,.12);--accent-line:rgba(47,191,24,.32);
+  --warn:#f5a524;--warn-soft:rgba(245,165,36,.13);--danger:#ff6b6b;--danger-soft:rgba(255,107,107,.13);--info:#5aa9ff;--info-soft:rgba(90,169,255,.13);
+  --shadow:0 0 0 1px rgba(255,255,255,.02),0 4px 14px -6px rgba(0,0,0,.6);
+  --shadow-lg:0 0 0 1px rgba(255,255,255,.04),0 24px 56px -16px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+
+/* ============ Base ============ */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px;background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0}legend{padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+svg{display:block}
+i{font-style:normal}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#main:focus,#amain:focus,[autofocus]:focus{outline:none}
+::selection{background:color-mix(in srgb,var(--brand) 28%,transparent)}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.label{font:500 12px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mono{font-family:var(--mono)}
+.link{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;padding:10px 14px;border-radius:8px;background:var(--fg);color:var(--bg)}
+.skip:focus{left:8px}
+kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:5px;background:var(--bg);font:500 11px/1 var(--mono);color:var(--muted);white-space:nowrap}
+
+/* ============ Controls ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,opacity .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}.btn-primary:hover{background:var(--accent-hover)}
+.btn-dark{background:var(--fg);color:var(--bg)}.btn-dark:hover{opacity:.86}
+.btn-secondary{background:var(--bg);border-color:var(--line-2);color:var(--fg)}.btn-secondary:hover{background:var(--bg-3)}
+.btn-ghost{color:var(--fg-2)}.btn-ghost:hover{background:var(--bg-3);color:var(--fg)}
+.btn-danger{color:var(--danger)}.btn-danger:hover{background:var(--danger-soft);color:var(--danger)}
+.btn-lg{height:48px;padding:0 22px;font-size:15px;border-radius:10px}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:7px}
+.btn-icon{width:36px;height:36px;padding:0}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn .i{width:15px;height:15px}
+
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;background:var(--bg-3);color:var(--fg-2);font-size:12.5px;font-weight:500;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.pill--plain::before{display:none}
+.pill--open,.pill--enrolled,.pill--on{background:var(--accent-soft);color:var(--accent)}
+.pill--few,.pill--work{background:var(--warn-soft);color:var(--warn)}
+.pill--full,.pill--declined{background:var(--danger-soft);color:var(--danger)}
+.pill--new{background:var(--info-soft);color:var(--info)}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid var(--line-2);border-radius:999px;font-size:13px;font-weight:500;color:var(--fg-2);white-space:nowrap}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;font-weight:500;color:var(--fg-2);background:var(--bg);white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 30%,transparent)}
+.chip[aria-pressed=true],.chip[aria-current]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg-2)}
+.seg--block{display:flex}.seg--block>*{flex:1}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex}
+.seg label span,.seg>button{display:flex;flex:1;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:7px;font-size:14px;font-weight:500;color:var(--fg-2);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.seg label span:hover,.seg>button:hover{color:var(--fg)}
+.seg input:checked+span,.seg>button[aria-checked=true]{background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--line-2),0 1px 2px rgba(0,0,0,.06)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+
+.switch{position:relative;width:38px;height:22px;flex:none;border-radius:999px;background:var(--line-2);transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s var(--ease)}
+.switch[aria-checked=true]{background:var(--accent)}
+.switch[aria-checked=true]::after{transform:translateX(16px)}
+
+.field{display:grid;gap:6px;align-content:start}
+.flabel,.field>label{font-size:13.5px;font-weight:500}
+.opt{font-weight:400;color:var(--muted)}
+.input,.select,.textarea{width:100%;height:40px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);font-size:15px;transition:border-color .15s,box-shadow .15s}
+.textarea{height:auto;min-height:88px;padding:10px 12px;line-height:1.5;resize:vertical}
+.select{appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+.input:hover,.select:hover,.textarea:hover{border-color:color-mix(in srgb,var(--fg) 28%,transparent)}
+.input:focus,.select:focus,.textarea:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 3px color-mix(in srgb,var(--fg) 10%,transparent)}
+.input[aria-invalid=true],.textarea[aria-invalid=true]{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+.input::placeholder,.textarea::placeholder{color:color-mix(in srgb,var(--muted) 80%,transparent)}
+.hint{font-size:12.5px;line-height:1.45;color:var(--muted)}
+.err{font-size:12.5px;color:var(--danger)}
+.search{position:relative;display:block;flex:1;min-width:0}
+.search .i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search .input{padding-left:36px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ro{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:8px;background:var(--bg-3);font:500 14px var(--mono);color:var(--fg-2)}
+
+/* ============ Site header ============ */
+.hdr{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px)}
+.hdr__in{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.02em;white-space:nowrap}
+.brand__mark{width:24px;height:28px;color:var(--brand)}
+.nav{display:flex;gap:2px}
+.nav a{padding:7px 10px;border-radius:7px;font-size:14px;color:var(--fg-2);transition:color .15s,background .15s}
+.nav a:hover{color:var(--fg);background:var(--bg-3)}
+.nav a[aria-current=page]{color:var(--fg);font-weight:500}
+.hdr__end{display:flex;align-items:center;gap:8px;margin-left:auto}
+.kbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 11px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg-2);font-size:13.5px;color:var(--muted);transition:border-color .15s,color .15s}
+.kbtn:hover{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 28%,transparent)}
+.kbtn span{min-width:96px}
+.lang{height:36px;padding:0 10px;border-radius:8px;font:500 13px var(--mono);color:var(--fg-2)}
+.lang:hover{background:var(--bg-3);color:var(--fg)}
+.hdr__menu{display:none}
+.mnav{border-top:1px solid var(--line);background:var(--bg)}
+.mnav nav{display:grid;padding:8px 0 20px}
+.mnav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:500;letter-spacing:-.02em}
+.mnav .btn{margin-top:16px}
+
+/* ============ Hero + departures board ============ */
+.hero{position:relative;overflow:hidden;padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.hero__bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 25%,transparent 75%)}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;min-height:30px;padding:5px 13px 5px 10px;border:1px solid var(--line-2);border-radius:16px;line-height:1.35;background:var(--bg);font:500 12px var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--fg-2)}
+.eyebrow i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--brand)}
+.hero__h1{max-width:13.5em;margin-top:22px;font-size:clamp(38px,5.6vw,72px);font-weight:600;line-height:.98;letter-spacing:-.052em;text-wrap:balance}
+.hero__h1 .h1b{display:block;color:var(--muted)}
+.hero__lead{max-width:62ch;margin-top:20px;font-size:clamp(16px,1.5vw,18.5px);line-height:1.55;color:var(--fg-2)}
+.hero__acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.finder{display:flex;align-items:center;gap:12px;width:min(460px,100%);height:48px;padding:0 8px 0 16px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);box-shadow:var(--shadow);font-size:15px;color:var(--muted);transition:border-color .15s}
+.finder:hover{border-color:color-mix(in srgb,var(--fg) 35%,transparent)}
+.finder span{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+.board{margin-top:40px;border:1px solid var(--line-2);border-radius:14px;background:var(--bg);box-shadow:var(--shadow-lg);overflow:hidden}
+.board--flat{margin-top:0;box-shadow:var(--shadow)}
+.board__head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--bg-2);font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-2)}
+.live{display:inline-flex;align-items:center;gap:10px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.board__cols,.brow{display:grid;grid-template-columns:124px 112px minmax(0,1fr) 184px 168px 16px;gap:20px;align-items:center;padding:0 18px}
+.board__cols{height:36px;border-bottom:1px solid var(--line);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.brow{min-height:72px;padding-block:12px;border-bottom:1px solid var(--line);transition:background .12s}
+.board__list li:last-child .brow{border-bottom:0}
+.brow:hover{background:var(--bg-2)}
+.brow__date{display:grid;gap:5px;justify-items:start}
+.brow__date small{font:500 11.5px var(--mono);color:var(--muted)}
+.brow__date small.soon{color:var(--accent)}
+.flaps{display:inline-flex;align-items:center;gap:2px}
+.fl{position:relative;display:inline-grid;place-items:center;width:17px;height:26px;border-radius:4px;background:var(--bg-3);font:600 15px/1 var(--mono);color:var(--fg);overflow:hidden}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--bg);opacity:.85}
+.fl.flip{animation:flip .2s ease-out}
+@keyframes flip{from{transform:perspective(60px) rotateX(-75deg)}to{transform:none}}
+.sep{width:7px;text-align:center;font:600 15px var(--mono);color:var(--muted)}
+.brow__code .fl{width:14px;height:22px;font-size:12.5px;background:transparent;box-shadow:inset 0 0 0 1px var(--line-2)}
+.brow__code .fl::after{background:var(--line-2);opacity:.6}
+.brow__code{overflow:hidden}
+.brow__title{min-width:0}
+.brow__title b,.brow__title small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.brow__title b{font-weight:500;font-size:15.5px;letter-spacing:-.01em}
+.brow__title small,.brow__where small{font-size:13.5px;color:var(--muted)}
+.brow__where{font-size:14.5px;line-height:1.35}
+.brow__where small{display:block}
+.brow__go{color:var(--muted);transition:transform .15s,color .15s}
+.brow:hover .brow__go{transform:translateX(3px);color:var(--fg)}
+.board__foot{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-top:1px solid var(--line);font-size:14px;font-weight:500;color:var(--fg-2);transition:background .15s,color .15s}
+.board__foot:hover{background:var(--bg-2);color:var(--fg)}
+.board__empty{padding:40px 18px;text-align:center;color:var(--muted)}
+
+/* ============ Sections ============ */
+.vstrip{border-bottom:1px solid var(--line)}
+.vstrip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;min-height:88px;padding:20px 0}
+.vstrip ul{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(24px,5vw,60px)}
+.vstrip li{font-size:21px;font-weight:600;letter-spacing:-.035em;color:var(--fg-2)}
+.sec{padding:clamp(64px,9vw,104px) 0;border-bottom:1px solid var(--line)}
+.sec__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:40px}
+.h2{margin-top:12px;max-width:22ch;font-size:clamp(28px,3.6vw,46px);font-weight:600;line-height:1.04;letter-spacing:-.042em;text-wrap:balance}
+.sub{max-width:54ch;margin-top:16px;font-size:17px;color:var(--fg-2)}
+
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--line);border-radius:14px;background:var(--line);overflow:hidden}
+.dir{display:flex;flex-direction:column;gap:14px;min-height:256px;padding:28px;background:var(--bg);transition:background .15s}
+a.dir:hover{background:var(--bg-2)}
+.dir__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dir__name{font-size:25px;font-weight:600;letter-spacing:-.04em}
+.dir p{font-size:15px;color:var(--fg-2)}
+.dir__codes{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.dir__codes code{padding:3px 7px;border:1px solid var(--line-2);border-radius:6px;font:500 12px var(--mono);color:var(--fg-2)}
+.dir__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px dashed var(--line-2);font-size:13.5px;color:var(--muted)}
+.dir__foot .i{transition:transform .15s,color .15s}
+a.dir:hover .dir__foot .i{transform:translate(2px,-2px);color:var(--fg)}
+.dir--ask{background:var(--bg-2)}
+.dir--ask .btn{margin-top:auto;align-self:flex-start}
+
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.steps::before{content:"";position:absolute;top:16px;left:16px;right:16px;height:1px;background:repeating-linear-gradient(90deg,var(--line-2) 0 6px,transparent 6px 12px)}
+.step__dot{position:relative;display:grid;place-items:center;width:33px;height:33px;border:1px solid var(--line-2);border-radius:50%;background:var(--bg);font:600 13px var(--mono)}
+.step:first-child .step__dot{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.step h3{margin-top:22px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.step p{margin-top:8px;font-size:15px;color:var(--fg-2)}
+
+.corp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,6vw,80px);align-items:start}
+.checks{margin:28px 0 32px;border-top:1px solid var(--line)}
+.checks li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.checks .i{margin-top:3px;color:var(--accent)}
+.checks b{display:block;font-weight:500}
+.checks span span{display:block;margin-top:2px;font-size:15px;color:var(--fg-2)}
+.trusted{margin-top:40px}
+.trusted ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.trusted li{padding:7px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:500;color:var(--fg-2)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.quote{display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.quote blockquote{font-size:16.5px;line-height:1.5;letter-spacing:-.012em}
+.quote blockquote::before{content:"“";display:block;height:28px;font-size:44px;line-height:1;color:var(--brand)}
+.quote figcaption{display:grid;gap:3px;margin-top:auto;font-size:13.5px;color:var(--muted)}
+.quote figcaption b{font-size:14.5px;font-weight:500;color:var(--fg)}
+.quote .tag{justify-self:start;margin-top:10px;height:24px;font-size:12px}
+
+.vue{background:var(--fg);color:var(--bg)}
+.vue__in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,6vw,80px);align-items:center;padding:clamp(64px,8vw,96px) 0}
+.vue .label{color:color-mix(in srgb,var(--bg) 62%,var(--fg))}
+.vue p.sub{color:color-mix(in srgb,var(--bg) 78%,var(--fg))}
+.vue .btn{margin-top:32px;background:var(--bg);color:var(--fg)}
+.vue .btn:hover{opacity:.88}
+.vue__list{border-top:1px solid color-mix(in srgb,var(--bg) 20%,var(--fg))}
+.vue__list li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 20%,var(--fg))}
+.vue__list b{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.vue__list span{font:500 13px var(--mono);color:color-mix(in srgb,var(--bg) 62%,var(--fg));text-align:right}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,80px);align-items:start}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);border-radius:14px;background:var(--line);overflow:hidden}
+.stats li{padding:28px;background:var(--bg)}
+.stats b{display:block;font-size:clamp(34px,4vw,48px);font-weight:600;line-height:1;letter-spacing:-.05em}
+.stats span{display:block;margin-top:10px;font-size:14.5px;color:var(--fg-2)}
+
+.offices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.office{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-radius:14px}
+.office__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.office h3{font-size:21px;font-weight:600;letter-spacing:-.03em}
+.office__time{display:inline-flex;align-items:center;gap:6px;font:500 13px var(--mono);color:var(--muted)}
+.office__time .i{width:13px;height:13px}
+.office address{font-style:normal;font-size:14.5px;line-height:1.5;color:var(--fg-2)}
+.office__phone{font:500 15px var(--mono)}
+.office__phone:hover{color:var(--accent)}
+.office__acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+
+.ftr{padding:56px 0 112px;font-size:14px;color:var(--fg-2)}
+.ftr__grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:32px}
+.ftr__about p{max-width:34ch;margin-top:14px}
+.ftr h4{margin-bottom:12px;font-size:13.5px;font-weight:500;color:var(--fg)}
+.ftr li{margin:9px 0}
+.ftr a:hover,.ftr button:hover{color:var(--fg)}
+.ftr__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* ============ Inner pages ============ */
+.phead{padding:44px 0 32px;border-bottom:1px solid var(--line)}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;font-size:13.5px;color:var(--muted)}
+.crumbs a:hover{color:var(--fg)}
+.crumbs span[aria-hidden]{opacity:.6}
+.phead h1{font-size:clamp(32px,4.6vw,54px);font-weight:600;line-height:1.02;letter-spacing:-.048em}
+.phead p{max-width:64ch;margin-top:14px;font-size:17px;color:var(--fg-2)}
+.phead .chips{margin-top:24px}
+.sched{display:grid;gap:40px;padding:40px 0 112px}
+.sched h2{margin-bottom:14px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+
+.cat{display:grid;grid-template-columns:232px minmax(0,1fr);gap:40px;padding:32px 0 112px}
+.filters{position:sticky;top:88px;align-self:start;display:grid;gap:28px}
+.fgroup h3{margin-bottom:8px;padding-left:10px}
+.fopt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:7px 10px;border-radius:7px;font-size:14.5px;color:var(--fg-2);transition:background .12s,color .12s}
+.fopt:hover{background:var(--bg-3);color:var(--fg)}
+.fopt[aria-pressed=true]{background:var(--bg-3);color:var(--fg);font-weight:500}
+.fopt .n{font:12px var(--mono);color:var(--muted)}
+.fswitch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:7px 10px;font-size:14.5px;color:var(--fg-2)}
+.cat__bar{display:flex;gap:12px;margin-bottom:14px}
+.cat__bar .select{width:200px;flex:none}
+.cat__count{margin-bottom:12px;font-size:13.5px;color:var(--muted)}
+.clist{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.clist__head,.crow{display:grid;grid-template-columns:96px minmax(0,1fr) 72px 120px 84px 16px;gap:18px;align-items:center;padding:0 18px}
+.clist__head{height:38px;border-bottom:1px solid var(--line);background:var(--bg-2);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.crow{min-height:68px;padding-block:12px;border-bottom:1px solid var(--line);font-size:14px;transition:background .12s}
+.clist>a:last-child{border-bottom:0}
+.crow:hover{background:var(--bg-2)}
+.crow__code{font:500 13px var(--mono);overflow:hidden;text-overflow:ellipsis}
+.crow__title{min-width:0}
+.crow__title b{display:block;font-size:15px;font-weight:500;letter-spacing:-.01em}
+.crow__title small{display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
+.crow__next b{font:500 13.5px var(--mono)}
+.crow__next small{display:block;color:var(--muted)}
+.crow__price{font:500 13.5px var(--mono);text-align:right}
+.crow .i{color:var(--muted)}
+.empty{display:grid;justify-items:center;gap:10px;padding:56px 24px;border:1px dashed var(--line-2);border-radius:14px;text-align:center}
+.empty b{font-size:17px;font-weight:600}
+.empty p{max-width:44ch;color:var(--fg-2)}
+.empty div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+
+.course{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(32px,5vw,64px);align-items:start;padding:8px 0 112px}
+.course .crumbs{margin:32px 0 20px}
+.course__tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.course h1{font-size:clamp(30px,4vw,50px);font-weight:600;line-height:1.04;letter-spacing:-.046em;text-wrap:balance}
+.course__ru{margin-top:12px;font-size:19px;color:var(--fg-2)}
+.course__lead{max-width:64ch;margin-top:22px;font-size:17px;line-height:1.6}
+.course__mcta{display:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:32px;border:1px solid var(--line);border-radius:12px;background:var(--line);overflow:hidden}
+.fact{padding:16px;background:var(--bg)}
+.fact b{display:block;margin-top:6px;font-size:15px;font-weight:500;line-height:1.35}
+.csec{margin-top:56px}
+.csec h2{font-size:25px;font-weight:600;letter-spacing:-.03em}
+.csec__sub{margin-top:6px;font-size:14px;color:var(--muted)}
+.csec__p{max-width:64ch;margin-top:14px;font-size:16px;color:var(--fg-2)}
+.prog{position:relative;margin-top:20px}
+.prog::before{content:"";position:absolute;top:28px;bottom:28px;left:16px;width:1px;background:var(--line-2)}
+.prog summary{display:grid;grid-template-columns:33px minmax(0,1fr) auto 16px;gap:16px;align-items:center;padding:11px 0;cursor:pointer;list-style:none}
+.prog summary::-webkit-details-marker{display:none}
+.prog summary:hover .prog__t{color:var(--accent)}
+.prog__n{position:relative;display:grid;place-items:center;width:33px;height:33px;border:1px solid var(--line-2);border-radius:50%;background:var(--bg);font:600 12px var(--mono);transition:background .15s,color .15s,border-color .15s}
+.prog details[open] .prog__n{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.prog__t{font-size:16px;font-weight:500;letter-spacing:-.01em;transition:color .15s}
+.prog__c{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.prog summary .i{color:var(--muted);transition:transform .2s var(--ease)}
+.prog details[open] summary .i{transform:rotate(180deg)}
+.prog ul{display:grid;gap:7px;padding:2px 0 16px 49px}
+.prog ul li{position:relative;padding-left:16px;font-size:15px;color:var(--fg-2)}
+.prog ul li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:1px;background:var(--muted)}
+.bul{display:grid;gap:12px;margin-top:16px}
+.bul li{display:flex;gap:12px;font-size:16px}
+.bul .i{margin-top:4px;color:var(--accent)}
+.note{display:grid;justify-items:start;gap:16px;margin-top:16px;padding:22px;border:1px dashed var(--line-2);border-radius:12px;background:var(--bg-2)}
+.note p{max-width:56ch;color:var(--fg-2)}
+.buy{position:sticky;top:88px;margin-top:32px}
+.buy__card{padding:24px;border:1px solid var(--line-2);border-radius:14px;background:var(--bg);box-shadow:var(--shadow-lg)}
+.buy__price{margin-top:6px;font-size:32px;font-weight:600;letter-spacing:-.045em;line-height:1.1}
+.buy .hint{margin-top:6px}
+.sessions{display:grid;gap:8px;margin:22px 0 18px}
+.sessions legend{margin-bottom:8px}
+.sess{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.sess:hover{border-color:color-mix(in srgb,var(--fg) 35%,transparent)}
+.sess:has(input:checked){border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.sess:has(input:disabled){opacity:.55;cursor:not-allowed}
+.sess input{width:16px;height:16px;margin:0;accent-color:var(--fg)}
+.sess b{display:block;font:500 14px var(--mono)}
+.sess small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.sess .pill{margin-top:8px}
+.buy__card .btn+.btn{margin-top:8px}
+.related{padding:0 0 112px}
+.related h2{margin-bottom:16px;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rcard{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:12px;transition:background .15s,border-color .15s}
+.rcard:hover{background:var(--bg-2);border-color:var(--line-2)}
+.rcard code{font:500 12.5px var(--mono);color:var(--muted)}
+.rcard b{font-weight:500;letter-spacing:-.01em}
+.rcard span{margin-top:auto;padding-top:10px;font-size:13.5px;color:var(--fg-2)}
+
+/* ============ Dialogs ============ */
+dialog{max-width:none;max-height:none;padding:0;border:0;background:none;color:inherit}
+dialog::backdrop{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet{inset:0 0 0 auto;width:min(480px,100%);height:100dvh;margin:0 0 0 auto;border-left:1px solid var(--line-2);background:var(--bg);box-shadow:var(--shadow-lg)}
+.sheet[open]{display:flex;animation:slideIn .3s var(--ease)}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}}
+.sheet__in{display:flex;flex-direction:column;width:100%;height:100%}
+.sheet__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.sheet__head h2{font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.25}
+.sheet__head p{margin-top:4px;font-size:14px;color:var(--muted)}
+.sheet__body{display:grid;align-content:start;gap:18px;flex:1;padding:24px;overflow-y:auto}
+.sheet__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-top:1px solid var(--line);background:var(--bg)}
+.sheet__foot .btn-primary,.sheet__foot .btn-dark{flex:1}
+.phone{display:flex;gap:8px}
+.phone .select{width:104px;flex:none;font-family:var(--mono);font-size:14px}
+.stepper{display:inline-flex;align-items:center;height:40px;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.stepper button{width:40px;height:100%;font-size:18px;color:var(--fg-2)}
+.stepper button:hover{background:var(--bg-3);color:var(--fg)}
+.stepper input{width:48px;height:100%;border:0;border-inline:1px solid var(--line-2);background:var(--bg);text-align:center;font:500 15px var(--mono);-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-inner-spin-button{display:none}
+.stepper input:focus{outline:none;background:var(--bg-2)}
+.consent{display:flex;gap:10px;font-size:13.5px;line-height:1.45;color:var(--fg-2);cursor:pointer}
+.consent input{width:16px;height:16px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.done{display:grid;justify-items:center;gap:14px;padding:40px 8px 8px;text-align:center}
+.done__icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.done__icon .i{width:30px;height:30px;stroke-width:2.2;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .15s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{font-size:24px;font-weight:600;letter-spacing:-.035em}
+.done p{max-width:36ch;color:var(--fg-2)}
+.demo-note{display:grid;justify-items:start;gap:10px;width:100%;margin-top:14px;padding:16px;border:1px dashed var(--accent-line);border-radius:12px;background:var(--accent-soft);text-align:left}
+.demo-note .label{color:var(--accent)}
+.demo-note p{max-width:none;font-size:14px;color:var(--fg)}
+
+.pal{width:min(640px,100% - 24px);margin:12vh auto auto;border:1px solid var(--line-2);border-radius:14px;background:var(--bg);box-shadow:var(--shadow-lg);overflow:hidden}
+.pal[open]{animation:pop .16s var(--ease)}
+@keyframes pop{from{transform:scale(.98);opacity:0}}
+.pal__in{display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;border-bottom:1px solid var(--line)}
+.pal__in .i{color:var(--muted)}
+.pal__in input{flex:1;min-width:0;border:0;background:none;font-size:16px;outline:none}
+.pal__list{max-height:min(440px,58vh);padding:8px;overflow-y:auto}
+.pal__grp{padding:10px 10px 6px}
+.pal__item{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:8px;font-size:14.5px}
+.pal__item.on{background:var(--bg-3)}
+.pal__item code{min-width:72px;font:500 12.5px var(--mono);color:var(--muted)}
+.pal__item .t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pal__item small{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.pal__item>.i{color:var(--muted)}
+.pal__none{padding:28px 10px;text-align:center;color:var(--muted)}
+.pal__foot{display:flex;gap:18px;padding:10px 16px;border-top:1px solid var(--line);background:var(--bg-2);font-size:12px;color:var(--muted)}
+.pal__foot span{display:inline-flex;align-items:center;gap:4px}
+
+.mdl{width:min(560px,100% - 24px);margin:auto;border:1px solid var(--line-2);border-radius:14px;background:var(--bg);box-shadow:var(--shadow-lg);overflow:hidden}
+.mdl[open]{animation:pop .18s var(--ease)}
+.mdl form,.mdl .mdl__wrap{display:flex;flex-direction:column;max-height:calc(100dvh - 48px)}
+.mdl__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.mdl__head h2{font-size:18px;font-weight:600;letter-spacing:-.025em}
+.mdl__head p{margin-top:2px;font-size:14px;color:var(--muted)}
+.mdl__body{display:grid;gap:16px;padding:20px;overflow-y:auto}
+.mdl__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid var(--line);background:var(--bg-2)}
+.mdl__foot>div{display:flex;gap:8px;margin-left:auto}
+
+/* ============ Admin ============ */
+.admin{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:var(--bg-2);font-size:14.5px}
+.aside{position:sticky;top:0;display:flex;flex-direction:column;height:100vh;padding:14px 12px;border-right:1px solid var(--line);background:var(--bg)}
+.aside__brand{display:flex;align-items:center;gap:10px;padding:6px 8px 20px}
+.aside__brand svg{width:22px;height:26px;color:var(--brand)}
+.aside__brand b{display:block;font-size:14px;font-weight:600;letter-spacing:-.02em}
+.aside__brand small{display:block;font-size:12px;color:var(--muted)}
+.anav{display:grid;gap:2px}
+.anav a{display:flex;align-items:center;gap:11px;height:38px;padding:0 10px;border-radius:8px;font-weight:500;color:var(--fg-2);transition:background .12s,color .12s}
+.anav a:hover{background:var(--bg-3);color:var(--fg)}
+.anav a[aria-current=page]{background:var(--bg-3);color:var(--fg)}
+.anav .i{width:17px;height:17px}
+.badge{min-width:20px;height:20px;margin-left:auto;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 11.5px/20px var(--mono);text-align:center}
+.aside__foot{display:grid;gap:8px;margin-top:auto}
+.sitecard{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;transition:background .12s}
+.sitecard:hover{background:var(--bg-2)}
+.sitecard .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.sitecard b,.me b{display:block;font-size:13.5px;font-weight:500}
+.sitecard small,.me small{display:block;font-size:12px;color:var(--muted)}
+.sitecard .i{margin-left:auto;color:var(--muted)}
+.me{display:flex;align-items:center;gap:10px;padding:8px 6px}
+.ava{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--fg);color:var(--bg);font:600 12px var(--mono)}
+.amain{min-width:0;padding:32px clamp(16px,3.2vw,44px) 128px}
+.apage{max-width:1120px;margin:0 auto}
+.ahead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.ahead h1{font-size:28px;font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.ahead p{max-width:64ch;margin-top:4px;color:var(--fg-2)}
+.ahead__acts{display:flex;gap:8px}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;font-size:13.5px;color:var(--muted)}
+.back:hover{color:var(--fg)}
+.back .i{transform:rotate(180deg);width:14px;height:14px}
+.acard{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.acard__head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 20px;border-bottom:1px solid var(--line)}
+.acard__head h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.acard__tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
+.acard__tools .search{max-width:360px}
+.agroup+.agroup{margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.tile{display:flex;flex-direction:column;gap:10px;padding:20px;transition:border-color .15s}
+a.tile:hover{border-color:var(--line-2)}
+.tile__n{font-size:42px;font-weight:600;line-height:1;letter-spacing:-.05em}
+.tile__t{font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.tile__sub{font-size:13.5px;color:var(--fg-2)}
+.progress{height:6px;border-radius:99px;background:var(--bg-3);overflow:hidden}
+.progress i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:inherit;background:var(--accent)}
+.spark{width:100%;height:44px;margin-top:auto;color:var(--line-2)}
+.spark rect:last-child{color:var(--accent)}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
+.todo li{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo__ic{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:9px;background:var(--bg-3);color:var(--fg-2)}
+.todo__ic.info{background:var(--info-soft);color:var(--info)}
+.todo__ic.warn{background:var(--warn-soft);color:var(--warn)}
+.todo__ic.ok{background:var(--accent-soft);color:var(--accent)}
+.todo p{flex:1;line-height:1.4}
+.atable{width:100%;border-collapse:collapse}
+.atable th{height:38px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg-2);font:500 11px var(--mono);letter-spacing:.06em;text-align:left;text-transform:uppercase;color:var(--muted)}
+.atable td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.atable tr:last-child td{border-bottom:0}
+.atable tr.click{cursor:pointer}
+.atable tr.click:hover td{background:var(--bg-2)}
+.atable b{font-weight:500}
+.atable small{display:block;margin-top:1px;font-size:13px;color:var(--muted)}
+.atable .num{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+.atable .r{text-align:right}
+.atable--fixed{table-layout:fixed}
+.atable--fixed td{overflow-wrap:anywhere}
+.acard>.atable th:first-child{border-top-left-radius:11px}
+.linkbtn{font-weight:500;text-align:left}
+.linkbtn:hover{text-decoration:underline;text-underline-offset:3px}
+.seats{display:grid;gap:6px;min-width:110px}
+.seats span{font:500 13px var(--mono)}
+.tabs{display:flex;gap:4px;margin-bottom:16px;box-shadow:inset 0 -1px var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:2px solid transparent;font-weight:500;color:var(--fg-2);white-space:nowrap}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current]{border-color:var(--fg);color:var(--fg)}
+.tabs .n{font:12px var(--mono);color:var(--muted)}
+.aempty{padding:48px 20px;text-align:center;color:var(--muted)}
+.aempty b{display:block;margin-bottom:4px;font-size:15px;font-weight:600;color:var(--fg)}
+.kv{display:grid;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:136px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.kv dt{font-size:13.5px;color:var(--muted)}
+.kv dd{font-size:14.5px;overflow-wrap:anywhere}
+.cacts{display:flex;flex-wrap:wrap;gap:8px}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.fcards{display:grid;gap:16px}
+.fcard{display:grid;gap:16px;padding:20px}
+.fcard>h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.fcard>h2 small{display:block;margin-top:2px;font-size:13.5px;font-weight:400;color:var(--muted)}
+.mods{display:grid;gap:10px}
+.mod{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
+.mod__head{display:flex;align-items:center;gap:6px}
+.mod__n{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);font:600 12px var(--mono)}
+.mod__head .input{flex:1}
+.mod__head .btn-icon{width:32px;height:32px}
+.mod .textarea{min-height:76px;font-size:14px}
+.vrow{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.vrow b{display:block;font-weight:500}
+.vrow small{display:block;font-size:13.5px;color:var(--muted)}
+.preview{position:sticky;top:24px;display:grid;gap:12px}
+.pv{padding:16px;border:1px dashed var(--line-2);border-radius:12px;background:var(--bg)}
+.pv .label{margin-bottom:12px}
+.pv-card{display:grid;gap:4px;padding:16px;border:1px solid var(--line);border-radius:10px}
+.pv-card code{font:500 12.5px var(--mono);color:var(--muted)}
+.pv-card b{font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.pv-card small{color:var(--muted);font-size:13px}
+.pv-card .pv-meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font:500 13px var(--mono);color:var(--fg-2)}
+.pv-hero h3{margin-top:10px;font-size:24px;font-weight:600;line-height:1.08;letter-spacing:-.04em}
+.pv-hero h3 span{display:block;color:var(--muted)}
+.pv-hero p{margin-top:8px;font-size:13.5px;color:var(--fg-2)}
+.pv-hero .eyebrow{min-height:24px;font-size:10px}
+.pv-course h3{margin-top:8px;font-size:20px;font-weight:600;line-height:1.15;letter-spacing:-.035em}
+.pv-course p{margin-top:4px;font-size:14px;color:var(--fg-2)}
+.pv-course .pv-price{margin-top:12px;font-size:20px;font-weight:600;letter-spacing:-.03em}
+.savebar{position:sticky;bottom:80px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 12px 12px 18px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg);box-shadow:var(--shadow-lg)}
+.savebar p{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--fg-2)}
+.savebar p i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.savebar.dirty p i{background:var(--warn)}
+.savebar>div{display:flex;gap:8px}
+.revs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rev{display:flex;flex-direction:column;gap:14px;padding:20px}
+.rev blockquote{font-size:15px;line-height:1.5}
+.rev footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.rev footer b{display:block;font-size:14px;font-weight:500}
+.rev footer small{display:block;font-size:12.5px;color:var(--muted)}
+.rev__acts{display:flex;align-items:center;gap:10px;flex:none}
+.rev.off blockquote,.rev.off footer b{opacity:.5}
+
+/* ============ Concept toolbar, toasts, review ============ */
+.pbar{position:fixed;left:50%;bottom:16px;z-index:90;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:#111;color:#ddd;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 14px 40px -10px rgba(0,0,0,.55);font-size:13px;transform:translateX(-50%);white-space:nowrap}
+[data-theme=dark] .pbar{background:#1b1b1b;box-shadow:0 0 0 1px #333 inset,0 14px 40px -10px rgba(0,0,0,.9)}
+.pbar__tag{display:flex;align-items:center;gap:8px;padding:0 10px 0 9px;font:500 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#9a9a9a}
+.pbar__tag svg{width:14px;height:16px;color:#2fbf18}
+.pbar__seg{display:flex;padding:2px;border-radius:999px;background:#262626}
+.pbar__seg a{display:flex;align-items:center;height:30px;padding:0 13px;border-radius:999px;font-weight:500;color:#a8a8a8}
+.pbar__seg a:hover{color:#fff}
+.pbar__seg a[aria-current=true]{background:#f2f2f2;color:#111}
+.pbar>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:34px;height:34px;padding:0 10px;border-radius:999px;font-weight:500;color:#cfcfcf}
+.pbar>button:hover{background:#2a2a2a;color:#fff}
+.pbar>button[aria-pressed=true]{background:#2fbf18;color:#041c00}
+.pbar>button.confirm{background:#4a1714;color:#ffb4ae}
+.pbar .i{width:15px;height:15px}
+.pbar__sum b{display:grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#2fbf18;color:#041c00;font:600 11px var(--mono)}
+.t-d{display:none}[data-theme=dark] .t-l{display:none}[data-theme=dark] .t-d{display:block}
+.intro{position:fixed;left:50%;bottom:72px;z-index:91;width:min(440px,100% - 24px);padding:18px 18px 16px;border:1px solid var(--line-2);border-radius:14px;background:var(--bg);box-shadow:var(--shadow-lg);transform:translateX(-50%);animation:pop .3s .4s var(--ease) backwards}
+.intro h2{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.intro ol{display:grid;gap:6px;margin:10px 0 14px;counter-reset:n;font-size:14px;color:var(--fg-2)}
+.intro li{display:flex;gap:10px;counter-increment:n}
+.intro li::before{content:counter(n);display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:var(--bg-3);font:600 11px var(--mono);color:var(--fg)}
+.intro>div{display:flex;justify-content:flex-end;gap:8px}
+.toasts{position:fixed;right:16px;bottom:72px;z-index:95;display:grid;justify-items:end;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;max-width:min(420px,calc(100vw - 32px));padding:11px 14px;border-radius:10px;background:var(--fg);color:var(--bg);box-shadow:var(--shadow-lg);font-size:14px;pointer-events:auto;animation:toastIn .25s var(--ease)}
+.toast .i{color:var(--brand)}
+.toast a{font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@keyframes toastIn{from{transform:translateY(8px);opacity:0}}
+html.reviewing [data-review]{position:relative;outline:2px dashed color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:-6px}
+.rpin{position:absolute;top:14px;right:14px;z-index:40;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;background:#2fbf18;color:#041c00;box-shadow:0 6px 18px -6px rgba(0,0,0,.4);font:600 13px var(--sans);animation:pop .2s var(--ease)}
+.rpin .i{width:14px;height:14px;fill:currentColor}
+.rpin.done{background:var(--fg);color:var(--bg)}
+.stars{display:flex;gap:6px}
+.stars button{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line-2);border-radius:10px;color:var(--line-2);transition:color .12s,border-color .12s,background .12s}
+.stars button .i{width:24px;height:24px}
+.stars button.on{border-color:color-mix(in srgb,#f5a524 50%,transparent);background:color-mix(in srgb,#f5a524 12%,transparent);color:#f5a524}
+.stars button.on .i{fill:currentColor}
+.stars__cap{font-size:14px;color:var(--fg-2)}
+.fb{display:grid;gap:10px}
+.fb li{padding:14px;border:1px solid var(--line);border-radius:10px}
+.fb li>div:first-child{display:flex;justify-content:space-between;gap:12px}
+.fb b{font-weight:500}
+.fb .st{font-family:var(--mono);color:#e09a1a;white-space:nowrap}
+.fb p{margin-top:6px;font-size:14px;color:var(--fg-2)}
+.fb .chips{margin-top:8px}
+.fb .chip{height:24px;padding:0 9px;font-size:12px;pointer-events:none}
+.avg{display:flex;align-items:baseline;gap:10px}
+.avg b{font-size:36px;font-weight:600;letter-spacing:-.05em}
+
+/* ============ Responsive ============ */
+@media (max-width:1180px){
+  .kbtn span,.kbtn kbd{display:none}.kbtn{width:36px;padding:0;justify-content:center}
+  .board__cols,.brow{grid-template-columns:112px 100px minmax(0,1fr) 150px 150px 16px;gap:16px}
+}
+@media (max-width:1020px){
+  .nav,.hdr__cta{display:none}.hdr__menu{display:inline-flex}
+  .dirs{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:36px 32px}.steps::before{display:none}
+  .corp,.vue__in,.about{grid-template-columns:1fr}
+  .offices{grid-template-columns:1fr 1fr}
+  .ftr__grid{grid-template-columns:1fr 1fr}
+  .course{grid-template-columns:1fr}.buy{position:static;margin-top:0}
+  .course__mcta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+  .course__mcta span{font-size:14px;color:var(--muted)}
+  .cat{grid-template-columns:1fr;gap:20px}
+  .filters{position:static;display:grid;gap:10px}
+  .fgroup{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .fgroup h3{display:none}
+  .fopt{width:auto;flex:none;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px}
+  .fopt[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+  .fopt[aria-pressed=true] .n{color:inherit;opacity:.7}
+  .fswitch{width:auto;padding:0 2px}
+  .rgrid{grid-template-columns:1fr 1fr}
+  .admin{grid-template-columns:minmax(0,1fr)}
+  .aside{min-width:0}
+  .aside{position:sticky;top:0;z-index:30;flex-direction:row;align-items:center;gap:8px;height:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}
+  .aside__brand{padding:0 6px 0 0}.aside__brand span,.aside__foot{display:none}
+  .anav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .anav a{flex:none;height:36px}
+  .amain{padding-top:24px}
+  .editor{grid-template-columns:1fr}.preview{position:static}
+  .agrid{grid-template-columns:1fr}
+  .revs{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .board__cols{display:none}
+  .brow{grid-template-columns:86px minmax(0,1fr);grid-template-areas:"date title" "date where" "date status";gap:4px 16px;align-items:start;padding:16px}
+  .brow__date{grid-area:date}.brow__title{grid-area:title}.brow__where{grid-area:where;font-size:13.5px;color:var(--fg-2)}.brow__where small{display:inline}.brow__where small::before{content:" · "}
+  .brow__status{grid-area:status;margin-top:6px}.brow__code,.brow__go{display:none}
+  .brow__title b,.brow__title small{white-space:normal}
+  .clist__head{display:none}
+  .crow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title price" "meta next";gap:6px 16px;padding:16px}
+  .crow__title{grid-area:title}.crow__price{grid-area:price;align-self:start}.crow__next{grid-area:next;text-align:right}
+  .crow__code,.crow>.i{display:none}
+  .crow__days{grid-area:meta;color:var(--muted);font-size:13.5px;align-self:end}
+  .crow__next small{display:inline}.crow__next small::before{content:" · "}
+  .facts{grid-template-columns:1fr 1fr}
+  .tiles{grid-template-columns:1fr}
+  .atable thead{display:none}
+  .atable,.atable tbody,.atable tr,.atable td{display:block}
+  .atable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .atable tr:last-child{border-bottom:0}
+  .atable td{padding:0;border:0}
+  .atable tr.click:hover td{background:none}
+  .atable .hm{display:none}
+  .atable td:not(.r){grid-column:1}.atable td.r{grid-column:2;grid-row:1 / span 2;align-self:start}
+  .atable .r{text-align:right}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  body{font-size:15.5px}
+  .input,.select,.textarea{font-size:16px}
+  .hero{padding:44px 0 40px}
+  .hero__acts{flex-direction:column}.hero__acts .btn,.finder{width:100%}
+  .board{margin-top:32px}
+  .board__head{padding:0 14px}.board__head [data-clock]{display:none}
+  .dirs,.offices,.quotes,.rgrid,.steps{grid-template-columns:1fr}
+  .dir{min-height:0;padding:22px}
+  .stats li{padding:20px}
+  .ftr__grid{grid-template-columns:1fr}
+  .sheet{inset:auto 0 0 0;width:100%;height:auto;max-height:94dvh;margin:auto 0 0;border-left:0;border-top:1px solid var(--line-2);border-radius:16px 16px 0 0}
+  .sheet[open]{animation:slideUp .3s var(--ease)}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}}
+  .sheet__in{max-height:94dvh}
+  .sheet__head,.sheet__body{padding-inline:18px}.sheet__foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
+  .grid2{grid-template-columns:1fr}
+  .kv div{grid-template-columns:110px minmax(0,1fr)}
+  .pbar__tag span,.pbar__lbl{display:none}
+  .pbar{bottom:10px}
+  .pbar__seg a{padding:0 11px}
+  .toasts{left:12px;right:12px;bottom:66px;justify-items:stretch}
+  .savebar{bottom:66px;flex-wrap:wrap}
+  .ahead h1{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gtc-mark" viewBox="0 0 700 800" fill="none" stroke="currentColor" stroke-width="44"><path d="M550 148V72Q550 20 498 20H72Q20 20 20 72V498Q20 550 72 550H415"/><path d="M680 400V305Q680 250 625 250H210Q155 250 155 305V725Q155 780 210 780H625Q680 780 680 725V640"/><path d="M215 393H597"/><path d="M415 425V695"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5H3v7h4c0 4-2 5-4 5zM14 21c3 0 7-1 7-8V5h-7v7h4c0 4-2 5-4 5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div id="site"></div>
+<div id="admin" class="admin" hidden></div>
+<dialog id="sheet" class="sheet" aria-labelledby="sheetTitle"></dialog>
+<dialog id="drawer" class="sheet" aria-labelledby="drawerTitle"></dialog>
+<dialog id="pal" class="pal" aria-label="Поиск по сайту"></dialog>
+<dialog id="mdl" class="mdl"></dialog>
+<div class="pbar" id="pbar" role="toolbar" aria-label="Панель концепта"></div>
+<div class="intro" id="intro" role="dialog" aria-labelledby="introTitle" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Green Train Center — interactive concept of the new site + admin panel.
+   One file, no build. Demo data lives in localStorage ("gtc-concept-v1").
+   ===================================================================== */
+
+/* ---------- Helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ic = (n, c = '') => `<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const p2 = n => String(n).padStart(2, '0');
+const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
+const nf = n => Number(n).toLocaleString('ru-RU');
+const uid = () => Math.random().toString(36).slice(2, 9);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');
+const digits = p => String(p || '').replace(/\D/g, '');
+const nw = s => esc(s).replace(/(\S+-\S+)/g, '<span class="nw">$1</span>');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KBD = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+
+/* ---------- Dates ---------- */
+const DAY = 864e5;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const iso = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const MON1 = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+const WDL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+const ddmm = d => `${p2(d.getDate())}.${p2(d.getMonth() + 1)}`;
+const longDate = d => `${d.getDate()} ${MON[d.getMonth()]}`;
+const hhmm = d => `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+const fullDT = ts => { const d = new Date(ts); return `${longDate(d)} ${d.getFullYear()}, ${hhmm(d)}`; };
+const inDays = n => n <= 0 ? 'сегодня' : n === 1 ? 'завтра' : `через ${n} ${plural(n, ['день', 'дня', 'дней'])}`;
+const daysLabel = n => `${n} ${plural(n, ['день', 'дня', 'дней'])}`;
+const coursesLabel = n => `${n} ${plural(n, ['курс', 'курса', 'курсов'])}`;
+function ago(ts) {
+  const m = Math.round((Date.now() - ts) / 6e4);
+  if (m < 1) return 'только что';
+  if (m < 60) return `${m} мин назад`;
+  const d = new Date(ts), h = Math.round(m / 60);
+  if (d >= today()) return `${h} ${plural(h, ['час', 'часа', 'часов'])} назад`;
+  if (d >= addDays(today(), -1)) return `вчера в ${hhmm(d)}`;
+  return longDate(d);
+}
+const tzTime = tz => { try { return new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: tz }).format(new Date()); } catch { return ''; } };
+const clockText = () => { const d = new Date(); return `Сегодня ${longDate(d)} · ${hhmm(d)}`; };
+
+/* ---------- Reference data (from greentraincenter.com) ---------- */
+const VENDORS = {
+  cisco: { name: 'Cisco', desc: 'Сети, безопасность, центры обработки данных и коллаборация. Авторизованные курсы по официальным материалам.' },
+  vmware: { name: 'VMware', desc: 'vSphere, NSX, vSAN и Horizon — виртуализация от установки до поиска неисправностей.' },
+  fortinet: { name: 'Fortinet', desc: 'FortiGate и Security Fabric: настройка и эксплуатация с практическими лабораторными.' },
+  huawei: { name: 'Huawei', desc: 'Маршрутизация, коммутация и безопасность на оборудовании Huawei, подготовка к HCIA и HCIP.' },
+  gtc: { name: 'Курсы GTC', desc: 'Собственные программы центра: интенсив по кибербезопасности, ITIL и подготовка к CISSP.' },
+};
+const VORDER = ['cisco', 'vmware', 'fortinet', 'huawei', 'gtc'];
+const DIRS = ['Сети', 'Кибербезопасность', 'Виртуализация и ЦОД', 'Коллаборация', 'Управление ИТ'];
+const CITIES = ['Алматы', 'Бишкек', 'Ташкент', 'Душанбе', 'Онлайн'];
+const MODES = { offline: 'очно', online: 'онлайн', hybrid: 'очно и онлайн' };
+const CUR = { USD: '$', KZT: '₸', KGS: 'сом', UZS: 'сум', TJS: 'сомони' };
+const COUNTRY = { '992': [2, 3, 2, 2], '7': [3, 3, 2, 2], '996': [3, 2, 2, 2], '998': [2, 3, 2, 2] };
+const CITY_CC = { 'Алматы': '7', 'Бишкек': '996', 'Ташкент': '998', 'Душанбе': '992' };
+const OFFICES = [
+  { city: 'Алматы', country: 'Казахстан', tz: 'Asia/Almaty', addr: 'ул. Амангельды, 59А, БЦ «Шартас», 6 этаж, офис 61', phone: '+7 707 384 69 26', tg: 'https://t.me/+996507515477', wa: '996555050090' },
+  { city: 'Бишкек', country: 'Кыргызстан', tz: 'Asia/Bishkek', addr: 'ул. Турусбекова, 109/3, БЦ «Максимум», офис 805', phone: '+996 555 05 00 90', tg: 'https://t.me/+996507515477', wa: '996555050090' },
+  { city: 'Ташкент', country: 'Узбекистан', tz: 'Asia/Tashkent', addr: 'ул. Аккурган, 31/1, БЦ «ONYX»', phone: '+998 90 000 27 93', tg: 'https://t.me/+996507515477', wa: '998900002793' },
+  { city: 'Душанбе', country: 'Таджикистан', tz: 'Asia/Dushanbe', addr: 'пр. Исмоила Сомони, 26/1, Hyatt Regency Dushanbe', phone: '+992 999 60 60 60', tg: 'https://t.me/+992999606060', wa: '992999606060' },
+];
+
+const C = (id, code, vendor, dir, title, ru, days, price, desc, x = {}) => ({ id, code, vendor, dir, title, ru, days, hours: days * 8, price, cur: 'USD', level: 'Профессиональный', exam: '', desc, for: [], pre: '', program: [], published: true, ...x });
+const COURSES0 = [
+  C('cybersecurity-bootcamp', '', 'gtc', 'Кибербезопасность', 'Cybersecurity BootCamp (from Zero to Hero)', 'Интенсив по кибербезопасности с нуля', 5, null,
+    'Фундамент для тех, кто начинает путь в ИБ: киберугрозы и методы атак, криптография, управление доступом, защита сети и работа SOC.', {
+    level: 'Начальный, средний',
+    for: ['Начинающим специалистам в области ИТ и информационной безопасности', 'Сетевым и системным администраторам, которые переходят в безопасность', 'Всем, кто хочет разобраться в современных киберугрозах и защите информации'],
+    pre: 'Начальные знания компьютерных сетей и основных сетевых протоколов, базовое понимание IP-адресации и принципов взаимодействия сетевых устройств.',
+    program: [
+      ['Основы информационной безопасности', ['Понятие информационной и кибербезопасности. Основные цели и задачи.', 'Конфиденциальность, целостность и доступность информации (CIA Triad).', 'Информационные активы, угрозы, уязвимости и риски.', 'Основные принципы защиты информации. Defense in Depth.', 'Организационные и технические меры обеспечения информационной безопасности.', 'Основы управления рисками информационной безопасности.']],
+      ['Современные киберугрозы и методы атак', ['Современный ландшафт киберугроз. Основные категории нарушителей (Threat Actors).', 'Вредоносное программное обеспечение: вирусы, трояны, ransomware, spyware, botnets.', 'Социальная инженерия, фишинг и компрометация учётных данных.', 'Основные методы атак на информационные системы.', 'Сетевые атаки: DoS/DDoS, Spoofing, Man-in-the-Middle, Session Hijacking.', 'Этапы реализации кибератак. Cyber Kill Chain.', 'Использование MITRE ATT&CK для описания тактик и техник атакующих.', 'Основы управления уязвимостями и оценки рисков.']],
+      ['Основы сетевых технологий и протоколов', ['Основные принципы построения компьютерных сетей.', 'Модели OSI и TCP/IP. Функции сетевых уровней.', 'Ethernet, MAC-адресация и принципы коммутации.', 'IP-адресация, подсети и основы маршрутизации.', 'Протоколы TCP и UDP. Понятие сетевых портов и соединений.', 'Сетевые протоколы ARP, ICMP, DHCP и DNS.', 'Прикладные протоколы HTTP, HTTPS, FTP, SSH и SMTP.', 'Основные уязвимости сетевых протоколов.']],
+      ['Основы криптографии', ['История криптографии.', 'Симметричное и асимметричное шифрование.', 'Криптографические хеш-функции и контроль целостности.', 'Цифровые подписи и сертификаты.', 'Инфраструктура открытых ключей (PKI).']],
+      ['Управление доступом', ['Идентификация, аутентификация и авторизация.', 'Принципы AAA (Authentication, Authorization, Accounting).', 'Модели управления доступом: DAC, MAC, RBAC и ABAC.', 'Протоколы LDAP, Kerberos, RADIUS и TACACS+.', 'Протокол EAP. Стандарт IEEE 802.1X.', 'Многофакторная аутентификация (MFA).', 'Концепции Least Privilege и Zero Trust.']],
+      ['Защита сетевой инфраструктуры', ['Основные угрозы безопасности корпоративных сетей.', 'Принципы сетевой сегментации. VLAN и VRF.', 'Списки управления доступом ACL.', 'Защита L2 и L3-инфраструктуры.', 'Control Plane и Data Plane Protection.', 'Принципы безопасного управления сетевыми устройствами. SSH, SNMPv3 и AAA.']],
+      ['Межсетевое экранирование и системы предотвращения вторжений', ['Основные принципы межсетевого экранирования. Классификация МСЭ.', 'Политики безопасности и правила фильтрации сетевого трафика.', 'Технологии NAT и PAT.', 'Принципы работы систем обнаружения и предотвращения вторжений (IDS/IPS).', 'Сигнатурные и поведенческие методы обнаружения атак.', 'Прокси-серверы. Контроль Email и Web-трафика.', 'Web Application Firewall (WAF). Назначение и принципы работы.', 'Основы проектирования защищённого сетевого периметра и DMZ.']],
+      ['Технология VPN', ['Классификация VPN. Site-to-Site и Remote Access.', 'Архитектура и основные компоненты IPsec.', 'Протоколы IKE, ESP и основные режимы IPsec.', 'Принципы построения Point-to-Point и Multipoint VPN.', 'VPN на основе TLS.', 'Безопасность удалённого доступа пользователей.', 'Введение в современные подходы ZTNA и SASE.']],
+      ['Клиентская безопасность', ['Задача безопасности клиентов. Операционные системы.', 'Управление учётными записями, привилегиями и разрешениями.', 'Усиление безопасности операционных систем (System Hardening).', 'Управление обновлениями и исправлениями безопасности (Patch Management).', 'Антивирусная защита, EPP и EDR.', 'Основные угрозы веб-приложениям. Обзор OWASP Top 10.', 'Основы безопасности облачных сред. Shared Responsibility Model.']],
+      ['Мониторинг безопасности', ['Анатомия современной атаки.', 'Источники событий безопасности и технологии мониторинга сетевого трафика.', 'Анализ журналов событий и выявление подозрительной активности.', 'Системы SIEM.', 'Технологии XDR и SOAR.', 'Центры мониторинга безопасности (SOC). Основные функции и роли специалистов.', 'Основы Threat Intelligence и индикаторы компрометации (IoC).', 'Метрики SOC.', 'Жизненный цикл реагирования на инциденты информационной безопасности.']],
+      ['Современные концепции ИБ', ['Политики, стандарты и процедуры информационной безопасности.', 'Основы Security Governance, Risk and Compliance (GRC).', 'Обзор ISO/IEC 27001, NIST Cybersecurity Framework и CIS Controls.', 'Принципы построения комплексной системы информационной безопасности.', 'Современные тенденции и направления развития кибербезопасности.']],
+    ],
+  }),
+  C('itil4', 'ITIL4', 'gtc', 'Управление ИТ', 'ITIL 4 Foundation', 'Основы управления ИТ-услугами', 3, null, 'Ключевые понятия и практики ITIL 4: система создания ценности, цепочка ценности услуг и управление ИТ-услугами.', { level: 'Начальный', exam: 'ITIL 4 Foundation (PeopleCert)' }),
+  C('cissp', 'CISSP', 'gtc', 'Кибербезопасность', 'CISSP: подготовка к сертификации', 'Подготовка к экзамену ISC2 CISSP', 5, null, 'Восемь доменов CBK — от управления рисками до безопасности разработки. Подготовка к одной из самых признанных сертификаций в ИБ.', { level: 'Экспертный', exam: 'CISSP (ISC2)' }),
+
+  C('ccna', 'CCNA', 'cisco', 'Сети', 'Implementing and Administering Cisco Solutions', 'Внедрение и администрирование сетевых решений Cisco', 5, null, 'Базовый курс сетевого инженера: как устроена сеть, коммутация и маршрутизация, IP-сервисы, основы безопасности и автоматизации.', {
+    level: 'Начальный', exam: '200-301 CCNA',
+    for: ['Начинающим сетевым инженерам', 'Системным администраторам, которые отвечают за сеть', 'Специалистам техподдержки, которые хотят расти в сетевые инженеры'],
+    pre: 'Базовые знания компьютерных сетей и TCP/IP, уверенная работа с ПК.',
+    program: [
+      ['Основы сетей', ['Роли сетевых устройств: маршрутизаторы, коммутаторы, точки доступа, МСЭ', 'Топологии и архитектуры сетей', 'IPv4 и IPv6: адресация и подсети', 'Протоколы TCP и UDP']],
+      ['Доступ к сети', ['VLAN и транки', 'STP и EtherChannel', 'Беспроводные сети Cisco']],
+      ['IP-связность', ['Таблица маршрутизации', 'Статическая маршрутизация', 'OSPFv2 в одной области', 'Протоколы резервирования шлюза (FHRP)']],
+      ['IP-сервисы', ['NAT', 'NTP, DHCP и DNS', 'SNMP и Syslog', 'Основы QoS']],
+      ['Основы безопасности', ['Угрозы и уязвимости', 'Списки доступа ACL', 'Защита L2: DHCP snooping, port security', 'VPN и безопасность беспроводных сетей']],
+      ['Автоматизация и программируемость', ['Контроллерная архитектура и SDN', 'REST API и JSON', 'Обзор Ansible, Puppet и Chef']],
+    ],
+  }),
+  C('encor', 'ENCOR', 'cisco', 'Сети', 'Implementing Cisco Enterprise Network Core Technologies', 'Ключевые технологии корпоративных сетей Cisco', 5, null, 'Архитектура, виртуализация, инфраструктура, безопасность и автоматизация корпоративных сетей. Ключевой курс трека CCNP Enterprise.', { exam: '350-401 ENCOR', pre: 'Знания на уровне CCNA.' }),
+  C('enarsi', 'ENARSI', 'cisco', 'Сети', 'Implementing Cisco Enterprise Advanced Routing and Services', 'Продвинутая маршрутизация и сервисы', 5, null, 'OSPF, EIGRP и BGP на продвинутом уровне, VPN-сервисы, защита инфраструктуры и поиск неисправностей.', { exam: '300-410 ENARSI', pre: 'Знания на уровне CCNA, желательно пройти ENCOR.' }),
+  C('ensld', 'ENSLD', 'cisco', 'Сети', 'Designing Cisco Enterprise Networks', 'Проектирование корпоративных сетей', 5, null, 'Проектирование корпоративных сетей: адресация, маршрутизация, кампусные сети, WAN и SD-Access.', { exam: '300-420 ENSLD' }),
+  C('spcor', 'SPCOR', 'cisco', 'Сети', 'Implementing and Operating Cisco Service Provider Network Core Technologies', 'Ключевые технологии сетей операторов связи', 5, null, 'Архитектура сетей операторов связи, MPLS, маршрутизация, QoS и автоматизация.', { exam: '350-501 SPCOR' }),
+  C('cbrops', 'CBROPS', 'cisco', 'Кибербезопасность', 'Understanding Cisco Cybersecurity Operations Fundamentals', 'Основы операций кибербезопасности', 5, null, 'Основы работы аналитика SOC: мониторинг, анализ вторжений, работа с событиями безопасности и реагирование.', { level: 'Начальный', exam: '200-201 CBROPS' }),
+  C('clcor', 'CLCOR', 'cisco', 'Коллаборация', 'Implementing and Operating Cisco Collaboration Core Technologies', 'Ключевые технологии Cisco Collaboration', 5, null, 'Инфраструктура совместной работы Cisco: IP-телефония, управление вызовами, QoS и видеоконференции.', { exam: '350-801 CLCOR' }),
+  C('scor', 'SCOR', 'cisco', 'Кибербезопасность', 'Implementing and Operating Cisco Security Core Technologies', 'Ключевые технологии безопасности Cisco', 5, null, 'Безопасность сети, облака, контента и конечных точек, защищённый доступ и видимость угроз.', { exam: '350-701 SCOR' }),
+  C('sise', 'SISE', 'cisco', 'Кибербезопасность', 'Implementing and Configuring Cisco Identity Services Engine', 'Внедрение и настройка Cisco ISE', 5, null, 'Контроль доступа к сети с Cisco ISE: политики, гостевой доступ, профилирование устройств и BYOD.', { exam: '300-715 SISE' }),
+  C('svpn', 'SVPN', 'cisco', 'Кибербезопасность', 'Implementing Secure Solutions with Virtual Private Networks', 'Защищённые VPN-решения Cisco', 5, null, 'Site-to-Site и Remote Access VPN на решениях Cisco: IPsec, DMVPN, FlexVPN и удалённый доступ.', { exam: '300-730 SVPN' }),
+  C('cbrcor', 'CBRCOR', 'cisco', 'Кибербезопасность', 'Performing CyberOps Using Cisco Security Technologies', 'Операции кибербезопасности на технологиях Cisco', 5, null, 'Продвинутые операции SOC: поиск угроз, расследование инцидентов, автоматизация реагирования.', { exam: '350-201 CBRCOR' }),
+  C('ensdwi', 'ENSDWI', 'cisco', 'Сети', 'Implementing Cisco SD-WAN Solutions', 'Внедрение Cisco SD-WAN', 5, null, 'Развёртывание и эксплуатация Cisco SD-WAN: архитектура, политики, безопасность и мониторинг.', { exam: '300-415 ENSDWI' }),
+  C('dccor', 'DCCOR', 'cisco', 'Виртуализация и ЦОД', 'Implementing and Operating Cisco Data Center Core Technologies', 'Ключевые технологии ЦОД Cisco', 5, null, 'Сети, вычисления, хранение и автоматизация в центрах обработки данных на решениях Cisco.', { exam: '350-601 DCCOR' }),
+  C('bgp', 'BGP', 'cisco', 'Сети', 'Configuring BGP on Cisco Routers', 'Настройка BGP на маршрутизаторах Cisco', 5, null, 'BGP от базовой настройки до политик маршрутизации, масштабирования и защиты в сетях предприятий и операторов.'),
+  C('mpls', 'MPLS', 'cisco', 'Сети', 'Implementing Cisco Multiprotocol Label Switching', 'Внедрение MPLS', 5, null, 'Архитектура MPLS, LDP, MPLS VPN третьего уровня и Traffic Engineering на оборудовании Cisco.'),
+
+  C('vsicm8', 'VSICM8', 'vmware', 'Виртуализация и ЦОД', 'VMware vSphere 8: Install, Configure, Manage', 'Установка, настройка и управление vSphere 8', 5, 2000, 'Установка и администрирование vSphere 8: ESXi, vCenter, сети, хранилища и кластеры.', { level: 'Базовый', exam: 'VCP-DCV' }),
+  C('vsoss8', 'VSOSS8', 'vmware', 'Виртуализация и ЦОД', 'VMware vSphere 8: Operate, Scale and Secure', 'Эксплуатация, масштабирование и защита vSphere 8', 5, 2500, 'Продвинутые функции vSphere 8: производительность, масштабирование, безопасность и автоматизация задач.'),
+  C('vsft8', 'VSFT8', 'vmware', 'Виртуализация и ЦОД', 'VMware vSphere 8: Fast Track', 'Ускоренный курс по vSphere 8', 5, 2500, 'Установка, управление, масштабирование и защита vSphere 8 за одну насыщенную неделю.'),
+  C('vtsw8', 'VTSW8', 'vmware', 'Виртуализация и ЦОД', 'VMware vSphere 8: Troubleshooting', 'Поиск и устранение неисправностей vSphere 8', 5, 2000, 'Методика и инструменты поиска неисправностей в vSphere 8 на практических кейсах.'),
+  C('vsaaw8', 'VSAAW8', 'vmware', 'Виртуализация и ЦОД', 'VMware vSphere 8: Design', 'Проектирование инфраструктуры vSphere 8', 3, 2000, 'Сбор требований, логический и физический дизайн инфраструктуры vSphere 8.'),
+  C('nsx40', 'NSXTICM40', 'vmware', 'Виртуализация и ЦОД', 'VMware NSX: Install, Configure, Manage V4.0', 'Установка и администрирование NSX 4.0', 5, 2000, 'Логическая коммутация и маршрутизация, распределённый межсетевой экран и VPN в VMware NSX.'),
+  C('hdm88', 'HDM88', 'vmware', 'Виртуализация и ЦОД', 'VMware Horizon 8: Deploy and Manage V8.8', 'Развёртывание и управление Horizon 8', 5, 1500, 'Виртуальные рабочие места и приложения на VMware Horizon 8: развёртывание и ежедневное управление.'),
+  C('vsanicm8', 'VSANICM8', 'vmware', 'Виртуализация и ЦОД', 'VMware vSAN 8: Install, Configure, Manage', 'Установка, настройка и управление vSAN 8', 5, 2000, 'Кластеры vSAN 8, политики хранения и отказоустойчивость.'),
+  C('vsant8', 'VSANT8', 'vmware', 'Виртуализация и ЦОД', 'VMware vSAN 8: Troubleshooting', 'Устранение неисправностей vSAN 8', 2, 1000, 'Диагностика и устранение неисправностей vSAN 8.'),
+  C('vcd104', 'VCDICM104', 'vmware', 'Виртуализация и ЦОД', 'VMware Cloud Director: Install, Configure, Manage V10.4', 'Cloud Director 10.4 для облачных провайдеров', 5, 2000, 'Установка и управление VMware Cloud Director 10.4: арендаторы, сети и ресурсы облака.'),
+
+  C('fgt-admin', 'FGT-ADM', 'fortinet', 'Кибербезопасность', 'FortiGate Administrator', 'Администрирование FortiGate', 4, null, 'Настройка и эксплуатация FortiGate: политики, NAT, VPN, контроль приложений, SD-WAN и отказоустойчивость.', { exam: 'FCP — FortiGate Administrator' }),
+  C('fmg-admin', 'FMG-ADM', 'fortinet', 'Кибербезопасность', 'FortiManager Administrator', 'Централизованное управление FortiGate', 2, null, 'Централизованное управление устройствами FortiGate: политики, шаблоны и обновления.', { exam: 'FCP — FortiManager Administrator' }),
+
+  C('hcia-datacom', 'HCIA-DC', 'huawei', 'Сети', 'HCIA-Datacom', 'Основы сетей передачи данных Huawei', 5, null, 'Коммутация, маршрутизация, беспроводные сети, безопасность и основы автоматизации на оборудовании Huawei.', { level: 'Начальный', exam: 'H12-811 HCIA-Datacom' }),
+  C('hcip-datacom', 'HCIP-DC', 'huawei', 'Сети', 'HCIP-Datacom-Core Technology', 'Ключевые технологии корпоративных сетей Huawei', 5, null, 'OSPF, IS-IS, BGP, MPLS, мультикаст и высокая доступность в сетях Huawei.', { exam: 'H12-821 HCIP-Datacom' }),
+];
+
+const SESSIONS0 = [
+  ['s1', 'cybersecurity-bootcamp', '2026-11-30', 'Душанбе', 'hybrid', 16, 12],
+  ['s2', 'ccna', '2026-12-07', 'Алматы', 'hybrid', 12, 5],
+  ['s3', 'encor', '2026-12-14', 'Онлайн', 'online', 16, 9],
+  ['s4', 'enarsi', '2027-01-11', 'Бишкек', 'offline', 10, 3],
+  ['s5', 'ensld', '2027-01-25', 'Ташкент', 'hybrid', 12, 2],
+  ['s6', 'spcor', '2027-02-01', 'Алматы', 'offline', 10, 4],
+  ['s7', 'cbrops', '2027-02-08', 'Душанбе', 'hybrid', 14, 6],
+  ['s8', 'cybersecurity-bootcamp', '2027-02-15', 'Онлайн', 'online', 20, 3],
+  ['s9', 'clcor', '2027-02-22', 'Онлайн', 'online', 12, 1],
+  ['s10', 'vsoss8', '2027-03-01', 'Алматы', 'hybrid', 10, 2],
+  ['s11', 'ccna', '2027-03-01', 'Бишкек', 'offline', 12, 0],
+].map(([id, course, start, city, mode, seats, booked]) => ({ id, course, start, city, mode, seats, booked }));
+
+const LEADS0 = () => {
+  const h = 36e5, now = Date.now(), L = (id, ago, status, kind, name, phone, x) => ({ id, at: now - ago * h, status, kind, name, phone, email: '', company: '', course: '', session: '', format: '', seats: 1, comment: '', topic: '', note: '', src: 'Сайт', ...x });
+  return [
+    L('l1', 0.4, 'new', 'course', 'Фируза Рахимова', '+992 90 123 45 67', { email: 'f.rakhimova@example.tj', course: 'cybersecurity-bootcamp', session: 's1', format: 'Очно', comment: 'Можно ли оплатить частями?' }),
+    L('l2', 2.6, 'new', 'course', 'Азамат Исаков', '+996 555 12 34 56', { email: 'a.isakov@example.kg', company: 'ОсОО «Сеть-Сервис»', course: 'ccna', session: 's2', format: 'Онлайн', seats: 3 }),
+    L('l3', 5.2, 'new', 'exam', 'Дилноза Юсупова', '+998 90 765 43 21', { topic: 'Экзамен 200-301 CCNA · Ташкент', comment: 'Хочу сдать в декабре, после курса' }),
+    L('l4', 27, 'work', 'corp', 'Тимур Сатыбалдиев', '+7 701 222 33 44', { email: 't.satybaldiev@example.kz', company: 'АО «Демо Банк»', seats: 8, comment: 'Нужен курс по FortiGate для восьми инженеров, удобно в январе', note: 'Отправили коммерческое предложение' }),
+    L('l5', 52, 'work', 'course', 'Алия Нурланова', '+7 777 555 66 77', { email: 'aliya.n@example.kz', course: 'vsoss8', session: 's10', format: 'Очно', seats: 2, src: 'Telegram' }),
+    L('l6', 98, 'enrolled', 'course', 'Рустам Каримов', '+992 93 444 55 66', { email: 'r.karimov@example.tj', course: 'cybersecurity-bootcamp', session: 's1', format: 'Очно', note: 'Оплата получена' }),
+    L('l7', 150, 'declined', 'course', 'Сергей Ким', '+998 95 111 22 33', { course: 'encor', session: 's3', format: 'Онлайн', note: 'Перенёс обучение на весну' }),
+  ];
+};
+
+const REVIEWS0 = [
+  { id: 'r1', visible: true, name: 'Акжолбек Конурбаев', role: 'Начальник отдела технического и сетевого сопровождения УИТ', company: 'ОАО «Коммерческий банк КЫРГЫЗСТАН»', course: 'ITIL Foundation', text: 'Вне всяких сомнений, вы не пожалеете, а только приобретёте неоценимый багаж знаний.' },
+  { id: 'r2', visible: true, name: 'Леонид Панихин', role: 'Заместитель начальника управления информационной безопасности', company: 'ОАО «Оптима Банк»', course: 'CISSP', text: 'По окончании курса для себя получили представление — куда двигаться дальше в своём профессиональном развитии.' },
+  { id: 'r3', visible: true, name: 'Уланбек Садыбакасов', role: 'Старший менеджер по ИТ', company: 'Университет Центральной Азии', course: 'ITIL Foundation', text: 'В учебном центре Green Train Center всё понравилось, а особенно — методы обучения.' },
+  { id: 'r4', visible: true, name: 'Игорь Мележик', role: 'Руководитель отдела информационной и технической безопасности', company: 'ЗАО «Альфа Телеком»', course: 'CISSP', text: 'После прохождения курсов получены новые знания, пройдено повторение и закрепление ранее полученной информации.' },
+];
+
+const TEXTS0 = {
+  eyebrow: 'Учебный центр · Алматы · Бишкек · Ташкент · Душанбе',
+  h1: 'Курсы для IT-инженеров',
+  h1b: 'в четырёх странах Центральной Азии',
+  lead: 'Авторизованные программы Cisco, VMware и Fortinet, курсы Huawei, собственные интенсивы по кибербезопасности и экзамены Pearson VUE. Очно в наших офисах или онлайн с тренером.',
+};
+
+const STEPS = [
+  ['Заявка', 'Оставьте заявку на сайте, в Telegram или WhatsApp. Менеджер перезвонит, ответит на вопросы и согласует даты и стоимость.'],
+  ['Договор и оплата', 'Работаем с частными слушателями и компаниями: договор, счёт и закрывающие документы.'],
+  ['Обучение', 'Занятия с сертифицированным тренером по материалам вендора — теория и лабораторные работы. Очно или онлайн.'],
+  ['Сертификат и экзамен', 'Сертификат об окончании курса. Экзамен вендора можно сдать здесь же — в нашем центре тестирования Pearson VUE.'],
+];
+
+/* ---------- Store ---------- */
+const KEY = 'gtc-concept-v1';
+// Keeps the demo schedule in the future: if most dates have passed, shift them all by whole weeks.
+function fresh(list) {
+  const t = today();
+  if (!list.length || list.filter(s => parse(s.start) >= t).length >= Math.min(5, list.length)) return list;
+  const min = Math.min(...list.map(s => +parse(s.start)));
+  const weeks = Math.ceil((t - min) / (7 * DAY));
+  return list.map(s => ({ ...s, start: iso(addDays(parse(s.start), weeks * 7)) }));
+}
+const seed = () => ({ courses: structuredClone(COURSES0), sessions: fresh(structuredClone(SESSIONS0)), leads: LEADS0(), reviews: structuredClone(REVIEWS0), texts: { ...TEXTS0 } });
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { saved = {}; }
+let DB = saved.db && Array.isArray(saved.db.courses) ? saved.db : seed();
+DB.sessions = fresh(DB.sessions);
+const UI = Object.assign({ theme: 'light', ratings: {}, intro: false, review: false }, saved.ui);
+function persist() { try { localStorage.setItem(KEY, JSON.stringify({ db: DB, ui: UI })); } catch { /* private mode: keep in memory */ } }
+
+const courseById = id => DB.courses.find(c => c.id === id);
+const courseOf = s => courseById(s.course) || { id: '', title: 'Курс удалён', ru: '', code: '', vendor: 'gtc', days: 1, published: false };
+const live = () => DB.courses.filter(c => c.published);
+const upcoming = () => DB.sessions.filter(s => daysTo(s) >= 0 && courseById(s.course)?.published).sort((a, b) => a.start.localeCompare(b.start) || courseOf(a).title.localeCompare(courseOf(b).title));
+const nextOf = id => upcoming().find(s => s.course === id);
+const codeOf = c => c.code || (c.vendor === 'gtc' ? 'GTC' : '—');
+const priceOf = c => c.price ? `${nf(c.price)} ${CUR[c.cur] || '$'}` : '';
+const daysTo = s => Math.round((parse(s.start) - today()) / DAY);
+const endOf = s => addDays(parse(s.start), Math.max(1, courseOf(s).days) - 1);
+const rangeOf = s => `${ddmm(parse(s.start))} – ${ddmm(endOf(s))}`;
+const whereOf = s => s.city === 'Онлайн' ? ['Онлайн', 'с тренером в прямом эфире'] : [s.city, MODES[s.mode] || 'очно'];
+function statusOf(s) {
+  const left = s.seats - s.booked;
+  if (left <= 0) return ['full', 'Мест нет'];
+  if (left <= 4) return ['few', `Осталось ${left} ${plural(left, ['место', 'места', 'мест'])}`];
+  return ['open', 'Идёт набор'];
+}
+const pill = ([k, t]) => `<span class="pill pill--${k}">${esc(t)}</span>`;
+
+/* ---------- Departures board (the signature element) ---------- */
+const flaps = str => `<span class="flaps"><span class="sr">${esc(str)}</span>${[...str].map(ch => /[\s.\-–]/.test(ch) ? `<i class="sep" aria-hidden="true">${esc(ch)}</i>` : `<i class="fl" aria-hidden="true">${esc(ch)}</i>`).join('')}</span>`;
+function brow(s) {
+  const c = courseOf(s), d = parse(s.start), n = daysTo(s), [city, mode] = whereOf(s);
+  return `<li><a class="brow" href="#/course/${c.id}?s=${s.id}">
+    <span class="brow__date">${flaps(ddmm(d))}<small class="${n <= 7 ? 'soon' : ''}">${n <= 14 ? inDays(n) : `${WD[d.getDay()]} · до ${ddmm(endOf(s))}`}</small></span>
+    <span class="brow__code">${flaps(codeOf(c))}</span>
+    <span class="brow__title"><b>${esc(c.title)}</b><small>${esc(c.ru)}</small></span>
+    <span class="brow__where">${esc(city)}<small>${esc(mode)}</small></span>
+    <span class="brow__status">${pill(statusOf(s))}</span>
+    ${ic('arrow-right', 'brow__go')}
+  </a></li>`;
+}
+function board(list, { title = 'Ближайшие старты', head = true, foot = false, flip = false } = {}) {
+  const total = upcoming().length;
+  return `<div class="board${head ? '' : ' board--flat'}"${flip ? ' data-flip' : ''}>
+    ${head ? `<div class="board__head"><span class="live"><i></i>${esc(title)}</span><span data-clock>${clockText()}</span></div>` : ''}
+    <div class="board__cols" aria-hidden="true"><span>Старт</span><span>Код</span><span>Курс</span><span>Где</span><span>Статус</span><span></span></div>
+    ${list.length ? `<ol class="board__list">${list.map(brow).join('')}</ol>` : '<p class="board__empty">Ближайших стартов нет. Даты появятся здесь, как только их добавят в админ-панели.</p>'}
+    ${foot && total ? `<a class="board__foot" href="#/schedule">Всё расписание · ${total} ${plural(total, ['дата', 'даты', 'дат'])} ${ic('arrow-right')}</a>` : ''}
+  </div>`;
+}
+// Split-flap: codes and dates shuffle once on first load, then settle row by row.
+let flipped = false;
+function runFlip() {
+  const root = $('[data-flip]');
+  if (!root || flipped || reduced) return;
+  flipped = true;
+  const items = [];
+  $$('.brow', root).forEach((row, ri) => $$('.fl', row).forEach((el, ci) => {
+    const final = el.textContent, pool = /\d/.test(final) ? '0123456789' : 'ABCDEFGHKLMNOPRSTVX0123456789';
+    items.push({ el, final, pool, at: 300 + ri * 130 + ci * 55 });
+    el.textContent = pool[Math.random() * pool.length | 0];
+  }));
+  const t0 = performance.now();
+  let last = 0;
+  const tick = now => {
+    if (now - last >= 55) {
+      last = now;
+      for (const it of items) {
+        if (it.done) continue;
+        if (now - t0 >= it.at) { it.el.textContent = it.final; it.el.classList.add('flip'); it.done = true; }
+        else it.el.textContent = it.pool[Math.random() * it.pool.length | 0];
+      }
+    }
+    if (items.some(it => !it.done)) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ---------- Site: shell ---------- */
+const NAV = [['#/courses', 'Курсы', 'courses'], ['#/schedule', 'Расписание', 'schedule'], ['#/?s=vue', 'Экзамены'], ['#/?s=corporate', 'Компаниям'], ['#/?s=about', 'О центре'], ['#/?s=contacts', 'Контакты']];
+const brand = () => `<a class="brand" href="#/" aria-label="Green Train Center — на главную"><svg class="brand__mark" aria-hidden="true"><use href="#gtc-mark"/></svg><span>Green Train Center</span></a>`;
+function siteShell() {
+  return `<a class="skip" href="#main">К содержанию</a>
+  <header class="hdr"><div class="wrap hdr__in">
+    ${brand()}
+    <nav class="nav" aria-label="Основное меню">${NAV.map(([h, t, k]) => `<a href="${h}" data-nav="${k || ''}">${t}</a>`).join('')}</nav>
+    <div class="hdr__end">
+      <button class="kbtn" data-act="palette" aria-label="Поиск курса">${ic('search')}<span>Поиск курса</span><kbd>${KBD}</kbd></button>
+      <button class="lang" data-act="lang" aria-label="Язык сайта: русский">RU</button>
+      <button class="btn btn-primary hdr__cta" data-act="apply" data-mode="pick">Оставить заявку</button>
+      <button class="btn btn-ghost btn-icon hdr__menu" data-act="menu" aria-expanded="false" aria-controls="mnav" aria-label="Меню">${ic('menu')}</button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden><div class="wrap"><nav aria-label="Меню">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav><button class="btn btn-primary btn-lg btn-block" data-act="apply" data-mode="pick">Оставить заявку</button></div></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="ftr"><div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__about">${brand()}<p>Учебный центр для IT-специалистов: курсы вендоров, собственные программы и экзамены Pearson VUE.</p></div>
+      <div><h4>Обучение</h4><ul><li><a href="#/courses">Каталог курсов</a></li><li><a href="#/schedule">Расписание</a></li><li><a href="#/?s=vue">Экзамены Pearson VUE</a></li><li><a href="#/?s=corporate">Компаниям</a></li></ul></div>
+      <div><h4>Центр</h4><ul><li><a href="#/?s=about">О центре</a></li><li><a href="#/?s=corporate">Отзывы</a></li><li><a href="#/?s=contacts">Офисы</a></li><li><a href="https://www.youtube.com/channel/UCKtN0cknuc-N621cFdCO4Wg" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+      <div><h4>Связаться</h4><ul><li><a href="mailto:info@greentraincenter.com">info@greentraincenter.com</a></li>${OFFICES.map(o => `<li><a class="mono" href="tel:+${digits(o.phone)}">${o.phone}</a> <span class="muted">${o.city}</span></li>`).join('')}</ul></div>
+    </div>
+    <div class="ftr__bottom"><span>© ${new Date().getFullYear()} Green Train Center</span><span>Алматы · Бишкек · Ташкент · Душанбе</span></div>
+  </div></footer>`;
+}
+
+/* ---------- Site: home ---------- */
+function dirCard(v) {
+  const V = VENDORS[v], list = live().filter(c => c.vendor === v);
+  const next = upcoming().find(s => courseOf(s).vendor === v);
+  return `<a class="dir" href="#/courses?v=${v}">
+    <span class="dir__top"><span class="dir__name">${esc(V.name)}</span><span class="label">${coursesLabel(list.length)}</span></span>
+    <p>${esc(V.desc)}</p>
+    <span class="dir__codes">${list.slice(0, 5).map(c => `<code>${esc(c.code || 'BootCamp')}</code>`).join('')}</span>
+    <span class="dir__foot"><span>${next ? `Ближайший старт — ${longDate(parse(next.start))}` : 'Даты — по запросу'}</span>${ic('arrow-up-right')}</span>
+  </a>`;
+}
+const quoteCard = r => `<figure class="quote"><blockquote>${esc(r.text)}</blockquote><figcaption><b>${esc(r.name)}</b><span>${esc([r.role, r.company].filter(Boolean).join(', '))}</span>${r.course ? `<span class="tag">${esc(r.course)}</span>` : ''}</figcaption></figure>`;
+function vHome() {
+  const t = DB.texts, revs = DB.reviews.filter(r => r.visible);
+  return `
+<section class="hero" data-review="home-hero" data-review-label="Главная: первый экран и табло стартов">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow"><i></i>${esc(t.eyebrow)}</p>
+    <h1 class="hero__h1">${nw(t.h1)}${t.h1b ? ` <span class="h1b">${nw(t.h1b)}</span>` : ''}</h1>
+    <p class="hero__lead">${esc(t.lead)}</p>
+    <div class="hero__acts">
+      <button class="finder" data-act="palette">${ic('search')}<span>Найдите курс: CCNA, vSphere, FortiGate…</span><kbd>${KBD}</kbd></button>
+      <a class="btn btn-secondary btn-lg" href="#/schedule">Расписание ${ic('arrow-right')}</a>
+    </div>
+    ${board(upcoming().slice(0, 6), { foot: true, flip: true })}
+  </div>
+</section>
+<section class="vstrip" aria-label="Программы вендоров"><div class="wrap"><span class="label">Программы вендоров</span><ul><li>Cisco</li><li>VMware</li><li>Fortinet</li><li>Huawei</li><li>Pearson VUE</li></ul></div></section>
+<section class="sec" id="directions" data-review="home-dirs" data-review-label="Главная: направления">
+  <div class="wrap">
+    <div class="sec__head"><div><p class="label">Направления</p><h2 class="h2">Курсы вендоров и собственные программы</h2></div><a class="btn btn-secondary" href="#/courses">Весь каталог · ${coursesLabel(live().length)} ${ic('arrow-right')}</a></div>
+    <div class="dirs">${VORDER.map(dirCard).join('')}
+      <div class="dir dir--ask"><span class="dir__name">Не нашли свой курс?</span><p>Расскажите о задаче — подберём программу или соберём курс под вашу команду.</p><button class="btn btn-primary" data-act="apply" data-mode="pick">Подобрать курс</button></div>
+    </div>
+  </div>
+</section>
+<section class="sec" data-review="home-steps" data-review-label="Главная: как проходит обучение">
+  <div class="wrap">
+    <div class="sec__head"><div><p class="label">Как проходит обучение</p><h2 class="h2">От заявки до сертификата</h2></div></div>
+    <ol class="steps">${STEPS.map(([h, p], i) => `<li class="step"><span class="step__dot">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+  </div>
+</section>
+<section class="sec" id="corporate" data-review="home-corp" data-review-label="Главная: компаниям и отзывы">
+  <div class="wrap corp">
+    <div>
+      <p class="label">Компаниям</p>
+      <h2 class="h2">Обучим всю команду</h2>
+      <p class="sub">Соберём закрытую группу под ваши даты и задачи — на нашей площадке, у вас в офисе или онлайн.</p>
+      <ul class="checks">
+        <li>${ic('check')}<span><b>Программа под задачи команды</b><span>Сделаем упор на технологии и оборудование, с которыми работают ваши инженеры.</span></span></li>
+        <li>${ic('check')}<span><b>Закрытая группа и удобные даты</b><span>Только ваши сотрудники и расписание, которое не мешает работе.</span></span></li>
+        <li>${ic('check')}<span><b>Документы для бухгалтерии</b><span>Договор, счёт и закрывающие документы.</span></span></li>
+      </ul>
+      <button class="btn btn-dark btn-lg" data-act="apply" data-mode="corp">Обсудить обучение команды</button>
+      <div class="trusted"><p class="label">У нас учились сотрудники</p><ul><li>Коммерческий банк КЫРГЫЗСТАН</li><li>Оптима Банк</li><li>Альфа Телеком</li><li>Университет Центральной Азии</li></ul></div>
+    </div>
+    ${revs.length ? `<div class="quotes">${revs.map(quoteCard).join('')}</div>` : ''}
+  </div>
+</section>
+<section class="vue" id="vue" data-review="home-vue" data-review-label="Главная: экзамены Pearson VUE">
+  <div class="wrap vue__in">
+    <div><p class="label">Центр тестирования Pearson VUE</p><h2 class="h2">Сдайте экзамен там же, где учились</h2><p class="sub">GTC — авторизованный центр тестирования Pearson VUE. Здесь можно сдать сертификационные экзамены более 80 компаний.</p><button class="btn btn-lg" data-act="apply" data-mode="exam">Записаться на экзамен</button></div>
+    <ul class="vue__list"><li><b>Cisco</b><span>CCNA · CCNP · CyberOps</span></li><li><b>VMware</b><span>VCP-DCV и другие</span></li><li><b>CompTIA</b><span>Security+ · Network+</span></li><li><b>ISC2</b><span>CISSP · CC</span></li><li><b>Fortinet</b><span>FCP · FCSS</span></li></ul>
+  </div>
+</section>
+<section class="sec" id="about" data-review="home-about" data-review-label="Главная: о центре">
+  <div class="wrap about">
+    <div><p class="label">О центре</p><h2 class="h2">Сеть тренинга и консалтинга для IT-специалистов</h2><p class="sub">Green Train Center помогает компаниям и специалистам успевать за технологиями. Учим сетевых инженеров, системных администраторов и специалистов по безопасности — по официальным программам вендоров и по собственным курсам центра.</p><p class="sub">Занятия ведут сертифицированные тренеры, используются учебные материалы вендоров и лабораторные работы.</p></div>
+    <ul class="stats"><li><b>5+</b><span>лет на рынке образования</span></li><li><b>20+</b><span>направлений обучения</span></li><li><b>10 000+</b><span>обученных специалистов</span></li><li><b>4</b><span>офиса в Центральной Азии</span></li></ul>
+  </div>
+</section>
+<section class="sec" id="contacts" data-review="home-offices" data-review-label="Главная: офисы и контакты">
+  <div class="wrap">
+    <div class="sec__head"><div><p class="label">Контакты</p><h2 class="h2">Приходите в офис или напишите в мессенджер</h2></div><a class="btn btn-secondary" href="mailto:info@greentraincenter.com">${ic('mail')} info@greentraincenter.com</a></div>
+    <div class="offices">${OFFICES.map(o => `<article class="office">
+      <div class="office__top"><h3>${o.city}</h3><span class="office__time" data-tz="${o.tz}" title="Местное время">${ic('clock')}<span>${tzTime(o.tz)}</span></span></div>
+      <p class="label">${o.country}</p>
+      <address>${esc(o.addr)}</address>
+      <a class="office__phone" href="tel:+${digits(o.phone)}">${o.phone}</a>
+      <div class="office__acts"><a class="btn btn-secondary btn-sm" href="${o.tg}" target="_blank" rel="noopener">${ic('send')} Telegram</a><a class="btn btn-secondary btn-sm" href="https://wa.me/${o.wa}" target="_blank" rel="noopener">${ic('chat')} WhatsApp</a></div>
+    </article>`).join('')}</div>
+  </div>
+</section>`;
+}
+
+/* ---------- Site: catalog ---------- */
+const CAT = { v: 'all', d: 'all', len: 'all', q: '', dated: false, sort: 'date' };
+function vCatalog(q) {
+  Object.assign(CAT, { v: VENDORS[q.get('v')] ? q.get('v') : 'all', d: 'all', len: 'all', q: q.get('q') || '', dated: false });
+  return `<section class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Навигация"><a href="#/">Главная</a><span aria-hidden="true">/</span><span>Курсы</span></nav>
+    <h1>Каталог курсов</h1>
+    <p>${coursesLabel(live().length)} по программам Cisco, VMware, Fortinet и Huawei и собственные курсы GTC. Найдите по названию или коду — или отфильтруйте по направлению.</p>
+  </div></section>
+  <div class="wrap cat" data-review="catalog" data-review-label="Каталог курсов">
+    <aside class="filters" id="filters" aria-label="Фильтры"></aside>
+    <div>
+      <div class="cat__bar">
+        <label class="search">${ic('search')}<input class="input" type="search" placeholder="Название или код: CCNA, vSphere…" value="${esc(CAT.q)}" data-cat-q aria-label="Поиск по каталогу"></label>
+        <select class="select" data-cat-sort aria-label="Сортировка"><option value="date">Сначала ближайшие</option><option value="name">По названию</option><option value="days">Сначала короткие</option></select>
+      </div>
+      <p class="cat__count" id="catCount" aria-live="polite"></p>
+      <div id="catList"></div>
+    </div>
+  </div>`;
+}
+const lenOk = (c, v) => v === 'all' || (v === 'short' ? c.days <= 3 : c.days >= 4);
+function catFiltered(skip) {
+  const q = norm(CAT.q).trim();
+  return live().filter(c =>
+    (skip === 'v' || CAT.v === 'all' || c.vendor === CAT.v) &&
+    (skip === 'd' || CAT.d === 'all' || c.dir === CAT.d) &&
+    (skip === 'len' || lenOk(c, CAT.len)) &&
+    (!CAT.dated || nextOf(c.id)) &&
+    (!q || q.split(/\s+/).every(w => norm([c.code, c.title, c.ru, VENDORS[c.vendor].name, c.dir, c.exam].join(' ')).includes(w))));
+}
+function crow(c) {
+  const n = nextOf(c.id);
+  return `<a class="crow" href="#/course/${c.id}">
+    <span class="crow__code">${esc(codeOf(c))}</span>
+    <span class="crow__title"><b>${esc(c.title)}</b><small>${esc(VENDORS[c.vendor].name.replace('Курсы ', ''))} · ${esc(c.ru)}</small></span>
+    <span class="crow__days">${daysLabel(c.days)}</span>
+    <span class="crow__next">${n ? `<b>${ddmm(parse(n.start))}</b><small>${esc(n.city)}</small>` : '<small>По запросу</small>'}</span>
+    <span class="crow__price">${priceOf(c) || '<span class="muted">—</span>'}</span>
+    ${ic('arrow-right')}
+  </a>`;
+}
+function renderCat() {
+  const opt = (k, v, label) => {
+    const n = catFiltered(k).filter(c => v === 'all' || (k === 'v' ? c.vendor === v : k === 'd' ? c.dir === v : lenOk(c, v))).length;
+    return `<button class="fopt" data-act="cat" data-k="${k}" data-v="${esc(v)}" aria-pressed="${CAT[k] === v}">${esc(label)}<span class="n">${n}</span></button>`;
+  };
+  $('#filters').innerHTML = `
+    <div class="fgroup"><h3 class="label">Вендор</h3>${opt('v', 'all', 'Все вендоры')}${VORDER.map(v => opt('v', v, VENDORS[v].name)).join('')}</div>
+    <div class="fgroup"><h3 class="label">Направление</h3>${opt('d', 'all', 'Все направления')}${DIRS.map(d => opt('d', d, d)).join('')}</div>
+    <div class="fgroup"><h3 class="label">Длительность</h3>${opt('len', 'all', 'Любая')}${opt('len', 'short', '1–3 дня')}${opt('len', 'long', '4–5 дней')}</div>
+    <div class="fgroup"><button class="fswitch" data-act="cat-dated" role="switch" aria-checked="${CAT.dated}"><span>Только с датой старта</span><span class="switch" aria-checked="${CAT.dated}"></span></button></div>`;
+  const nx = c => nextOf(c.id)?.start || '9999';
+  const list = catFiltered().sort(CAT.sort === 'name' ? (a, b) => a.title.localeCompare(b.title)
+    : CAT.sort === 'days' ? (a, b) => a.days - b.days || a.title.localeCompare(b.title)
+    : (a, b) => nx(a).localeCompare(nx(b)) || a.title.localeCompare(b.title));
+  $('#catCount').textContent = list.length ? `Найдено: ${coursesLabel(list.length)}` : '';
+  $('#catList').innerHTML = list.length
+    ? `<div class="clist"><div class="clist__head" aria-hidden="true"><span>Код</span><span>Курс</span><span>Длит.</span><span>Ближайший старт</span><span style="text-align:right">Цена</span><span></span></div>${list.map(crow).join('')}</div>`
+    : `<div class="empty"><b>Ничего не нашлось</b><p>Попробуйте другое название или код — или сбросьте фильтры. Не нашли нужный курс? Напишите нам, подберём.</p><div><button class="btn btn-secondary" data-act="cat-reset">Сбросить фильтры</button><button class="btn btn-primary" data-act="apply" data-mode="pick">Подобрать курс</button></div></div>`;
+}
+
+/* ---------- Site: schedule ---------- */
+function byMonth(list) {
+  const groups = [];
+  list.forEach(s => { const d = parse(s.start), k = `${MON1[d.getMonth()]} ${d.getFullYear()}`, g = groups.at(-1); if (g && g[0] === k) g[1].push(s); else groups.push([k, [s]]); });
+  return groups;
+}
+function vSchedule(q) {
+  const city = CITIES.includes(q.get('city')) ? q.get('city') : 'all';
+  const groups = byMonth(upcoming().filter(s => city === 'all' || s.city === city));
+  return `<section class="phead"><div class="wrap">
+    <nav class="crumbs" aria-label="Навигация"><a href="#/">Главная</a><span aria-hidden="true">/</span><span>Расписание</span></nav>
+    <h1>Расписание курсов</h1>
+    <p>Ближайшие старты во всех офисах и онлайн. Нужна другая дата или закрытая группа — <button class="link" data-act="apply" data-mode="pick">оставьте заявку</button>, подберём.</p>
+    <div class="chips">${['all', ...CITIES].map(c => `<a class="chip" href="#/schedule${c === 'all' ? '' : '?city=' + encodeURIComponent(c)}"${c === city ? ' aria-current="true"' : ''}>${c === 'all' ? 'Все города' : c}</a>`).join('')}</div>
+  </div></section>
+  <div class="wrap sched" data-review="schedule" data-review-label="Страница расписания">
+    ${groups.length ? groups.map(([m, l]) => `<section><h2>${m}</h2>${board(l, { head: false })}</section>`).join('') : board([], { head: false })}
+  </div>`;
+}
+
+/* ---------- Site: course page ---------- */
+function vCourse(id, q) {
+  const c = courseById(id);
+  if (!c || !c.published) return vNotFound();
+  const V = VENDORS[c.vendor], ss = upcoming().filter(s => s.course === id);
+  const sel = ss.find(s => s.id === q.get('s') && statusOf(s)[0] !== 'full') || ss.find(s => statusOf(s)[0] !== 'full');
+  const topics = (c.program || []).reduce((n, m) => n + m[1].length, 0);
+  const rel = live().filter(x => x.vendor === c.vendor && x.id !== c.id).sort((a, b) => (nextOf(a.id)?.start || '9').localeCompare(nextOf(b.id)?.start || '9')).slice(0, 3);
+  const pr = priceOf(c);
+  return `<div class="wrap course">
+  <article data-review="course" data-review-label="Страница курса: описание и программа">
+    <nav class="crumbs" aria-label="Навигация"><a href="#/">Главная</a><span aria-hidden="true">/</span><a href="#/courses">Курсы</a><span aria-hidden="true">/</span><a href="#/courses?v=${c.vendor}">${esc(V.name)}</a></nav>
+    <div class="course__tags"><span class="tag">${esc(V.name)}</span>${c.code ? `<span class="tag mono">${esc(c.code)}</span>` : ''}<span class="tag">${esc(c.dir)}</span></div>
+    <h1>${esc(c.title)}</h1>
+    <p class="course__ru">${esc(c.ru)}</p>
+    ${c.desc ? `<p class="course__lead">${esc(c.desc)}</p>` : ''}
+    <div class="course__mcta"><button class="btn btn-primary btn-lg" data-act="apply" data-course="${c.id}">Записаться</button><span>${sel ? `Ближайший старт — ${longDate(parse(sel.start))}, ${esc(sel.city)}` : 'Даты — по запросу'}</span></div>
+    <dl class="facts">
+      <div class="fact"><dt class="label">Длительность</dt><dd><b>${daysLabel(c.days)} · ${c.hours} ак. ч</b></dd></div>
+      <div class="fact"><dt class="label">Формат</dt><dd><b>Очно или онлайн</b></dd></div>
+      <div class="fact"><dt class="label">Уровень</dt><dd><b>${esc(c.level || '—')}</b></dd></div>
+      <div class="fact"><dt class="label">${c.exam ? 'Экзамен' : 'Документ'}</dt><dd><b>${esc(c.exam || 'Сертификат GTC')}</b></dd></div>
+    </dl>
+    <section class="csec"><h2>Программа</h2>
+      ${c.program?.length ? `<p class="csec__sub">${c.program.length} ${plural(c.program.length, ['модуль', 'модуля', 'модулей'])} · ${topics} ${plural(topics, ['тема', 'темы', 'тем'])}</p>
+      <ol class="prog">${c.program.map(([t, list], i) => `<li><details${i === 0 ? ' open' : ''}><summary><span class="prog__n">${p2(i + 1)}</span><span class="prog__t">${esc(t)}</span><span class="prog__c">${list.length} ${plural(list.length, ['тема', 'темы', 'тем'])}</span>${ic('chev-down')}</summary><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details></li>`).join('')}</ol>`
+      : `<div class="note"><p>Курс идёт по официальной программе ${esc(V.name)}. Пришлём подробную программу по модулям на почту или в Telegram.</p><button class="btn btn-secondary" data-act="apply" data-mode="program" data-course="${c.id}">${ic('mail')} Получить программу</button></div>`}
+    </section>
+    ${c.for?.length ? `<section class="csec"><h2>Кому подойдёт</h2><ul class="bul">${c.for.map(f => `<li>${ic('check')}<span>${esc(f)}</span></li>`).join('')}</ul></section>` : ''}
+    ${c.pre ? `<section class="csec"><h2>Что нужно знать заранее</h2><p class="csec__p">${esc(c.pre)}</p></section>` : ''}
+  </article>
+  <aside class="buy" data-review="course-buy" data-review-label="Страница курса: блок записи">
+    <div class="buy__card">
+      <p class="label">Стоимость</p>
+      <p class="buy__price">${pr || 'По запросу'}</p>
+      <p class="hint">${pr ? 'за одного слушателя' : 'Рассчитаем для вас или для группы'}</p>
+      <fieldset class="sessions"><legend class="label">Даты</legend>
+        ${ss.length ? ss.map(s => { const [city, mode] = whereOf(s), st = statusOf(s); return `<label class="sess"><input type="radio" name="sess" value="${s.id}"${s === sel ? ' checked' : ''}${st[0] === 'full' ? ' disabled' : ''}><span><b>${rangeOf(s)}</b><small>${esc(city)} · ${esc(mode)}</small>${pill(st)}</span></label>`; }).join('') : '<p class="hint">Ближайших дат пока нет — соберём группу по заявке.</p>'}
+      </fieldset>
+      <button class="btn btn-primary btn-lg btn-block" data-act="apply" data-course="${c.id}">Записаться</button>
+      <a class="btn btn-secondary btn-block" href="${OFFICES[0].tg}" target="_blank" rel="noopener">${ic('send')} Спросить в Telegram</a>
+      <p class="hint">Менеджер свяжется в рабочее время, ответит на вопросы и согласует детали.</p>
+    </div>
+  </aside>
+  </div>
+  ${rel.length ? `<section class="wrap related"><h2>Ещё курсы ${esc(V.name.replace('Курсы ', ''))}</h2><div class="rgrid">${rel.map(x => { const n = nextOf(x.id); return `<a class="rcard" href="#/course/${x.id}"><code>${esc(codeOf(x))}</code><b>${esc(x.title)}</b><span>${n ? `Старт ${longDate(parse(n.start))} · ${esc(n.city)}` : 'Даты по запросу'}</span></a>`; }).join('')}</div></section>` : ''}`;
+}
+const vNotFound = () => `<section class="phead"><div class="wrap"><h1>Страница не найдена</h1><p>Возможно, курс сняли с сайта или ссылка устарела. <a class="link" href="#/courses">Открыть каталог</a></p></div></section>`;
+
+function renderSite(parts, q) {
+  if (!$('#main')) $('#site').innerHTML = siteShell();
+  const v = parts[0] || '';
+  let html, title = 'Green Train Center';
+  if (!v) { html = vHome(); title = 'Green Train Center — IT-курсы в Алматы, Бишкеке, Ташкенте и Душанбе'; }
+  else if (v === 'courses') { html = vCatalog(q); title = 'Каталог курсов — Green Train Center'; }
+  else if (v === 'schedule') { html = vSchedule(q); title = 'Расписание курсов — Green Train Center'; }
+  else if (v === 'course') { html = vCourse(parts[1], q); title = `${courseById(parts[1])?.title || 'Курс'} — Green Train Center`; }
+  else html = vNotFound();
+  $('#main').innerHTML = html;
+  document.title = title;
+  const cur = v === 'course' ? 'courses' : v;
+  $$('.nav a').forEach(a => a.dataset.nav && a.dataset.nav === cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (v === 'courses') { renderCat(); $('[data-cat-sort]').value = CAT.sort; }
+  if (!v) runFlip();
+}
+
+/* ---------- Application form (sheet) ---------- */
+const SHEET = {
+  course: ['Запись на курс', 'Отправить заявку'],
+  corp: ['Обучение для команды', 'Отправить запрос'],
+  exam: ['Запись на экзамен Pearson VUE', 'Отправить заявку'],
+  pick: ['Подберём курс', 'Отправить заявку'],
+  program: ['Программа курса', 'Получить программу'],
+};
+const phoneHint = cc => COUNTRY[cc].map(n => '0'.repeat(n)).join(' ');
+const stepper = (label, v = 1) => `<div class="field"><label for="f-seats">${label}</label><div class="stepper"><button type="button" data-act="step" data-d="-1" aria-label="Меньше">−</button><input id="f-seats" name="seats" type="number" min="1" max="100" value="${v}" inputmode="numeric"><button type="button" data-act="step" data-d="1" aria-label="Больше">+</button></div></div>`;
+function openApply(b) {
+  const mode = SHEET[b.dataset.mode] ? b.dataset.mode : (b.dataset.course ? 'course' : 'pick');
+  const c = courseById(b.dataset.course);
+  const ss = c ? upcoming().filter(s => s.course === c.id && statusOf(s)[0] !== 'full') : [];
+  const picked = $('input[name=sess]:checked')?.value;
+  const sid = mode === 'course' ? (ss.find(s => s.id === picked) || ss[0])?.id || '' : '';
+  const cc = CITY_CC[ss.find(s => s.id === sid)?.city] || '992';
+  const [title, cta] = SHEET[mode];
+  const sub = { course: c ? esc(c.title) : '', corp: 'Соберём закрытую группу под ваши даты и задачи.', exam: 'Сдайте сертификационный экзамен в нашем центре тестирования.', pick: 'Расскажите, чему хотите научиться, — менеджер подберёт курс и даты.', program: c ? `Пришлём подробную программу курса ${esc(c.title)}.` : '' }[mode];
+  const ph = { course: 'Вопросы по программе, удобное время для звонка', corp: 'Какие технологии и оборудование, сроки, город', exam: 'Желаемая дата экзамена', pick: 'Чем занимаетесь и чему хотите научиться' }[mode];
+  const d = $('#sheet');
+  d.innerHTML = `<form class="sheet__in" id="applyForm" novalidate data-mode="${mode}" data-course="${c?.id || ''}">
+    <header class="sheet__head"><div tabindex="-1" autofocus><h2 id="sheetTitle">${title}</h2><p>${sub}</p></div><button type="button" class="btn btn-ghost btn-icon" data-close aria-label="Закрыть">${ic('x')}</button></header>
+    <div class="sheet__body" data-review="form" data-review-label="Форма заявки">
+      ${mode === 'course' ? `<div class="field"><label for="f-sess">Дата</label><select class="select" id="f-sess" name="session">${ss.map(s => `<option value="${s.id}"${s.id === sid ? ' selected' : ''}>${rangeOf(s)} · ${esc(s.city)}</option>`).join('')}<option value=""${sid ? '' : ' selected'}>Другая дата — обсудим</option></select></div>` : ''}
+      ${mode === 'pick' ? `<div class="field"><label for="f-course">Курс <span class="opt">если уже выбрали</span></label><select class="select" id="f-course" name="course"><option value="">Пока не выбрал — нужна консультация</option>${VORDER.map(v => `<optgroup label="${esc(VENDORS[v].name)}">${live().filter(x => x.vendor === v).map(x => `<option value="${x.id}">${esc((x.code ? x.code + ' — ' : '') + x.title)}</option>`).join('')}</optgroup>`).join('')}</select></div>` : ''}
+      ${mode === 'exam' ? `<div class="grid2"><div class="field"><label for="f-exam">Экзамен</label><input class="input" id="f-exam" name="exam" placeholder="Например, 200-301 CCNA"></div><div class="field"><label for="f-city">Где сдавать</label><select class="select" id="f-city" name="city">${OFFICES.map(o => `<option>${o.city}</option>`).join('')}</select></div></div>` : ''}
+      <div class="field"><label for="f-name">Имя и фамилия</label><input class="input" id="f-name" name="name" autocomplete="name" placeholder="Фируза Рахимова" required><p class="err" id="f-name-err" hidden></p></div>
+      <div class="field"><label for="f-phone">Телефон</label><div class="phone"><select class="select" name="cc" aria-label="Код страны">${Object.keys(COUNTRY).map(k => `<option value="${k}"${k === cc ? ' selected' : ''}>+${k}</option>`).join('')}</select><input class="input mono" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="${phoneHint(cc)}" required></div><p class="err" id="f-phone-err" hidden></p></div>
+      <div class="grid2">
+        <div class="field"><label for="f-email">Почта <span class="opt">необязательно</span></label><input class="input" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com"><p class="err" id="f-email-err" hidden></p></div>
+        ${mode === 'program' ? '' : `<div class="field"><label for="f-company">Компания${mode === 'corp' ? '' : ' <span class="opt">необязательно</span>'}</label><input class="input" id="f-company" name="company" autocomplete="organization"><p class="err" id="f-company-err" hidden></p></div>`}
+      </div>
+      ${mode === 'course' ? `<div class="grid2"><fieldset class="field"><legend class="flabel" style="margin-bottom:6px">Формат</legend><div class="seg seg--block"><label><input type="radio" name="format" value="Очно" checked><span>Очно</span></label><label><input type="radio" name="format" value="Онлайн"><span>Онлайн</span></label></div></fieldset>${stepper('Слушателей')}</div>` : ''}
+      ${mode === 'corp' ? stepper('Сколько сотрудников', 6) : ''}
+      ${ph ? `<div class="field"><label for="f-comment">Комментарий <span class="opt">необязательно</span></label><textarea class="textarea" id="f-comment" name="comment" rows="3" placeholder="${ph}"></textarea></div>` : ''}
+      <label class="consent"><input type="checkbox" name="consent" id="f-consent"><span>Согласен(на) на обработку персональных данных для связи по заявке</span></label>
+      <p class="err" id="f-consent-err" hidden></p>
+    </div>
+    <footer class="sheet__foot"><button class="btn btn-primary btn-lg" type="submit">${cta}</button></footer>
+  </form>`;
+  d.showModal();
+  decorate();
+  requestAnimationFrame(() => $('#f-name')?.focus());
+}
+function fmtPhone(inp) {
+  const groups = COUNTRY[inp.form.elements.cc.value], max = groups.reduce((a, b) => a + b);
+  let d = digits(inp.value);
+  const cc = inp.form.elements.cc.value;
+  if (d.length > max && d.startsWith(cc)) d = d.slice(cc.length);
+  d = d.slice(0, max);
+  const out = [];
+  let i = 0;
+  for (const g of groups) { if (i >= d.length) break; out.push(d.slice(i, i + g)); i += g; }
+  inp.value = out.join(' ');
+}
+function setErr(id, msg) {
+  const el = document.getElementById(id), er = document.getElementById(id + '-err');
+  if (!el || !er) return !msg;
+  er.textContent = msg || '';
+  er.hidden = !msg;
+  el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  if (msg) el.setAttribute('aria-describedby', id + '-err'); else el.removeAttribute('aria-describedby');
+  return !msg;
+}
+function submitApply(f) {
+  const v = Object.fromEntries(new FormData(f));
+  const mode = f.dataset.mode, need = COUNTRY[v.cc].reduce((a, b) => a + b);
+  const ok = [
+    setErr('f-name', v.name.trim().length >= 2 ? '' : 'Укажите имя и фамилию.'),
+    setErr('f-phone', digits(v.phone).length === need ? '' : `Введите номер полностью: +${v.cc} ${phoneHint(v.cc)}.`),
+    setErr('f-email', !v.email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()) ? '' : 'Проверьте почту — например, name@company.com.'),
+    mode === 'corp' ? setErr('f-company', (v.company || '').trim() ? '' : 'Укажите компанию.') : true,
+    setErr('f-consent', f.elements.consent.checked ? '' : 'Отметьте согласие, чтобы мы могли связаться с вами.'),
+  ];
+  if (ok.includes(false)) { f.querySelector('[aria-invalid=true]')?.focus(); return; }
+  const courseId = f.dataset.course || v.course || '';
+  const lead = {
+    id: uid(), at: Date.now(), status: 'new', kind: mode === 'pick' && courseId ? 'course' : mode,
+    name: v.name.trim(), phone: `+${v.cc} ${v.phone}`, email: (v.email || '').trim(), company: (v.company || '').trim(),
+    course: courseId, session: v.session || '', format: v.format || '', seats: Math.max(1, parseInt(v.seats, 10) || 1),
+    comment: (v.comment || '').trim(), topic: mode === 'exam' ? `Экзамен${v.exam ? ' ' + v.exam.trim() : ''} · ${v.city}` : '', note: '', src: 'Сайт',
+  };
+  DB.leads.unshift(lead);
+  persist();
+  syncBadges();
+  f.innerHTML = `<header class="sheet__head"><div tabindex="-1" autofocus><h2 id="sheetTitle">${mode === 'program' ? 'Запрос отправлен' : 'Заявка отправлена'}</h2></div><button type="button" class="btn btn-ghost btn-icon" data-close aria-label="Закрыть">${ic('x')}</button></header>
+  <div class="sheet__body"><div class="done" role="status">
+    <span class="done__icon">${ic('check')}</span>
+    <h2>${mode === 'program' ? 'Программа скоро придёт' : 'Спасибо, заявка у нас'}</h2>
+    <p>Менеджер свяжется с вами по номеру <span class="mono nw">${esc(lead.phone)}</span> в рабочее время.</p>
+    <div class="demo-note"><span class="label">Демо</span><p>Заявка уже в админ-панели — так её увидит менеджер.</p><a class="btn btn-secondary btn-sm" href="#/admin/leads?id=${lead.id}">Открыть заявку ${ic('arrow-right')}</a></div>
+  </div></div>
+  <footer class="sheet__foot"><button type="button" class="btn btn-dark btn-lg" data-close>Готово</button></footer>`;
+}
+
+/* ---------- Search palette ---------- */
+const PAGES = [['Каталог курсов', '#/courses', 'book'], ['Расписание', '#/schedule', 'calendar'], ['Экзамены Pearson VUE', '#/?s=vue', 'check'], ['Компаниям', '#/?s=corporate', 'users'], ['Офисы и контакты', '#/?s=contacts', 'pin'], ['Админ-панель', '#/admin', 'grid']];
+let palOn = 0;
+function openPalette() {
+  const d = $('#pal');
+  d.innerHTML = `<div class="pal__in">${ic('search')}<input id="palQ" type="text" placeholder="Курс, код или раздел…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palList" aria-label="Поиск по сайту"><kbd>Esc</kbd></div>
+    <div class="pal__list" id="palList" role="listbox" aria-label="Результаты"></div>
+    <div class="pal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> выбрать</span><span><kbd>Enter</kbd> открыть</span><span><kbd>Esc</kbd> закрыть</span></div>`;
+  if (!d.open) d.showModal();
+  renderPal('');
+  $('#palQ').focus();
+}
+function renderPal(raw) {
+  const q = norm(raw).trim(), groups = [];
+  if (!q) {
+    groups.push(['Ближайшие старты', upcoming().slice(0, 4).map(s => { const c = courseOf(s); return { href: `#/course/${c.id}?s=${s.id}`, code: codeOf(c), t: c.title, r: `${ddmm(parse(s.start))} · ${s.city}` }; })]);
+    groups.push(['Разделы', PAGES.map(([t, href, i]) => ({ href, t, i }))]);
+  } else {
+    const words = q.split(/\s+/);
+    const cs = live().filter(c => { const txt = norm([c.code, c.title, c.ru, VENDORS[c.vendor].name, c.exam, c.dir].join(' ')); return words.every(w => txt.includes(w)); }).slice(0, 8);
+    if (cs.length) groups.push(['Курсы', cs.map(c => { const n = nextOf(c.id); return { href: `#/course/${c.id}`, code: codeOf(c), t: c.title, r: n ? ddmm(parse(n.start)) : 'по запросу' }; })]);
+    const ps = PAGES.filter(([t]) => norm(t).includes(q));
+    if (ps.length) groups.push(['Разделы', ps.map(([t, href, i]) => ({ href, t, i }))]);
+  }
+  let k = 0;
+  $('#palList').innerHTML = groups.length
+    ? groups.map(([g, items]) => `<p class="pal__grp label">${g}</p>${items.map(it => `<a class="pal__item" role="option" id="po${k}" data-i="${k++}" href="${it.href}">${it.i ? ic(it.i) : `<code>${esc(it.code)}</code>`}<span class="t">${esc(it.t)}</span>${it.r ? `<small>${esc(it.r)}</small>` : ''}</a>`).join('')}`).join('')
+    : `<p class="pal__none">Ничего не нашлось по «${esc(raw)}». <button class="link" data-act="apply" data-mode="pick">Попросить подобрать курс</button></p>`;
+  palMove(0);
+}
+function palMove(i) {
+  const els = $$('.pal__item');
+  if (!els.length) return;
+  palOn = (i + els.length) % els.length;
+  els.forEach((el, j) => { el.classList.toggle('on', j === palOn); el.setAttribute('aria-selected', String(j === palOn)); });
+  els[palOn].scrollIntoView({ block: 'nearest' });
+  $('#palQ')?.setAttribute('aria-activedescendant', els[palOn].id);
+}
+
+/* ---------- Toasts, clocks ---------- */
+function toast(msg, link) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `${ic('check')}<span>${esc(msg)}</span>${link ? `<a href="${link[1]}">${esc(link[0])}</a>` : ''}`;
+  $('#toasts').append(t);
+  setTimeout(() => t.remove(), 4500);
+}
+function tick() {
+  $$('[data-clock]').forEach(el => { el.textContent = clockText(); });
+  $$('[data-tz]').forEach(el => { el.lastElementChild.textContent = tzTime(el.dataset.tz); });
+}
+
+/* =====================================================================
+   Admin panel
+   ===================================================================== */
+const ST = { new: 'Новая', work: 'В работе', enrolled: 'Записан', declined: 'Отказ' };
+const ANAV = [['', 'Сводка', 'grid'], ['leads', 'Заявки', 'inbox'], ['schedule', 'Расписание', 'calendar'], ['courses', 'Курсы', 'book'], ['texts', 'Тексты сайта', 'type'], ['reviews', 'Отзывы', 'quote']];
+const leadById = id => DB.leads.find(l => l.id === id);
+const topicOf = l => l.kind === 'course' ? (courseById(l.course)?.title || 'Курс')
+  : l.topic || { corp: 'Обучение команды', exam: 'Экзамен Pearson VUE', pick: 'Подбор курса', program: `Программа курса ${courseById(l.course)?.code || ''}`.trim() }[l.kind] || 'Заявка';
+const sessText = l => { const s = DB.sessions.find(x => x.id === l.session); return s ? `${rangeOf(s)} · ${s.city}` : (l.kind === 'course' ? 'Дата не выбрана — обсудить' : ''); };
+const seatsText = n => `${n} ${plural(n, ['слушатель', 'слушателя', 'слушателей'])}`;
+// Two-step confirm on destructive buttons, no browser dialogs.
+function sure(b, label = 'Точно удалить?') {
+  if (b.dataset.sure) return true;
+  const html = b.innerHTML;
+  b.dataset.sure = '1';
+  b.innerHTML = `${ic('trash')} ${label}`;
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.innerHTML = html; } }, 3000);
+  return false;
+}
+
+function adminShell() {
+  return `<aside class="aside">
+    <a class="aside__brand" href="#/admin"><svg aria-hidden="true"><use href="#gtc-mark"/></svg><span><b>Green Train Center</b><small>Управление сайтом</small></span></a>
+    <nav class="anav" id="anav" aria-label="Разделы админ-панели"></nav>
+    <div class="aside__foot">
+      <a class="sitecard" href="#/"><span class="dot"></span><span><b>Сайт работает</b><small>Открыть сайт</small></span>${ic('arrow-up-right')}</a>
+      <div class="me"><span class="ava">GT</span><span><b>Менеджер</b><small>info@greentraincenter.com</small></span></div>
+    </div>
+  </aside>
+  <main class="amain" id="amain" tabindex="-1"></main>`;
+}
+function syncBadges() {
+  const nav = $('#anav');
+  if (!nav) return;
+  const n = DB.leads.filter(l => l.status === 'new').length, cur = nav.dataset.cur || '';
+  nav.innerHTML = ANAV.map(([k, t, i]) => `<a href="#/admin${k ? '/' + k : ''}"${k === cur ? ' aria-current="page"' : ''}>${ic(i)}<span>${t}</span>${k === 'leads' && n ? `<span class="badge" title="Новых заявок: ${n}">${n}</span>` : ''}</a>`).join('');
+}
+function renderAdmin(parts, q, soft) {
+  if (!$('#amain')) $('#admin').innerHTML = adminShell();
+  const v = parts[0] || '';
+  $('#anav').dataset.cur = v === 'course' ? 'courses' : v;
+  syncBadges();
+  const m = $('#amain');
+  if (!v) m.innerHTML = aDash();
+  else if (v === 'leads') { m.innerHTML = aLeads(q, soft); renderLeads(); if (!soft && q.get('id')) openLead(q.get('id')); }
+  else if (v === 'schedule') m.innerHTML = aSchedule();
+  else if (v === 'courses') { m.innerHTML = aCourses(q, soft); renderCourses(); }
+  else if (v === 'course') { m.innerHTML = aCourseEdit(parts[1]); if (DRAFT) { renderMods(); renderPreview(); } }
+  else if (v === 'texts') { m.innerHTML = aTexts(); renderHeroPv(); }
+  else if (v === 'reviews') m.innerHTML = aReviews();
+  else m.innerHTML = `<div class="apage"><div class="acard aempty"><b>Раздел не найден</b><a class="link" href="#/admin">Вернуться на сводку</a></div></div>`;
+  const sec = ANAV.find(a => a[0] === $('#anav').dataset.cur);
+  document.title = `${sec ? sec[1] : 'Админ-панель'} — управление сайтом GTC`;
+}
+
+/* ---------- Admin: dashboard ---------- */
+function aDash() {
+  const d = new Date(), h = d.getHours();
+  const nw = DB.leads.filter(l => l.status === 'new');
+  const up = upcoming(), next = up[0];
+  const noPrice = live().filter(c => !c.price).length;
+  const few = up.filter(s => statusOf(s)[0] === 'few').slice(0, 2);
+  const base = [3, 5, 2, 4, 6, 3, 1, 4, 7, 5, 3, 6, 4, 2]; // demo traffic for the last 14 days, plus real leads
+  const series = base.map((b, i) => { const day = addDays(today(), i - 13), end = addDays(day, 1); return b + DB.leads.filter(l => l.at >= +day && l.at < +end).length; });
+  const max = Math.max(...series);
+  const todos = [];
+  if (nw.length) todos.push(['info', 'inbox', `${nw.length} ${plural(nw.length, ['новая заявка ждёт', 'новые заявки ждут', 'новых заявок ждут'])} ответа`, 'Открыть', '#/admin/leads?st=new']);
+  few.forEach(s => todos.push(['warn', 'users', `${courseOf(s).code || courseOf(s).title}, ${ddmm(parse(s.start))}: ${statusOf(s)[1].toLowerCase()}`, 'Расписание', '#/admin/schedule']));
+  if (noPrice) todos.push(['', 'tag', `У ${noPrice} ${plural(noPrice, ['курса', 'курсов', 'курсов'])} не указана цена — на сайте написано «по запросу»`, 'Указать', '#/admin/courses?f=noprice']);
+  if (!todos.length) todos.push(['ok', 'check', 'Всё в порядке — срочных дел нет.', '', '']);
+  return `<div class="apage" data-review="a-dash" data-review-label="Админка: сводка">
+    <div class="ahead"><div><h1>${h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер'}!</h1><p>${cap(WDL[d.getDay()])}, ${longDate(d)}. Вот что происходит на сайте.</p></div><a class="btn btn-secondary" href="#/">${ic('eye')} Посмотреть сайт</a></div>
+    <div class="tiles">
+      <a class="acard tile" href="#/admin/leads?st=new"><span class="label">Новые заявки</span><span class="tile__n">${nw.length}</span><span class="tile__sub">${nw.length ? 'Ждут ответа — откройте и позвоните' : 'На все заявки ответили'}</span></a>
+      ${next ? `<a class="acard tile" href="#/admin/schedule"><span class="label">Ближайший старт · ${inDays(daysTo(next))}</span><span class="tile__t">${esc(courseOf(next).title)}</span><span class="tile__sub">${rangeOf(next)} · ${esc(next.city)}</span><span class="progress" style="--v:${Math.min(1, next.booked / next.seats)}"><i></i></span><span class="tile__sub">Записались ${next.booked} из ${next.seats}</span></a>`
+      : `<a class="acard tile" href="#/admin/schedule"><span class="label">Ближайший старт</span><span class="tile__t">Дат пока нет</span><span class="tile__sub">Добавьте дату курса — она появится на сайте</span></a>`}
+      <div class="acard tile"><span class="label">Заявки за 2 недели</span><span class="tile__n">${series.reduce((a, b) => a + b, 0)}</span><svg class="spark" viewBox="0 0 140 44" preserveAspectRatio="none" aria-hidden="true">${series.map((v, i) => { const hh = Math.max(3, v / max * 42); return `<rect x="${i * 10 + 1}" y="${44 - hh}" width="7" height="${hh}" rx="1.5" fill="currentColor"/>`; }).join('')}</svg></div>
+    </div>
+    <div class="agrid">
+      <section class="acard"><div class="acard__head"><h2>Требует внимания</h2></div><ul class="todo">${todos.map(([tone, i, t, a, href]) => `<li><span class="todo__ic ${tone}">${ic(i)}</span><p>${esc(t)}</p>${a ? `<a class="btn btn-secondary btn-sm" href="${href}">${a}</a>` : ''}</li>`).join('')}</ul></section>
+      <section class="acard"><div class="acard__head"><h2>Последние заявки</h2><a class="btn btn-ghost btn-sm" href="#/admin/leads">Все заявки ${ic('arrow-right')}</a></div>
+        ${DB.leads.length ? `<table class="atable"><tbody>${DB.leads.slice(0, 5).map(l => `<tr class="click" data-act="lead-go" data-id="${l.id}"><td><button class="linkbtn" data-act="lead-go" data-id="${l.id}">${esc(l.name)}</button><small>${esc(topicOf(l))}</small></td><td class="r">${pill([l.status, ST[l.status]])}<small>${ago(l.at)}</small></td></tr>`).join('')}</tbody></table>` : '<div class="aempty"><b>Заявок пока нет</b>Новые заявки с сайта появятся здесь.</div>'}
+      </section>
+    </div>
+  </div>`;
+}
+
+/* ---------- Admin: leads ---------- */
+const LS = { st: 'all', q: '' };
+function aLeads(q, soft) {
+  LS.st = ST[q.get('st')] ? q.get('st') : 'all';
+  if (!soft) LS.q = '';
+  const cnt = k => k === 'all' ? DB.leads.length : DB.leads.filter(l => l.status === k).length;
+  return `<div class="apage" data-review="a-leads" data-review-label="Админка: заявки">
+    <div class="ahead"><div><h1>Заявки</h1><p>Все заявки с сайта в одном месте. Новые также приходят в Telegram.</p></div><button class="btn btn-secondary" data-act="export">${ic('download')} Скачать для Excel</button></div>
+    <nav class="tabs" aria-label="Статус заявки">${[['all', 'Все'], ...Object.entries(ST)].map(([k, t]) => `<a href="#/admin/leads${k === 'all' ? '' : '?st=' + k}"${k === LS.st ? ' aria-current="page"' : ''}>${t}<span class="n">${cnt(k)}</span></a>`).join('')}</nav>
+    <div class="acard"><div class="acard__tools"><label class="search">${ic('search')}<input class="input" type="search" placeholder="Имя, телефон или компания" value="${esc(LS.q)}" data-lq aria-label="Поиск заявок"></label></div><div id="leadList"></div></div>
+  </div>`;
+}
+function renderLeads() {
+  const q = norm(LS.q).trim();
+  const list = DB.leads.filter(l => (LS.st === 'all' || l.status === LS.st) && (!q || norm([l.name, l.phone, digits(l.phone), l.company, l.email, topicOf(l)].join(' ')).includes(q)));
+  $('#leadList').innerHTML = list.length
+    ? `<table class="atable"><thead><tr><th>Кто</th><th>Что интересует</th><th class="hm">Телефон</th><th class="hm">Когда</th><th class="r">Статус</th></tr></thead><tbody>${list.map(l => `<tr class="click" data-act="lead" data-id="${l.id}">
+        <td><button class="linkbtn" data-act="lead" data-id="${l.id}">${esc(l.name)}</button><small>${esc(l.company || (l.seats > 1 ? seatsText(l.seats) : 'Частное лицо'))}</small></td>
+        <td>${esc(topicOf(l))}${sessText(l) ? `<small>${esc(sessText(l))}</small>` : ''}</td>
+        <td class="hm num">${esc(l.phone)}</td><td class="hm">${ago(l.at)}</td><td class="r">${pill([l.status, ST[l.status]])}</td></tr>`).join('')}</tbody></table>`
+    : `<div class="aempty"><b>${q ? 'Ничего не нашлось' : 'Здесь пока пусто'}</b>${q ? 'Проверьте имя или номер телефона.' : 'Заявки с этим статусом появятся здесь.'}</div>`;
+}
+function openLead(id) {
+  const l = leadById(id);
+  if (!l) return;
+  const d = $('#drawer'), ph = digits(l.phone);
+  d.innerHTML = `<div class="sheet__in">
+    <header class="sheet__head"><div tabindex="-1" autofocus><p class="label">Заявка · ${ago(l.at)}</p><h2 id="drawerTitle">${esc(l.name)}</h2>${l.company ? `<p>${esc(l.company)}</p>` : ''}</div><button class="btn btn-ghost btn-icon" data-close aria-label="Закрыть">${ic('x')}</button></header>
+    <div class="sheet__body">
+      <div class="field"><span class="flabel" id="stl">Статус</span><div class="seg seg--block" role="radiogroup" aria-labelledby="stl">${Object.entries(ST).map(([k, t]) => `<button type="button" role="radio" aria-checked="${l.status === k}" data-act="lead-st" data-id="${l.id}" data-st="${k}">${t}</button>`).join('')}</div></div>
+      <div class="cacts"><a class="btn btn-primary" href="tel:+${ph}">${ic('phone')} Позвонить</a><a class="btn btn-secondary" href="https://wa.me/${ph}" target="_blank" rel="noopener">${ic('chat')} WhatsApp</a>${l.email ? `<a class="btn btn-secondary" href="mailto:${esc(l.email)}">${ic('mail')} Письмо</a>` : ''}</div>
+      <dl class="kv">
+        <div><dt>Телефон</dt><dd class="mono">${esc(l.phone)}</dd></div>
+        <div><dt>Почта</dt><dd>${esc(l.email) || '—'}</dd></div>
+        <div><dt>Что интересует</dt><dd>${esc(topicOf(l))}</dd></div>
+        ${l.kind === 'course' ? `<div><dt>Дата курса</dt><dd>${esc(sessText(l))}</dd></div><div><dt>Формат</dt><dd>${esc(l.format || '—')}</dd></div>` : ''}
+        <div><dt>Слушателей</dt><dd>${l.seats || 1}</dd></div>
+        <div><dt>Комментарий</dt><dd>${esc(l.comment) || '—'}</dd></div>
+        <div><dt>Пришла</dt><dd>${fullDT(l.at)} · ${esc(l.src)}</dd></div>
+      </dl>
+      <div class="field"><label for="lnote">Заметка для коллег</label><textarea class="textarea" id="lnote" placeholder="Например: перезвонить в понедельник, нужен счёт на компанию">${esc(l.note)}</textarea><span class="hint">Видна только в админ-панели.</span></div>
+    </div>
+    <footer class="sheet__foot"><button class="btn btn-ghost btn-danger" data-act="lead-del" data-id="${l.id}">${ic('trash')} Удалить</button><button class="btn btn-dark" data-act="lead-note" data-id="${l.id}">Сохранить заметку</button></footer>
+  </div>`;
+  if (!d.open) d.showModal();
+}
+function exportCSV() {
+  const head = ['№', 'Пришла', 'Имя', 'Телефон', 'Почта', 'Компания', 'Что интересует', 'Дата курса', 'Формат', 'Слушателей', 'Статус', 'Комментарий', 'Заметка'];
+  const rows = DB.leads.slice().reverse().map((l, i) => [i + 1, fullDT(l.at), l.name, l.phone, l.email, l.company, topicOf(l), sessText(l), l.format, l.seats, ST[l.status], l.comment, l.note]);
+  const csv = [head, ...rows].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = `GTC-zayavki-${iso(today())}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Файл скачан — откройте его в Excel');
+}
+
+/* ---------- Admin: schedule ---------- */
+function aSchedule() {
+  const groups = byMonth(DB.sessions.filter(s => daysTo(s) >= 0).sort((a, b) => a.start.localeCompare(b.start)));
+  return `<div class="apage" data-review="a-schedule" data-review-label="Админка: расписание">
+    <div class="ahead"><div><h1>Расписание</h1><p>Эти даты посетители видят на сайте — в табло на главной, в расписании и на страницах курсов.</p></div><button class="btn btn-primary" data-act="sess-new">${ic('plus')} Добавить дату</button></div>
+    ${groups.length ? groups.map(([m, l]) => `<section class="acard agroup"><div class="acard__head"><h2>${m}</h2><span class="label">${coursesLabel(l.length)}</span></div>
+      <table class="atable atable--fixed"><colgroup><col style="width:150px"><col><col class="hm" style="width:190px"><col class="hm" style="width:150px"><col style="width:170px"></colgroup><thead><tr><th>Даты</th><th>Курс</th><th class="hm">Где</th><th class="hm">Места</th><th class="r">На сайте</th></tr></thead><tbody>${l.map(s => { const c = courseOf(s), [city, mode] = whereOf(s); return `<tr class="click" data-act="sess-edit" data-id="${s.id}">
+        <td class="num">${rangeOf(s)}<small>${WD[parse(s.start).getDay()]} – ${WD[endOf(s).getDay()]}</small></td>
+        <td><button class="linkbtn" data-act="sess-edit" data-id="${s.id}">${esc(c.title)}</button><small>${esc(c.code || VENDORS[c.vendor].name)}${c.published ? '' : ' · курс скрыт с сайта'}</small></td>
+        <td class="hm">${esc(city)}<small>${esc(mode)}</small></td>
+        <td class="hm"><div class="seats"><span>${s.booked} из ${s.seats}</span><span class="progress" style="--v:${Math.min(1, s.booked / s.seats)}"><i></i></span></div></td>
+        <td class="r">${pill(statusOf(s))}</td></tr>`; }).join('')}</tbody></table></section>`).join('')
+    : `<div class="acard aempty"><b>Дат пока нет</b>Добавьте первую дату — она сразу появится в табло на главной.<p style="margin-top:14px"><button class="btn btn-primary" data-act="sess-new">${ic('plus')} Добавить дату</button></p></div>`}
+  </div>`;
+}
+const nextMonday = () => { const t = today(); return addDays(t, ((8 - t.getDay()) % 7) || 7); };
+function openSess(id) {
+  const s = id ? DB.sessions.find(x => x.id === id) : { course: 'ccna', start: iso(nextMonday()), city: 'Душанбе', mode: 'hybrid', seats: 12, booked: 0 };
+  if (!s) return;
+  const d = $('#mdl');
+  d.innerHTML = `<form id="sessForm" novalidate data-id="${id || ''}">
+    <header class="mdl__head"><div tabindex="-1" autofocus><h2>${id ? 'Изменить дату курса' : 'Новая дата курса'}</h2><p>Изменения сразу появятся на сайте.</p></div><button type="button" class="btn btn-ghost btn-icon" data-close aria-label="Закрыть">${ic('x')}</button></header>
+    <div class="mdl__body">
+      <div class="field"><label for="sf-course">Курс</label><select class="select" id="sf-course" name="course">${VORDER.map(v => `<optgroup label="${esc(VENDORS[v].name)}">${DB.courses.filter(c => c.vendor === v).map(c => `<option value="${c.id}"${c.id === s.course ? ' selected' : ''}>${esc((c.code ? c.code + ' — ' : '') + c.title)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+      <div class="grid2"><div class="field"><label for="sf-start">Первый день</label><input class="input" type="date" id="sf-start" name="start" value="${s.start}" required><p class="err" id="sf-start-err" hidden></p></div><div class="field"><span class="flabel">Последний день</span><p class="ro" id="sf-end">—</p></div></div>
+      <p class="hint" id="sf-hint"></p>
+      <div class="field"><label for="sf-city">Где проходит</label><select class="select" id="sf-city" name="city">${CITIES.map(c => `<option${c === s.city ? ' selected' : ''}>${c}</option>`).join('')}</select></div>
+      <fieldset class="field" id="sf-modes"><legend class="flabel" style="margin-bottom:6px">Формат</legend><div class="seg seg--block">${Object.entries(MODES).map(([k, t]) => `<label><input type="radio" name="mode" value="${k}"${k === s.mode ? ' checked' : ''}><span>${cap(t)}</span></label>`).join('')}</div></fieldset>
+      <div class="grid2"><div class="field"><label for="sf-seats">Мест в группе</label><input class="input mono" type="number" id="sf-seats" name="seats" min="1" max="200" value="${s.seats}"></div><div class="field"><label for="sf-booked">Уже записались</label><input class="input mono" type="number" id="sf-booked" name="booked" min="0" max="200" value="${s.booked}"></div></div>
+    </div>
+    <footer class="mdl__foot">${id ? `<button type="button" class="btn btn-ghost btn-danger" data-act="sess-del" data-id="${id}">${ic('trash')} Удалить</button>` : ''}<div><button type="button" class="btn btn-secondary" data-close>Отмена</button><button class="btn btn-primary" type="submit">${id ? 'Сохранить' : 'Добавить на сайт'}</button></div></footer>
+  </form>`;
+  d.showModal();
+  sessHint();
+}
+function sessHint() {
+  const f = $('#sessForm');
+  if (!f) return;
+  const c = courseById(f.elements.course.value), st = f.elements.start.value;
+  $('#sf-modes').hidden = f.elements.city.value === 'Онлайн';
+  if (!c || !st) { $('#sf-end').textContent = '—'; $('#sf-hint').textContent = ''; return; }
+  const d = parse(st), e = addDays(d, c.days - 1);
+  $('#sf-end').textContent = `${ddmm(e)}.${e.getFullYear()}`;
+  $('#sf-hint').textContent = `Курс идёт ${daysLabel(c.days)}: ${WD[d.getDay()]} ${longDate(d)} – ${WD[e.getDay()]} ${longDate(e)}.${d.getDay() % 6 === 0 ? ' Обратите внимание: первый день выпадает на выходной.' : ''}`;
+}
+function saveSess(f) {
+  const v = Object.fromEntries(new FormData(f));
+  if (!v.start) { setErr('sf-start', 'Укажите первый день курса.'); return; }
+  if (parse(v.start) < today()) { setErr('sf-start', 'Эта дата уже прошла — выберите будущую.'); return; }
+  setErr('sf-start', '');
+  const seats = Math.max(1, parseInt(v.seats, 10) || 1), booked = Math.min(seats, Math.max(0, parseInt(v.booked, 10) || 0));
+  const id = f.dataset.id, data = { course: v.course, start: v.start, city: v.city, mode: v.city === 'Онлайн' ? 'online' : (v.mode || 'offline'), seats, booked };
+  if (id) Object.assign(DB.sessions.find(s => s.id === id), data); else DB.sessions.push({ id: uid(), ...data });
+  persist();
+  $('#mdl').close();
+  refresh();
+  toast(id ? 'Дата сохранена — уже на сайте' : 'Дата добавлена — уже на сайте', ['Посмотреть', '#/']);
+}
+
+/* ---------- Admin: courses ---------- */
+const CS = { q: '', f: 'all' };
+const CF = { all: ['Все', () => true], noprice: ['Без цены', c => !c.price], hidden: ['Скрытые', c => !c.published] };
+function aCourses(q, soft) {
+  CS.f = CF[q.get('f')] ? q.get('f') : 'all';
+  if (!soft) CS.q = '';
+  return `<div class="apage" data-review="a-courses" data-review-label="Админка: список курсов">
+    <div class="ahead"><div><h1>Курсы</h1><p>Названия, цены, описания и программы. После сохранения изменения сразу видны на сайте.</p></div><a class="btn btn-primary" href="#/admin/course/new">${ic('plus')} Новый курс</a></div>
+    <div class="acard"><div class="acard__tools"><label class="search">${ic('search')}<input class="input" type="search" placeholder="Название или код курса" value="${esc(CS.q)}" data-cq aria-label="Поиск курсов"></label><div class="chips" id="csChips"></div></div><div id="courseList"></div></div>
+  </div>`;
+}
+function renderCourses() {
+  $('#csChips').innerHTML = Object.entries(CF).map(([k, [t, fn]]) => `<button class="chip" data-act="cs-f" data-f="${k}" aria-pressed="${CS.f === k}">${t} <span class="mono">${DB.courses.filter(fn).length}</span></button>`).join('');
+  const q = norm(CS.q).trim();
+  const list = DB.courses.filter(c => CF[CS.f][1](c) && (!q || norm([c.code, c.title, c.ru].join(' ')).includes(q)));
+  $('#courseList').innerHTML = list.length
+    ? `<table class="atable"><thead><tr><th>Курс</th><th class="hm">Вендор</th><th class="hm">Длительность</th><th class="hm">Цена</th><th class="r">На сайте</th></tr></thead><tbody>${list.map(c => `<tr class="click" data-act="course-go" data-id="${c.id}">
+        <td><a class="linkbtn" href="#/admin/course/${c.id}">${esc(c.title)}</a><small>${esc(c.code ? c.code + ' · ' : '')}${esc(c.ru)}</small></td>
+        <td class="hm">${esc(VENDORS[c.vendor].name)}</td><td class="hm">${daysLabel(c.days)}</td>
+        <td class="hm num">${priceOf(c) || '<span class="pill pill--few pill--plain">Не указана</span>'}</td>
+        <td class="r">${c.published ? pill(['on', 'Показан']) : '<span class="pill">Скрыт</span>'}</td></tr>`).join('')}</tbody></table>`
+    : `<div class="aempty"><b>Ничего не нашлось</b>Проверьте название или выберите «Все».</div>`;
+}
+
+let DRAFT = null, ORIG = null;
+const LEVELS = ['Начальный', 'Начальный, средний', 'Базовый', 'Профессиональный', 'Экспертный'];
+function aCourseEdit(id) {
+  const c = id === 'new'
+    ? { id: '', code: '', vendor: 'gtc', dir: 'Кибербезопасность', title: '', ru: '', days: 5, hours: 40, price: null, cur: 'USD', level: 'Начальный', exam: '', desc: '', for: [], pre: '', program: [['', []]], published: true }
+    : courseById(id);
+  if (!c) { DRAFT = null; return `<div class="apage"><div class="acard aempty"><b>Курс не найден</b><a class="link" href="#/admin/courses">К списку курсов</a></div></div>`; }
+  ORIG = structuredClone(c);
+  DRAFT = structuredClone(c);
+  const sel = (f, opts, cur) => opts.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
+  return `<div class="apage" data-review="a-course" data-review-label="Админка: редактор курса">
+    <a class="back" href="#/admin/courses">${ic('arrow-right')} Все курсы</a>
+    <div class="ahead"><div><h1 id="ceTitle">${id === 'new' ? 'Новый курс' : esc(c.title)}</h1><p>Заполните поля — справа видно, как курс будет выглядеть на сайте.</p></div>${id !== 'new' && c.published ? `<a class="btn btn-secondary" href="#/course/${c.id}">${ic('eye')} Открыть на сайте</a>` : ''}</div>
+    <div class="editor">
+      <form id="courseForm" class="fcards" novalidate>
+        <section class="acard fcard"><h2>Основное</h2>
+          <div class="field"><label for="cf-title">Название курса</label><input class="input" id="cf-title" data-f="title" value="${esc(c.title)}" placeholder="Например, Implementing and Administering Cisco Solutions"><p class="err" id="cf-title-err" hidden></p></div>
+          <div class="field"><label for="cf-ru">Коротко по-русски</label><input class="input" id="cf-ru" data-f="ru" value="${esc(c.ru)}" placeholder="Например, Внедрение и администрирование сетей Cisco"><span class="hint">Показывается под названием — в каталоге и в табло на главной.</span></div>
+          <div class="grid2">
+            <div class="field"><label for="cf-code">Код курса <span class="opt">необязательно</span></label><input class="input mono" id="cf-code" data-f="code" value="${esc(c.code)}" placeholder="CCNA"></div>
+            <div class="field"><label for="cf-vendor">Вендор</label><select class="select" id="cf-vendor" data-f="vendor">${sel('vendor', VORDER.map(v => [v, VENDORS[v].name]), c.vendor)}</select></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="cf-dir">Направление</label><select class="select" id="cf-dir" data-f="dir">${sel('dir', DIRS.map(x => [x, x]), c.dir)}</select></div>
+            <div class="field"><label for="cf-level">Уровень</label><select class="select" id="cf-level" data-f="level">${sel('level', LEVELS.map(x => [x, x]), c.level)}</select></div>
+          </div>
+        </section>
+        <section class="acard fcard"><h2>Длительность и цена</h2>
+          <div class="grid2">
+            <div class="field"><label for="cf-days">Сколько дней</label><input class="input mono" type="number" min="1" max="30" id="cf-days" data-f="days" data-num value="${c.days}"></div>
+            <div class="field"><label for="cf-hours">Академических часов</label><input class="input mono" type="number" min="1" max="300" id="cf-hours" data-f="hours" data-num value="${c.hours}"></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="cf-price">Цена за слушателя</label><input class="input mono" type="number" min="0" step="50" id="cf-price" data-f="price" data-num value="${c.price ?? ''}" placeholder="Не указана"></div>
+            <div class="field"><label for="cf-cur">Валюта</label><select class="select" id="cf-cur" data-f="cur">${sel('cur', Object.keys(CUR).map(k => [k, `${k} · ${CUR[k]}`]), c.cur)}</select></div>
+          </div>
+          <p class="hint">Оставьте цену пустой — на сайте будет написано «По запросу».</p>
+        </section>
+        <section class="acard fcard"><h2>Описание</h2>
+          <div class="field"><label for="cf-desc">О курсе</label><textarea class="textarea" id="cf-desc" data-f="desc" rows="3">${esc(c.desc)}</textarea></div>
+          <div class="field"><label for="cf-for">Кому подойдёт</label><textarea class="textarea" id="cf-for" data-f="for" data-lines rows="3" placeholder="Каждый пункт — с новой строки">${esc((c.for || []).join('\n'))}</textarea><span class="hint">Каждый пункт — с новой строки.</span></div>
+          <div class="field"><label for="cf-pre">Что нужно знать заранее</label><textarea class="textarea" id="cf-pre" data-f="pre" rows="2">${esc(c.pre)}</textarea></div>
+          <div class="field"><label for="cf-exam">Экзамен или документ</label><input class="input" id="cf-exam" data-f="exam" value="${esc(c.exam)}" placeholder="Например, 200-301 CCNA. Пусто — «Сертификат GTC»"></div>
+        </section>
+        <section class="acard fcard"><h2>Программа<small>Модули и темы. На сайте посетитель раскрывает модуль, чтобы увидеть темы.</small></h2><div class="mods" id="mods"></div><button type="button" class="btn btn-secondary" data-act="mod-add" style="justify-self:start">${ic('plus')} Добавить модуль</button></section>
+        <section class="acard fcard"><div class="vrow"><span><b>Показывать на сайте</b><small>Скрытый курс не виден в каталоге, поиске и расписании.</small></span><button type="button" class="switch" role="switch" data-act="course-vis" aria-checked="${c.published}" aria-label="Показывать на сайте"></button></div></section>
+      </form>
+      <aside class="preview" aria-label="Предпросмотр">
+        <div class="pv"><p class="label">Так курс выглядит в каталоге</p><div id="pvCard"></div></div>
+        <div class="pv"><p class="label">Шапка страницы курса</p><div id="pvHead" class="pv-course"></div></div>
+      </aside>
+    </div>
+    <div class="savebar" id="savebar"><p><i></i><span>Изменений нет</span></p><div><button type="button" class="btn btn-ghost" data-act="course-cancel">Отменить</button><button type="button" class="btn btn-primary" data-act="course-save">${id === 'new' ? 'Добавить на сайт' : 'Сохранить'}</button></div></div>
+  </div>`;
+}
+function renderMods() {
+  const P = DRAFT.program;
+  $('#mods').innerHTML = P.length ? P.map(([t, topics], i) => `<div class="mod">
+      <div class="mod__head"><span class="mod__n">${i + 1}</span><input class="input" data-mod="t" data-i="${i}" value="${esc(t)}" placeholder="Название модуля" aria-label="Модуль ${i + 1}: название">
+        <button type="button" class="btn btn-ghost btn-icon" data-act="mod-move" data-i="${i}" data-d="-1" aria-label="Поднять модуль ${i + 1}"${i === 0 ? ' disabled' : ''}>${ic('chev-up')}</button>
+        <button type="button" class="btn btn-ghost btn-icon" data-act="mod-move" data-i="${i}" data-d="1" aria-label="Опустить модуль ${i + 1}"${i === P.length - 1 ? ' disabled' : ''}>${ic('chev-down')}</button>
+        <button type="button" class="btn btn-ghost btn-icon btn-danger" data-act="mod-del" data-i="${i}" aria-label="Удалить модуль ${i + 1}">${ic('trash')}</button></div>
+      <textarea class="textarea" data-mod="topics" data-i="${i}" rows="3" placeholder="Темы модуля — каждая с новой строки" aria-label="Модуль ${i + 1}: темы">${esc(topics.join('\n'))}</textarea>
+    </div>`).join('')
+    : '<p class="hint">Программы пока нет — на сайте посетителю предложат получить её по почте.</p>';
+}
+function renderPreview() {
+  const c = DRAFT, n = c.id ? nextOf(c.id) : null, pr = c.price ? `${nf(c.price)} ${CUR[c.cur]}` : 'По запросу';
+  $('#pvCard').innerHTML = `<div class="pv-card"><code>${esc(c.code || (c.vendor === 'gtc' ? 'GTC' : VENDORS[c.vendor].name))}</code><b>${esc(c.title || 'Название курса')}</b><small>${esc(c.ru || 'Коротко по-русски')}</small><div class="pv-meta"><span>${daysLabel(c.days || 1)}</span><span>${pr}</span></div></div>`;
+  $('#pvHead').innerHTML = `<div class="course__tags" style="margin:0"><span class="tag">${esc(VENDORS[c.vendor].name)}</span>${c.code ? `<span class="tag mono">${esc(c.code)}</span>` : ''}</div><h3>${esc(c.title || 'Название курса')}</h3><p>${esc(c.ru)}</p><p class="pv-price">${pr}</p><p>${n ? `Ближайший старт — ${longDate(parse(n.start))}, ${esc(n.city)}` : 'Дат пока нет — их добавляют в «Расписании»'}</p>${c.published ? '' : '<p><span class="pill">Курс скрыт с сайта</span></p>'}`;
+}
+function markDirty() {
+  const dirty = JSON.stringify(DRAFT) !== JSON.stringify(ORIG), sb = $('#savebar');
+  sb.classList.toggle('dirty', dirty);
+  sb.querySelector('span').textContent = dirty ? 'Есть несохранённые изменения' : 'Изменений нет';
+}
+function onCourseInput(t) {
+  if (t.dataset.f) {
+    const f = t.dataset.f;
+    if (t.dataset.num !== undefined) {
+      const v = t.value === '' ? null : Math.max(0, Math.round(+t.value));
+      if (f === 'days' && v && DRAFT.hours === DRAFT.days * 8) { DRAFT.hours = v * 8; $('#cf-hours').value = v * 8; }
+      DRAFT[f] = f === 'price' ? (v || null) : (v || 1);
+    } else if (t.dataset.lines !== undefined) DRAFT[f] = t.value.split('\n').map(s => s.trim()).filter(Boolean);
+    else DRAFT[f] = t.value;
+    if (f === 'title' && t.value.trim()) setErr('cf-title', '');
+  } else if (t.dataset.mod) {
+    const m = DRAFT.program[+t.dataset.i];
+    if (t.dataset.mod === 't') m[0] = t.value; else m[1] = t.value.split('\n').map(s => s.trim()).filter(Boolean);
+  } else return;
+  renderPreview();
+  markDirty();
+}
+const TRANSLIT = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'c', ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+const slug = s => [...norm(s)].map(ch => TRANSLIT[ch] ?? ch).join('').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+function saveCourse() {
+  if (!DRAFT.title.trim()) { setErr('cf-title', 'Укажите название курса.'); $('#cf-title').focus(); return; }
+  DRAFT.title = DRAFT.title.trim();
+  DRAFT.program = DRAFT.program.filter(m => m[0].trim() || m[1].length).map(m => [m[0].trim() || 'Модуль', m[1]]);
+  const isNew = !DRAFT.id;
+  if (isNew) {
+    const base = slug(DRAFT.code || DRAFT.title) || 'course';
+    let id = base, i = 2;
+    while (courseById(id)) id = `${base}-${i++}`;
+    DRAFT.id = id;
+    DB.courses.push(structuredClone(DRAFT));
+  } else Object.assign(courseById(DRAFT.id), structuredClone(DRAFT));
+  persist();
+  toast(isNew ? 'Курс добавлен на сайт' : 'Сохранено — изменения уже на сайте', DRAFT.published ? ['Посмотреть', `#/course/${DRAFT.id}`] : null);
+  if (isNew) { location.hash = `#/admin/course/${DRAFT.id}`; return; }
+  ORIG = structuredClone(DRAFT);
+  $('#ceTitle').textContent = DRAFT.title;
+  renderMods();
+  markDirty();
+}
+
+/* ---------- Admin: site texts ---------- */
+let TDRAFT = null;
+function aTexts() {
+  TDRAFT = { ...DB.texts };
+  return `<div class="apage" data-review="a-texts" data-review-label="Админка: тексты сайта">
+    <div class="ahead"><div><h1>Тексты сайта</h1><p>Тексты первого экрана главной страницы. Справа видно, как они выглядят на сайте.</p></div><a class="btn btn-secondary" href="#/">${ic('eye')} Открыть главную</a></div>
+    <div class="editor">
+      <form id="textsForm" class="fcards" novalidate><section class="acard fcard"><h2>Главная страница · первый экран</h2>
+        <div class="field"><label for="tf-eyebrow">Подпись над заголовком</label><input class="input" id="tf-eyebrow" data-t="eyebrow" value="${esc(TDRAFT.eyebrow)}" maxlength="80"></div>
+        <div class="field"><label for="tf-h1">Заголовок</label><input class="input" id="tf-h1" data-t="h1" value="${esc(TDRAFT.h1)}" maxlength="60"><span class="hint">Коротко, до 4–5 слов.</span></div>
+        <div class="field"><label for="tf-h1b">Продолжение заголовка <span class="opt">показывается серым</span></label><input class="input" id="tf-h1b" data-t="h1b" value="${esc(TDRAFT.h1b)}" maxlength="80"></div>
+        <div class="field"><label for="tf-lead">Текст под заголовком</label><textarea class="textarea" id="tf-lead" data-t="lead" rows="4" maxlength="320">${esc(TDRAFT.lead)}</textarea><span class="hint" id="tf-count"></span></div>
+      </section></form>
+      <aside class="preview" aria-label="Предпросмотр"><div class="pv pv-hero" id="pvHero"></div></aside>
+    </div>
+    <div class="savebar" id="savebar"><p><i></i><span>Изменений нет</span></p><div><button type="button" class="btn btn-ghost" data-act="texts-reset">Отменить</button><button type="button" class="btn btn-primary" data-act="texts-save">Опубликовать</button></div></div>
+  </div>`;
+}
+function renderHeroPv() {
+  $('#pvHero').innerHTML = `<p class="label">Так выглядит первый экран</p><span class="eyebrow"><i></i>${esc(TDRAFT.eyebrow)}</span><h3>${esc(TDRAFT.h1)} <span>${esc(TDRAFT.h1b)}</span></h3><p>${esc(TDRAFT.lead)}</p>`;
+  $('#tf-count').textContent = `${TDRAFT.lead.length} из 320 символов`;
+  const dirty = JSON.stringify(TDRAFT) !== JSON.stringify(DB.texts), sb = $('#savebar');
+  sb.classList.toggle('dirty', dirty);
+  sb.querySelector('span').textContent = dirty ? 'Есть неопубликованные изменения' : 'Изменений нет';
+}
+
+/* ---------- Admin: reviews ---------- */
+function aReviews() {
+  return `<div class="apage" data-review="a-reviews" data-review-label="Админка: отзывы">
+    <div class="ahead"><div><h1>Отзывы</h1><p>Отзывы слушателей на главной странице. Выключите отзыв, чтобы скрыть его с сайта.</p></div><button class="btn btn-primary" data-act="rev-edit">${ic('plus')} Добавить отзыв</button></div>
+    ${DB.reviews.length ? `<div class="revs">${DB.reviews.map(r => `<article class="acard rev${r.visible ? '' : ' off'}"><blockquote>${esc(r.text)}</blockquote>
+      <footer><span><b>${esc(r.name)}</b><small>${esc(r.company)}${r.course ? ' · ' + esc(r.course) : ''}</small></span>
+      <span class="rev__acts"><button class="btn btn-ghost btn-sm" data-act="rev-edit" data-id="${r.id}">${ic('edit')} Изменить</button><button class="switch" role="switch" aria-checked="${r.visible}" data-act="rev-vis" data-id="${r.id}" aria-label="Показывать отзыв ${esc(r.name)} на сайте"></button></span></footer></article>`).join('')}</div>`
+    : '<div class="acard aempty"><b>Отзывов пока нет</b>Добавьте первый отзыв — он появится на главной.</div>'}
+  </div>`;
+}
+function openRev(id) {
+  const r = id ? DB.reviews.find(x => x.id === id) : { name: '', role: '', company: '', course: '', text: '' };
+  if (!r) return;
+  $('#mdl').innerHTML = `<form id="revForm" data-id="${id || ''}" novalidate>
+    <header class="mdl__head"><div tabindex="-1" autofocus><h2>${id ? 'Изменить отзыв' : 'Новый отзыв'}</h2><p>Отзыв появится на главной странице.</p></div><button type="button" class="btn btn-ghost btn-icon" data-close aria-label="Закрыть">${ic('x')}</button></header>
+    <div class="mdl__body">
+      <div class="field"><label for="rf-text">Текст отзыва</label><textarea class="textarea" id="rf-text" name="text" rows="4">${esc(r.text)}</textarea><p class="err" id="rf-text-err" hidden></p></div>
+      <div class="grid2"><div class="field"><label for="rf-name">Имя и фамилия</label><input class="input" id="rf-name" name="name" value="${esc(r.name)}"><p class="err" id="rf-name-err" hidden></p></div><div class="field"><label for="rf-course">Курс <span class="opt">необязательно</span></label><input class="input" id="rf-course" name="course" value="${esc(r.course)}"></div></div>
+      <div class="field"><label for="rf-role">Должность <span class="opt">необязательно</span></label><input class="input" id="rf-role" name="role" value="${esc(r.role)}"></div>
+      <div class="field"><label for="rf-company">Компания <span class="opt">необязательно</span></label><input class="input" id="rf-company" name="company" value="${esc(r.company)}"></div>
+    </div>
+    <footer class="mdl__foot">${id ? `<button type="button" class="btn btn-ghost btn-danger" data-act="rev-del" data-id="${id}">${ic('trash')} Удалить</button>` : ''}<div><button type="button" class="btn btn-secondary" data-close>Отмена</button><button class="btn btn-primary" type="submit">${id ? 'Сохранить' : 'Добавить на сайт'}</button></div></footer>
+  </form>`;
+  $('#mdl').showModal();
+}
+function saveRev(f) {
+  const v = Object.fromEntries(new FormData(f));
+  const ok = [setErr('rf-text', v.text.trim() ? '' : 'Добавьте текст отзыва.'), setErr('rf-name', v.name.trim() ? '' : 'Укажите имя.')];
+  if (ok.includes(false)) return;
+  const data = { name: v.name.trim(), role: v.role.trim(), company: v.company.trim(), course: v.course.trim(), text: v.text.trim() };
+  const id = f.dataset.id;
+  if (id) Object.assign(DB.reviews.find(r => r.id === id), data); else DB.reviews.unshift({ id: uid(), visible: true, ...data });
+  persist();
+  $('#mdl').close();
+  refresh();
+  toast(id ? 'Отзыв сохранён' : 'Отзыв добавлен на сайт', ['Посмотреть', '#/?s=corporate']);
+}
+
+/* =====================================================================
+   Concept toolbar: site/admin switch, theme, rating mode
+   ===================================================================== */
+function renderPbar() {
+  $('#pbar').innerHTML = `<span class="pbar__tag"><svg aria-hidden="true"><use href="#gtc-mark"/></svg><span>Концепт</span></span>
+    <nav class="pbar__seg" aria-label="Что показать"><a href="#/" data-pv="site">Сайт</a><a href="#/admin" data-pv="admin">Админ-панель</a></nav>
+    <button data-act="theme" aria-label="Светлая или тёмная тема" title="Светлая / тёмная тема">${ic('sun', 't-l')}${ic('moon', 't-d')}</button>
+    <button data-act="review" aria-pressed="false" title="Оценить разделы">${ic('star')}<span class="pbar__lbl">Оценить</span></button>
+    <button data-act="summary" class="pbar__sum" title="Ваши оценки" hidden><span class="pbar__lbl">Итоги</span><b></b></button>
+    <button data-act="reset" aria-label="Сбросить демо-данные" title="Сбросить демо-данные">${ic('rotate')}</button>`;
+}
+const isAdmin = () => parseHash().parts[0] === 'admin';
+function syncPbar() {
+  const admin = isAdmin();
+  $$('[data-pv]').forEach(a => a.setAttribute('aria-current', String((a.dataset.pv === 'admin') === admin)));
+  $('#pbar [data-act=review]').setAttribute('aria-pressed', String(UI.review));
+  const n = Object.keys(UI.ratings).length, s = $('.pbar__sum');
+  s.hidden = !n;
+  s.querySelector('b').textContent = n;
+}
+function decorate() {
+  document.documentElement.classList.toggle('reviewing', UI.review);
+  $$('.rpin').forEach(p => p.remove());
+  if (!UI.review) return;
+  $$('[data-review]').forEach(el => {
+    if (el.closest('[hidden]') || (el.closest('dialog') && !el.closest('dialog').open)) return;
+    const r = UI.ratings[el.dataset.review], b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rpin' + (r ? ' done' : '');
+    b.dataset.act = 'rate';
+    b.dataset.key = el.dataset.review;
+    b.dataset.label = el.dataset.reviewLabel;
+    b.innerHTML = `${ic('star')}${r && r.score ? `${r.score} из 5` : r ? 'Оценено' : 'Оценить'}`;
+    el.append(b);
+  });
+}
+const CAPS = ['Выберите оценку', 'Совсем не то', 'Скорее нет', 'Нормально', 'Хорошо', 'Отлично'];
+const TAGS = ['Нравится', 'Всё понятно', 'Сложно', 'Не хватает информации', 'Поменять тексты', 'Поменять оформление'];
+function openRate(key, label) {
+  const r = UI.ratings[key] || { score: 0, tags: [], text: '' };
+  $('#mdl').innerHTML = `<form id="rateForm" data-key="${esc(key)}" data-label="${esc(label)}" data-score="${r.score}" novalidate>
+    <header class="mdl__head"><div tabindex="-1" autofocus><h2>Оценка раздела</h2><p>${esc(label)}</p></div><button type="button" class="btn btn-ghost btn-icon" data-close aria-label="Закрыть">${ic('x')}</button></header>
+    <div class="mdl__body">
+      <div class="field"><div class="stars" role="radiogroup" aria-label="Оценка от 1 до 5">${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" data-act="star" data-n="${n}" aria-checked="${r.score === n}" aria-label="${n} из 5" class="${n <= r.score ? 'on' : ''}">${ic('star')}</button>`).join('')}</div><p class="stars__cap" id="starCap">${CAPS[r.score]}</p></div>
+      <div class="field"><span class="flabel">Что скажете? <span class="opt">можно выбрать несколько</span></span><div class="chips">${TAGS.map(t => `<button type="button" class="chip" data-act="tag" aria-pressed="${r.tags.includes(t)}">${t}</button>`).join('')}</div></div>
+      <div class="field"><label for="rtext">Комментарий <span class="opt">необязательно</span></label><textarea class="textarea" id="rtext" name="text" rows="3" placeholder="Что оставить, что изменить, чего не хватает?">${esc(r.text)}</textarea></div>
+    </div>
+    <footer class="mdl__foot">${UI.ratings[key] ? '<button type="button" class="btn btn-ghost btn-danger" data-act="rate-del">Удалить оценку</button>' : ''}<div><button type="button" class="btn btn-secondary" data-close>Отмена</button><button class="btn btn-primary" type="submit">Сохранить оценку</button></div></footer>
+  </form>`;
+  $('#mdl').showModal();
+}
+function saveRate(f) {
+  const score = +f.dataset.score, tags = $$('[data-act=tag][aria-pressed=true]', f).map(x => x.textContent), text = f.elements.text.value.trim();
+  if (!score && !tags.length && !text) { $('#starCap').textContent = 'Поставьте оценку или напишите пару слов'; return; }
+  UI.ratings[f.dataset.key] = { label: f.dataset.label, score, tags, text, at: Date.now() };
+  persist();
+  $('#mdl').close();
+  decorate();
+  syncPbar();
+  toast('Оценка сохранена. Все оценки — в «Итогах» на панели внизу');
+}
+function feedback() {
+  const rs = Object.values(UI.ratings).sort((a, b) => a.at - b.at), sc = rs.filter(r => r.score);
+  const avg = sc.length ? sc.reduce((a, r) => a + r.score, 0) / sc.length : 0;
+  const text = ['Отзыв о концепте сайта Green Train Center', sc.length ? `Средняя оценка: ${avg.toFixed(1).replace('.', ',')} из 5` : '', '',
+    ...rs.flatMap(r => [`• ${r.label}${r.score ? ` — ${r.score}/5` : ''}${r.tags.length ? ` (${r.tags.join(', ')})` : ''}`, ...(r.text ? [`  ${r.text}`] : [])])].join('\n');
+  return { rs, avg, text };
+}
+function openSummary() {
+  const { rs, avg, text } = feedback();
+  $('#mdl').innerHTML = `<div class="mdl__wrap">
+    <header class="mdl__head"><div tabindex="-1" autofocus><h2>Ваши оценки</h2><p>Оценено ${rs.length} ${plural(rs.length, ['раздел', 'раздела', 'разделов'])}</p></div><button type="button" class="btn btn-ghost btn-icon" data-close aria-label="Закрыть">${ic('x')}</button></header>
+    <div class="mdl__body">
+      ${avg ? `<div class="avg"><b>${avg.toFixed(1).replace('.', ',')}</b><span class="muted">средняя оценка из 5</span></div>` : ''}
+      <ul class="fb">${rs.map(r => `<li><div><b>${esc(r.label)}</b>${r.score ? `<span class="st" aria-label="${r.score} из 5">${'★'.repeat(r.score)}${'☆'.repeat(5 - r.score)}</span>` : ''}</div>${r.tags.length ? `<div class="chips">${r.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}${r.text ? `<p>${esc(r.text)}</p>` : ''}</li>`).join('')}</ul>
+      <p class="hint">Отправьте оценки разработчику — в Telegram или письмом. Текст соберётся сам.</p>
+    </div>
+    <footer class="mdl__foot"><button type="button" class="btn btn-ghost" data-act="copy-fb">${ic('copy')} Скопировать</button><div>
+      <a class="btn btn-secondary" href="mailto:?subject=${encodeURIComponent('Отзыв о концепте сайта GTC')}&body=${encodeURIComponent(text)}">${ic('mail')} Письмом</a>
+      <a class="btn btn-primary" href="https://t.me/share/url?url=${encodeURIComponent(location.href.split('#')[0])}&text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${ic('send')} В Telegram</a>
+    </div></footer>
+  </div>`;
+  $('#mdl').showModal();
+}
+function showIntro() {
+  if (UI.intro) return;
+  const el = $('#intro');
+  el.innerHTML = `<h2 id="introTitle">Это интерактивный концепт нового сайта</h2>
+    <ol><li>Найдите курс и оставьте заявку — как посетитель.</li><li>Откройте «Админ-панель» на панели внизу — заявка уже там.</li><li>Нажмите «Оценить» и поставьте оценку каждому разделу.</li></ol>
+    <div><button class="btn btn-primary btn-sm" data-act="intro-ok">Понятно</button></div>`;
+  el.hidden = false;
+}
+function applyTheme() {
+  document.documentElement.dataset.theme = UI.theme;
+  $('meta[name=theme-color]').content = UI.theme === 'dark' ? '#000000' : '#ffffff';
+}
+
+/* =====================================================================
+   Router + events
+   ===================================================================== */
+function parseHash() {
+  const raw = location.hash.slice(1) || '/', [path, qs = ''] = raw.split('?');
+  return { parts: path.split('/').filter(Boolean), q: new URLSearchParams(qs) };
+}
+let lastPath = null;
+function route() {
+  const { parts, q } = parseHash(), admin = parts[0] === 'admin', path = parts.join('/');
+  $$('dialog[open]').forEach(d => d.close());
+  $('#site').hidden = admin;
+  $('#admin').hidden = !admin;
+  if ($('#mnav')) { $('#mnav').hidden = true; $('#site [data-act=menu]').setAttribute('aria-expanded', 'false'); }
+  if (admin) renderAdmin(parts.slice(1), q); else renderSite(parts, q);
+  syncPbar();
+  decorate();
+  const s = q.get('s');
+  if (s) requestAnimationFrame(() => document.getElementById(s)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }));
+  else if (path !== lastPath) scrollTo(0, 0);
+  lastPath = path;
+}
+function refresh() {
+  const { parts, q } = parseHash();
+  if (parts[0] === 'admin') renderAdmin(parts.slice(1), q, true); else renderSite(parts, q);
+  syncBadges();
+  decorate();
+}
+
+const ACTS = {
+  palette: () => openPalette(),
+  apply: b => { $$('dialog[open]').forEach(d => d.close()); openApply(b); },
+  menu: b => { const m = $('#mnav'), open = m.hidden; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); },
+  lang: () => toast('Английская версия появится на этапе разработки'),
+  step: b => { const i = b.parentElement.querySelector('input'); i.value = Math.min(100, Math.max(1, (parseInt(i.value, 10) || 1) + +b.dataset.d)); },
+  cat: b => { CAT[b.dataset.k] = b.dataset.v; renderCat(); },
+  'cat-dated': () => { CAT.dated = !CAT.dated; renderCat(); },
+  'cat-reset': () => { Object.assign(CAT, { v: 'all', d: 'all', len: 'all', q: '', dated: false }); $('[data-cat-q]').value = ''; renderCat(); },
+
+  theme: () => { UI.theme = UI.theme === 'dark' ? 'light' : 'dark'; applyTheme(); persist(); },
+  review: () => { UI.review = !UI.review; persist(); decorate(); syncPbar(); if (UI.review) toast('Нажмите «Оценить» в углу любого раздела'); },
+  summary: () => openSummary(),
+  rate: b => openRate(b.dataset.key, b.dataset.label),
+  star: b => {
+    const f = b.closest('form'), n = +b.dataset.n;
+    f.dataset.score = n;
+    $$('[data-act=star]', f).forEach(x => { x.classList.toggle('on', +x.dataset.n <= n); x.setAttribute('aria-checked', String(x === b)); });
+    $('#starCap').textContent = CAPS[n];
+  },
+  tag: b => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')),
+  'rate-del': b => { delete UI.ratings[b.closest('form').dataset.key]; persist(); $('#mdl').close(); decorate(); syncPbar(); toast('Оценка удалена'); },
+  'copy-fb': () => navigator.clipboard.writeText(feedback().text).then(() => toast('Скопировано — вставьте в сообщение'), () => toast('Не удалось скопировать — выделите текст вручную')),
+  reset: b => {
+    if (!b.classList.contains('confirm')) {
+      b.classList.add('confirm');
+      b.innerHTML = `${ic('rotate')}<span>Сбросить данные?</span>`;
+      setTimeout(() => { if (b.classList.contains('confirm')) { b.classList.remove('confirm'); b.innerHTML = ic('rotate'); } }, 3000);
+      return;
+    }
+    b.classList.remove('confirm');
+    b.innerHTML = ic('rotate');
+    DB = seed();
+    persist();
+    flipped = false;
+    route();
+    toast('Демо-данные сброшены. Оценки сохранены');
+  },
+  'intro-ok': () => { UI.intro = true; persist(); $('#intro').hidden = true; },
+
+  lead: b => openLead(b.dataset.id),
+  'lead-go': b => { location.hash = `#/admin/leads?id=${b.dataset.id}`; },
+  'lead-st': b => {
+    const l = leadById(b.dataset.id);
+    l.status = b.dataset.st;
+    persist();
+    $$('[data-act=lead-st]', $('#drawer')).forEach(x => x.setAttribute('aria-checked', String(x === b)));
+    refresh();
+    toast(`Статус заявки: ${ST[l.status]}`);
+  },
+  'lead-note': b => { leadById(b.dataset.id).note = $('#lnote').value.trim(); persist(); toast('Заметка сохранена'); },
+  'lead-del': b => { if (!sure(b)) return; DB.leads = DB.leads.filter(l => l.id !== b.dataset.id); persist(); $('#drawer').close(); refresh(); toast('Заявка удалена'); },
+  export: () => exportCSV(),
+
+  'sess-new': () => openSess(),
+  'sess-edit': b => openSess(b.dataset.id),
+  'sess-del': b => { if (!sure(b)) return; DB.sessions = DB.sessions.filter(s => s.id !== b.dataset.id); persist(); $('#mdl').close(); refresh(); toast('Дата удалена с сайта'); },
+
+  'cs-f': b => { CS.f = b.dataset.f; renderCourses(); },
+  'course-go': b => { location.hash = `#/admin/course/${b.dataset.id}`; },
+  'mod-add': () => { DRAFT.program.push(['', []]); renderMods(); markDirty(); $$('#mods [data-mod=t]').at(-1)?.focus(); },
+  'mod-move': b => { const i = +b.dataset.i, j = i + +b.dataset.d, P = DRAFT.program; if (j < 0 || j >= P.length) return; [P[i], P[j]] = [P[j], P[i]]; renderMods(); markDirty(); },
+  'mod-del': b => { DRAFT.program.splice(+b.dataset.i, 1); renderMods(); markDirty(); },
+  'course-vis': b => { DRAFT.published = !DRAFT.published; b.setAttribute('aria-checked', String(DRAFT.published)); renderPreview(); markDirty(); },
+  'course-save': () => saveCourse(),
+  'course-cancel': () => { refresh(); toast('Изменения отменены'); },
+
+  'texts-save': () => { DB.texts = { ...TDRAFT }; persist(); renderHeroPv(); toast('Опубликовано на главной', ['Посмотреть', '#/']); },
+  'texts-reset': () => { refresh(); },
+
+  'rev-edit': b => openRev(b.dataset.id),
+  'rev-vis': b => { const r = DB.reviews.find(x => x.id === b.dataset.id); r.visible = !r.visible; persist(); refresh(); toast(r.visible ? 'Отзыв показан на сайте' : 'Отзыв скрыт с сайта'); },
+  'rev-del': b => { if (!sure(b)) return; DB.reviews = DB.reviews.filter(r => r.id !== b.dataset.id); persist(); $('#mdl').close(); refresh(); toast('Отзыв удалён'); },
+};
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#/"]');
+  if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); return; }
+  if (e.target.closest('[data-close]')) { e.target.closest('dialog')?.close(); return; }
+  const b = e.target.closest('[data-act]');
+  if (b && ACTS[b.dataset.act] && !b.disabled) ACTS[b.dataset.act](b, e);
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.matches('[data-cat-q]')) { CAT.q = t.value; renderCat(); }
+  else if (t.matches('[data-cat-sort]')) { CAT.sort = t.value; renderCat(); }
+  else if (t.id === 'palQ') renderPal(t.value);
+  else if (t.matches('[data-lq]')) { LS.q = t.value; renderLeads(); }
+  else if (t.matches('[data-cq]')) { CS.q = t.value; renderCourses(); }
+  else if (t.closest('#courseForm')) onCourseInput(t);
+  else if (t.matches('[data-t]')) { TDRAFT[t.dataset.t] = t.value; renderHeroPv(); }
+  else if (t.closest('#sessForm')) sessHint();
+  else if (t.closest('#applyForm')) {
+    if (t.id === 'f-phone' && !(e.inputType || '').startsWith('delete')) fmtPhone(t);
+    if (t.name === 'cc') { const p = $('#f-phone'); p.placeholder = phoneHint(t.value); fmtPhone(p); }
+    if (t.getAttribute('aria-invalid') === 'true') setErr(t.id, '');
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'applyForm') submitApply(f);
+  else if (f.id === 'sessForm') saveSess(f);
+  else if (f.id === 'rateForm') saveRate(f);
+  else if (f.id === 'revForm') saveRev(f);
+});
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.code === 'KeyK') { e.preventDefault(); if ($('#pal').open) $('#pal').close(); else { $$('dialog[open]').forEach(d => d.close()); openPalette(); } return; }
+  if (e.key === '/' && !e.target.closest('input, textarea, select, [contenteditable]') && !$('dialog[open]')) { e.preventDefault(); openPalette(); return; }
+  if (e.target.id === 'palQ') {
+    if (e.key === 'ArrowDown') { e.preventDefault(); palMove(palOn + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); palMove(palOn - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); $$('.pal__item')[palOn]?.click(); }
+  }
+});
+document.addEventListener('mousemove', e => { const it = e.target.closest('.pal__item'); if (it && !it.classList.contains('on')) palMove(+it.dataset.i); });
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+$('#sheet').addEventListener('close', () => decorate());
+
+applyTheme();
+renderPbar();
+route();
+addEventListener('hashchange', route);
+setInterval(tick, 20000);
+showIntro();
+</script>
+</body>
+</html>
