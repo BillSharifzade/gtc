@@ -600,6 +600,12 @@ html.reviewing [data-review]{position:relative;outline:2px dashed color-mix(in s
 .fb .chip{height:24px;padding:0 9px;font-size:12px;pointer-events:none}
 .avg{display:flex;align-items:baseline;gap:10px}
 .avg b{font-size:36px;font-weight:600;letter-spacing:-.05em}
+.fbstat{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.4;color:var(--accent)}
+.fbstat .i{margin-top:1px}
+.fbstat[data-state=error]{color:var(--danger)}
+.fbstat[data-state=sending]{color:var(--muted)}
+.i.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
 /* ============ Responsive ============ */
 @media (max-width:1180px){
@@ -3329,7 +3335,8 @@ function saveRate(f) {
   $('#mdl').close();
   decorate();
   syncPbar();
-  toast('Оценка сохранена. Все оценки — в «Итогах» на панели внизу');
+  queueFeedback();
+  toast('Оценка сохранена — разработчик увидит её в Telegram');
 }
 function feedback() {
   const rs = Object.values(UI.ratings).sort((a, b) => a.at - b.at), sc = rs.filter(r => r.score);
@@ -3338,19 +3345,51 @@ function feedback() {
     ...rs.flatMap(r => [`• ${r.label}${r.score ? ` — ${r.score}/5` : ''}${r.tags.length ? ` (${r.tags.join(', ')})` : ''}`, ...(r.text ? [`  ${r.text}`] : [])])].join('\n');
   return { rs, avg, text };
 }
+// Ratings go straight to the developer's Telegram through the GTC registration bot
+const FEEDBACK_URL = 'https://gtc-register-bot.sharifzadebilal.workers.dev/feedback';
+const FB = { state: 'idle', timer: 0 };
+function fbStatus() {
+  if (FB.state === 'sending') return `${ic('rotate', 'spin')}<span>Отправляем…</span>`;
+  if (FB.state === 'error') return `${ic('x')}<span>Не удалось отправить. Проверьте интернет и нажмите «Отправить итог» ещё раз.</span>`;
+  return `${ic('check')}<span>Оценки автоматически уходят разработчику в Telegram${UI.fbSentAt ? ` · последняя отправка в ${hhmm(new Date(UI.fbSentAt))}` : ''}</span>`;
+}
+function setFbStatus() { const el = $('#fbStat'); if (el) { el.innerHTML = fbStatus(); el.dataset.state = FB.state; } }
+function queueFeedback() { if (EMBED) return; clearTimeout(FB.timer); FB.timer = setTimeout(() => sendFeedback(false), 2500); }
+async function sendFeedback(final) {
+  clearTimeout(FB.timer);
+  const { rs } = feedback();
+  if (!rs.length) return false;
+  if (!UI.fbSession) { UI.fbSession = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-4); persist(); }
+  FB.state = 'sending';
+  setFbStatus();
+  try {
+    const res = await fetch(FEEDBACK_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session: UI.fbSession, name: UI.fbName || '', final, page: location.href.split('#')[0], ratings: rs.map(r => ({ label: r.label, score: r.score, tags: r.tags, text: r.text })) }),
+    });
+    if (!res.ok) throw new Error(res.status);
+    FB.state = 'idle';
+    UI.fbSentAt = Date.now();
+    persist();
+    setFbStatus();
+    return true;
+  } catch {
+    FB.state = 'error';
+    setFbStatus();
+    return false;
+  }
+}
 function openSummary() {
-  const { rs, avg, text } = feedback();
+  const { rs, avg } = feedback();
   $('#mdl').innerHTML = `<div class="mdl__wrap">
     <header class="mdl__head"><div tabindex="-1" autofocus><h2>Ваши оценки</h2><p>Оценено ${rs.length} ${plural(rs.length, ['раздел', 'раздела', 'разделов'])}</p></div><button type="button" class="btn btn-ghost btn-icon" data-close aria-label="Закрыть">${ic('x')}</button></header>
     <div class="mdl__body">
       ${avg ? `<div class="avg"><b>${avg.toFixed(1).replace('.', ',')}</b><span class="muted">средняя оценка из 5</span></div>` : ''}
       <ul class="fb">${rs.map(r => `<li><div><b>${esc(r.label)}</b>${r.score ? `<span class="st" aria-label="${r.score} из 5">${'★'.repeat(r.score)}${'☆'.repeat(5 - r.score)}</span>` : ''}</div>${r.tags.length ? `<div class="chips">${r.tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}${r.text ? `<p>${esc(r.text)}</p>` : ''}</li>`).join('')}</ul>
-      <p class="hint">Отправьте оценки разработчику — в Telegram или письмом. Текст соберётся сам.</p>
+      <div class="field"><label for="fbName">Как вас зовут? <span class="opt">необязательно</span></label><input class="input" id="fbName" data-fb-name value="${esc(UI.fbName || '')}" placeholder="Например: Даниил, GTC" maxlength="60" autocomplete="name"><span class="hint">Чтобы разработчик знал, чьи это оценки.</span></div>
+      <p class="fbstat" id="fbStat" data-state="${FB.state}" role="status">${fbStatus()}</p>
     </div>
-    <footer class="mdl__foot"><button type="button" class="btn btn-ghost" data-act="copy-fb">${ic('copy')} Скопировать</button><div>
-      <a class="btn btn-secondary" href="mailto:?subject=${encodeURIComponent('Отзыв о концепте сайта GTC')}&body=${encodeURIComponent(text)}">${ic('mail')} Письмом</a>
-      <a class="btn btn-primary" href="https://t.me/share/url?url=${encodeURIComponent(location.href.split('#')[0])}&text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${ic('send')} В Telegram</a>
-    </div></footer>
+    <footer class="mdl__foot"><button type="button" class="btn btn-ghost" data-act="copy-fb">${ic('copy')} Скопировать</button><div><button type="button" class="btn btn-primary" data-act="fb-send">${ic('send')} Отправить итог разработчику</button></div></footer>
   </div>`;
   $('#mdl').showModal();
 }
@@ -3358,7 +3397,7 @@ function showIntro() {
   if (UI.intro || EMBED) return;
   const el = $('#intro');
   el.innerHTML = `<h2 id="introTitle">Это интерактивный концепт нового сайта</h2>
-    <ol><li>Найдите курс и оставьте заявку — как посетитель.</li><li>Откройте «Админ-панель» на панели внизу — заявка уже там.</li><li>Нажмите «Оценить» и поставьте оценку каждому разделу.</li></ol>
+    <ol><li>Найдите курс и оставьте заявку — как посетитель.</li><li>Откройте «Админ-панель» на панели внизу — заявка уже там.</li><li>Нажмите «Оценить» и поставьте оценку каждому разделу — разработчик сразу получит их в Telegram.</li></ol>
     <div><button class="btn btn-primary btn-sm" data-act="intro-ok">Понятно</button></div>`;
   el.hidden = false;
 }
@@ -3431,7 +3470,8 @@ const ACTS = {
     $('#starCap').textContent = CAPS[n];
   },
   tag: b => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')),
-  'rate-del': b => { delete UI.ratings[b.closest('form').dataset.key]; persist(); $('#mdl').close(); decorate(); syncPbar(); toast('Оценка удалена'); },
+  'rate-del': b => { delete UI.ratings[b.closest('form').dataset.key]; persist(); $('#mdl').close(); decorate(); syncPbar(); queueFeedback(); toast('Оценка удалена'); },
+  'fb-send': async b => { b.disabled = true; const ok = await sendFeedback(true); b.disabled = false; toast(ok ? 'Готово — итог отправлен разработчику' : 'Не удалось отправить — попробуйте ещё раз'); if (ok) $('#mdl').close(); },
   'copy-fb': () => navigator.clipboard.writeText(feedback().text).then(() => toast('Скопировано — вставьте в сообщение'), () => toast('Не удалось скопировать — выделите текст вручную')),
   reset: b => {
     if (!b.classList.contains('confirm')) {
@@ -3512,6 +3552,7 @@ document.addEventListener('input', e => {
   else if (t.matches('[data-lq]')) { LS.q = t.value; renderLeads(); }
   else if (t.matches('[data-cq]')) { CS.q = t.value; renderCourses(); }
   else if (t.closest('#courseForm')) onCourseInput(t);
+  else if (t.matches('[data-fb-name]')) { UI.fbName = t.value.trim(); persist(); queueFeedback(); }
   else if (t.matches('[data-d-num]')) { DDRAFT[t.dataset.dNum] = +t.value; $('#d-rows-v').textContent = t.value; designChanged(); }
   else if (t.matches('[data-d-text]')) { DDRAFT.bar[t.dataset.dText] = t.value; designChanged(); }
   else if (t.matches('[data-d-link]')) { DDRAFT.bar.link = t.value; designChanged(); }
