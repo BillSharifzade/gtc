@@ -1,0 +1,169 @@
+[
+ {
+  "id": "ee48b0ee-a1af-4f8a-a867-f0d60fd608b9",
+  "slug": "bootcamp-dushanbe-graduation",
+  "kind": "report",
+  "date_in_days": -6,
+  "title": {
+   "ru": "Выпуск Cybersecurity BootCamp в Душанбе",
+   "en": "Cybersecurity BootCamp graduation in Dushanbe"
+  },
+  "excerpt": {
+   "ru": "Группа прошла интенсив по кибербезопасности: пять дней теории, лабораторные работы и итоговый разбор атаки на учебную сеть.",
+   "en": "The group completed the cybersecurity intensive: five days of theory, labs and a final walkthrough of an attack on a training network."
+  },
+  "cover": "/media/photo-class.webp",
+  "pinned": false,
+  "registration": false,
+  "status": "published",
+  "blocks": [
+   {
+    "type": "text",
+    "heading": {
+     "ru": ""
+    },
+    "text": {
+     "ru": "Интенсив прошёл в офисе GTC в Hyatt Regency Dushanbe. Среди слушателей — сетевые инженеры и специалисты по ИБ из банков и операторов связи.",
+     "en": "The intensive took place at the GTC office in Hyatt Regency Dushanbe. The students included network engineers and information security specialists from banks and telecom operators."
+    }
+   },
+   {
+    "type": "gallery",
+    "items": [
+     "/media/photo-lab.webp",
+     "/media/photo-students.webp",
+     "/media/photo-trainer.webp"
+    ]
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Что дальше",
+     "en": "What’s next"
+    },
+    "text": {
+     "ru": "Следующая группа учится онлайн. Записаться можно на странице курса — менеджер ответит на вопросы о программе и оплате.",
+     "en": "The next group will study online. You can sign up on the course page — a manager will answer your questions about the program and payment."
+    }
+   }
+  ],
+  "seo": {}
+ },
+ {
+  "id": "d5dbc939-ce7e-474e-a999-486adfb206d3",
+  "slug": "fortinet-new-certification-program",
+  "kind": "vendor",
+  "date_in_days": -13,
+  "title": {
+   "ru": "Fortinet заменила уровни NSE новой системой сертификации",
+   "en": "Fortinet replaces NSE levels with a new certification system"
+  },
+  "excerpt": {
+   "ru": "Вместо восьми уровней NSE — пять ступеней: от Fundamentals до Expert. Рассказываем, к какой ступени готовят наши курсы Fortinet.",
+   "en": "Five tiers instead of eight NSE levels, from Fundamentals to Expert. We explain which tier our Fortinet courses prepare you for."
+  },
+  "cover": "",
+  "pinned": false,
+  "registration": false,
+  "status": "published",
+  "blocks": [
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Новые ступени",
+     "en": "The new tiers"
+    },
+    "text": {
+     "ru": "FCF — Fortinet Certified Fundamentals, FCA — Associate, FCP — Professional, FCSS — Solution Specialist и FCX — Expert.",
+     "en": "FCF — Fortinet Certified Fundamentals, FCA — Associate, FCP — Professional, FCSS — Solution Specialist and FCX — Expert."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Какой курс выбрать",
+     "en": "Which course to choose"
+    },
+    "text": {
+     "ru": "FortiGate Administrator готовит к FCP, Enterprise Firewall Administrator — к FCSS. Если вы только знакомитесь с Fortinet, менеджер подскажет, с чего начать.",
+     "en": "FortiGate Administrator prepares you for FCP, and Enterprise Firewall Administrator for FCSS. If you are just getting to know Fortinet, a manager will suggest where to start."
+    }
+   }
+  ],
+  "seo": {}
+ },
+ {
+  "id": "5c285c69-15f0-46e3-a958-d386242f653a",
+  "slug": "open-day-almaty",
+  "kind": "announce",
+  "date_in_days": 9,
+  "title": {
+   "ru": "День открытых дверей в Алматы",
+   "en": "Open house in Almaty"
+  },
+  "excerpt": {
+   "ru": "Покажем учебные классы и лабораторию, расскажем о курсах на следующий год и ответим на вопросы о сертификации.",
+   "en": "We’ll show you the classrooms and the lab, talk about next year’s courses and answer questions about certification."
+  },
+  "cover": "/media/photo-stage.webp",
+  "pinned": false,
+  "registration": true,
+  "status": "published",
+  "blocks": [
+   {
+    "type": "text",
+    "heading": {
+     "ru": ""
+    },
+    "text": {
+     "ru": "Начало в 16:00, офис на ул. Амангельды, 59А. Вход свободный, но нужна регистрация — места ограничены.",
+     "en": "It starts at 16:00 at our office at 59A Amangeldy St. Admission is free, but registration is required — seats are limited."
+    }
+   }
+  ],
+  "seo": {}
+ },
+ {
+  "id": "8c529a30-7c1c-4210-ac5d-8f643405df76",
+  "slug": "webinar-ccna-in-two-months",
+  "kind": "event",
+  "date_in_days": 16,
+  "title": {
+   "ru": "Вебинар: как подготовиться к CCNA за два месяца",
+   "en": "Webinar: how to prepare for CCNA in two months"
+  },
+  "excerpt": {
+   "ru": "Тренер GTC разберёт структуру экзамена 200-301, типичные ошибки и план подготовки. Онлайн и бесплатно.",
+   "en": "A GTC instructor will go through the structure of the 200-301 exam, common mistakes and a study plan. Online and free."
+  },
+  "cover": "/media/photo-trainer.webp",
+  "pinned": false,
+  "registration": true,
+  "status": "published",
+  "blocks": [
+   {
+    "type": "text",
+    "heading": {
+     "ru": "О чём поговорим",
+     "en": "What we’ll cover"
+    },
+    "text": {
+     "ru": "Как устроен экзамен 200-301 и какой вес у каждой темы.\n\nКакие темы чаще всего вызывают трудности и как их закрыть лабораторными.\n\nПлан подготовки на восемь недель для тех, кто совмещает учёбу с работой.",
+     "en": "How the 200-301 exam is structured and how much weight each topic carries.\n\nWhich topics cause the most difficulty and how to close the gaps with labs.\n\nAn eight-week study plan for those who combine study with work."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Для кого",
+     "en": "Who it’s for"
+    },
+    "text": {
+     "ru": "Для начинающих сетевых инженеров и тех, кто планирует курс CCNA. Ссылку на трансляцию пришлём после регистрации.",
+     "en": "For entry-level network engineers and those planning to take the CCNA course. We’ll send the stream link after you register."
+    }
+   }
+  ],
+  "seo": {}
+ }
+]

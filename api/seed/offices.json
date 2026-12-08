@@ -1,0 +1,86 @@
+[
+ {
+  "id": "almaty",
+  "position": 0,
+  "city": {
+   "ru": "Алматы",
+   "en": "Almaty"
+  },
+  "country": {
+   "ru": "Казахстан",
+   "en": "Kazakhstan"
+  },
+  "address": {
+   "ru": "ул. Амангельды, 59А, БЦ «Шартас», 6 этаж, офис 61",
+   "en": "59A Amangeldy St., Shartas Business Center, 6th floor, office 61"
+  },
+  "tz": "Asia/Almaty",
+  "phone": "+7 707 384 69 26",
+  "phone_cc": "7",
+  "telegram": "https://t.me/+996507515477",
+  "whatsapp": "996555050090"
+ },
+ {
+  "id": "bishkek",
+  "position": 1,
+  "city": {
+   "ru": "Бишкек",
+   "en": "Bishkek"
+  },
+  "country": {
+   "ru": "Кыргызстан",
+   "en": "Kyrgyzstan"
+  },
+  "address": {
+   "ru": "ул. Турусбекова, 109/3, БЦ «Максимум», офис 805",
+   "en": "109/3 Turusbekov St., Maximum Business Center, office 805"
+  },
+  "tz": "Asia/Bishkek",
+  "phone": "+996 555 05 00 90",
+  "phone_cc": "996",
+  "telegram": "https://t.me/+996507515477",
+  "whatsapp": "996555050090"
+ },
+ {
+  "id": "tashkent",
+  "position": 2,
+  "city": {
+   "ru": "Ташкент",
+   "en": "Tashkent"
+  },
+  "country": {
+   "ru": "Узбекистан",
+   "en": "Uzbekistan"
+  },
+  "address": {
+   "ru": "ул. Аккурган, 31/1, БЦ «ONYX»",
+   "en": "31/1 Akkurgan St., ONYX Business Center"
+  },
+  "tz": "Asia/Tashkent",
+  "phone": "+998 90 000 27 93",
+  "phone_cc": "998",
+  "telegram": "https://t.me/+996507515477",
+  "whatsapp": "998900002793"
+ },
+ {
+  "id": "dushanbe",
+  "position": 3,
+  "city": {
+   "ru": "Душанбе",
+   "en": "Dushanbe"
+  },
+  "country": {
+   "ru": "Таджикистан",
+   "en": "Tajikistan"
+  },
+  "address": {
+   "ru": "пр. Исмоила Сомони, 26/1, Hyatt Regency Dushanbe",
+   "en": "26/1 Ismoili Somoni Ave., Hyatt Regency Dushanbe"
+  },
+  "tz": "Asia/Dushanbe",
+  "phone": "+992 999 60 60 60",
+  "phone_cc": "992",
+  "telegram": "https://t.me/+992999606060",
+  "whatsapp": "992999606060"
+ }
+]

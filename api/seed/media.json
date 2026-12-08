@@ -1,0 +1,65 @@
+[
+ {
+  "id": "7e0b951c-86a4-4fa2-a092-19fdfbd8038e",
+  "kind": "image",
+  "path": "/media/photo-stage.webp",
+  "name": {
+   "ru": "Лекция в учебном зале",
+   "en": "Lecture in the training room"
+  }
+ },
+ {
+  "id": "18c10156-0697-45a3-a8a6-7586ebea0b42",
+  "kind": "image",
+  "path": "/media/photo-trainer.webp",
+  "name": {
+   "ru": "Тренер у доски",
+   "en": "Instructor at the board"
+  }
+ },
+ {
+  "id": "d9c007a2-37b3-4d6e-a610-d77119533e2c",
+  "kind": "image",
+  "path": "/media/photo-lab.webp",
+  "name": {
+   "ru": "Лабораторная работа",
+   "en": "Hands-on lab"
+  }
+ },
+ {
+  "id": "89c664f8-2d7d-4570-aec1-af1b1c1cca7a",
+  "kind": "image",
+  "path": "/media/photo-class.webp",
+  "name": {
+   "ru": "Очная группа",
+   "en": "In-person group"
+  }
+ },
+ {
+  "id": "c2d0deca-33d4-41ef-aabc-32eb7bdc514c",
+  "kind": "image",
+  "path": "/media/photo-students.webp",
+  "name": {
+   "ru": "Слушатели на занятии",
+   "en": "Students in class"
+  }
+ },
+ {
+  "id": "3837bdf9-8c47-4a9d-a993-95ddc7727bf9",
+  "kind": "image",
+  "path": "/media/pearson-vue.webp",
+  "name": {
+   "ru": "Pearson VUE на ноутбуке",
+   "en": "Pearson VUE on a laptop"
+  }
+ },
+ {
+  "id": "fb5a25df-e2b1-4e09-ab5a-45e47f5e3484",
+  "kind": "image",
+  "path": "/media/cta-gtc.webp",
+  "name": {
+   "ru": "Фото для блока консультации",
+   "en": "Photo for the consultation block"
+  }
+ }
+]

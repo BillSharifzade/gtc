@@ -1,0 +1,112 @@
+[
+ {
+  "id": "307d7e55-673d-4a3f-aeba-fc18cab4b541",
+  "course_id": "8a2b8888-1b21-4f38-acb6-7b00632efa73",
+  "starts_in_days": 6,
+  "office_id": "dushanbe",
+  "mode": "hybrid",
+  "seats": 16,
+  "booked": 12,
+  "auto_seats": false
+ },
+ {
+  "id": "fd93050e-1995-4680-a19a-51b5b49b3840",
+  "course_id": "1dc3deed-04aa-4924-a382-c3e2cb75eb73",
+  "starts_in_days": 13,
+  "office_id": "almaty",
+  "mode": "hybrid",
+  "seats": 12,
+  "booked": 5,
+  "auto_seats": false
+ },
+ {
+  "id": "bfd0f2b3-6426-42ef-a3bd-8680a1d60502",
+  "course_id": "7653d93e-e26b-4b31-ab83-bff842b85b1d",
+  "starts_in_days": 20,
+  "office_id": null,
+  "mode": "online",
+  "seats": 16,
+  "booked": 9,
+  "auto_seats": false
+ },
+ {
+  "id": "2c601c78-d7ef-4d0a-a9cb-09905464cbf2",
+  "course_id": "32afec20-607b-440a-a7dd-336ddee4eb75",
+  "starts_in_days": 48,
+  "office_id": "bishkek",
+  "mode": "offline",
+  "seats": 10,
+  "booked": 3,
+  "auto_seats": false
+ },
+ {
+  "id": "1bd9ac4a-7bda-4b86-a292-de95215cc499",
+  "course_id": "a8216e4c-21a8-4e9d-ad83-326158480c14",
+  "starts_in_days": 62,
+  "office_id": "tashkent",
+  "mode": "hybrid",
+  "seats": 12,
+  "booked": 2,
+  "auto_seats": false
+ },
+ {
+  "id": "3782e03e-4329-427d-ad17-a2648aa366ce",
+  "course_id": "b9487c1f-f3d4-4d7f-acd7-6e370410f8fe",
+  "starts_in_days": 69,
+  "office_id": "almaty",
+  "mode": "offline",
+  "seats": 10,
+  "booked": 4,
+  "auto_seats": false
+ },
+ {
+  "id": "86a1fe7b-d2d1-444a-ac28-59c6f8d442a9",
+  "course_id": "4c0d1ff0-59a2-402b-a570-e1cafdb606cd",
+  "starts_in_days": 76,
+  "office_id": "dushanbe",
+  "mode": "hybrid",
+  "seats": 14,
+  "booked": 6,
+  "auto_seats": false
+ },
+ {
+  "id": "dda8bd3d-10f1-4a93-a3cf-da95f64b8866",
+  "course_id": "8a2b8888-1b21-4f38-acb6-7b00632efa73",
+  "starts_in_days": 83,
+  "office_id": null,
+  "mode": "online",
+  "seats": 20,
+  "booked": 3,
+  "auto_seats": false
+ },
+ {
+  "id": "23698ac7-e67d-47e2-a209-74de79612f17",
+  "course_id": "5a151663-1ed6-4d7a-ae06-96371f441f7f",
+  "starts_in_days": 90,
+  "office_id": null,
+  "mode": "online",
+  "seats": 12,
+  "booked": 1,
+  "auto_seats": false
+ },
+ {
+  "id": "0257bc2d-7733-4513-a7f6-844e74bf8586",
+  "course_id": "4aca6cf6-2c35-4dbb-a887-f842d2da12c5",
+  "starts_in_days": 97,
+  "office_id": "almaty",
+  "mode": "hybrid",
+  "seats": 10,
+  "booked": 2,
+  "auto_seats": false
+ },
+ {
+  "id": "215da922-7786-4d2b-ad21-fec79b73f191",
+  "course_id": "1dc3deed-04aa-4924-a382-c3e2cb75eb73",
+  "starts_in_days": 97,
+  "office_id": "bishkek",
+  "mode": "offline",
+  "seats": 12,
+  "booked": 0,
+  "auto_seats": false
+ }
+]

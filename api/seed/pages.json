@@ -1,0 +1,140 @@
+[
+ {
+  "id": "6a0b9f76-9c83-4201-a767-82f2b30b07f9",
+  "slug": "about",
+  "title": {
+   "ru": "О центре",
+   "en": "About the center"
+  },
+  "status": "published",
+  "in_menu": false,
+  "blocks": [
+   {
+    "type": "hero",
+    "heading": {
+     "ru": "О Green Train Center",
+     "en": "About Green Train Center"
+    },
+    "text": {
+     "ru": "Сеть тренинга и консалтинга для IT-специалистов: четыре офиса в Центральной Азии, авторизованные курсы вендоров и центр тестирования Pearson VUE.",
+     "en": "A training and consulting network for IT professionals: four offices in Central Asia, authorized vendor courses and a Pearson VUE test center."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Чем мы занимаемся",
+     "en": "What we do"
+    },
+    "text": {
+     "ru": "Учим сетевых инженеров, системных администраторов и специалистов по информационной безопасности — по официальным программам Cisco, VMware и Fortinet и по собственным курсам центра.\n\nЗанятия ведут сертифицированные тренеры. Слушатели работают с реальным оборудованием и в виртуальных лабораториях, а сертификационный экзамен можно сдать здесь же.",
+     "en": "We train network engineers, system administrators and information security specialists — using the official Cisco, VMware and Fortinet programs and the center’s own courses.\n\nClasses are taught by certified instructors. Students work with real equipment and in virtual labs, and the certification exam can be taken right here."
+    }
+   },
+   {
+    "type": "stats"
+   },
+   {
+    "type": "image",
+    "caption": {
+     "ru": "Очная группа в учебном классе",
+     "en": "An in-person group in the classroom"
+    },
+    "src": "/media/photo-class.webp"
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Как проходят занятия",
+     "en": "How classes are held"
+    },
+    "text": {
+     "ru": "Очно в наших офисах в Алматы, Бишкеке, Ташкенте и Душанбе или онлайн с тренером в прямом эфире. Для компаний собираем закрытые группы под их задачи и оборудование.",
+     "en": "In person at our offices in Almaty, Bishkek, Tashkent and Dushanbe, or online with a live instructor. For companies, we put together private groups tailored to their goals and equipment."
+    }
+   },
+   {
+    "type": "gallery",
+    "items": [
+     "/media/photo-lab.webp",
+     "/media/photo-trainer.webp",
+     "/media/photo-students.webp"
+    ]
+   },
+   {
+    "type": "cta",
+    "heading": {
+     "ru": "Остались вопросы?",
+     "en": "Still have questions?"
+    },
+    "text": {
+     "ru": "Менеджер ответит и подберёт курс под вашу задачу.",
+     "en": "A manager will answer them and find a course that fits your goal."
+    },
+    "button": {
+     "ru": "Оставить заявку",
+     "en": "Send a request"
+    }
+   }
+  ],
+  "seo": {}
+ },
+ {
+  "id": "4e89e943-5f35-4217-afc4-7fadd44c76d3",
+  "slug": "corporate-training",
+  "title": {
+   "ru": "Корпоративное обучение",
+   "en": "Corporate training"
+  },
+  "status": "draft",
+  "in_menu": false,
+  "blocks": [
+   {
+    "type": "hero",
+    "heading": {
+     "ru": "Корпоративное обучение",
+     "en": "Corporate training"
+    },
+    "text": {
+     "ru": "Закрытые группы для команд: программа под ваши задачи, удобные даты и документы для бухгалтерии.",
+     "en": "Private groups for teams: a program built around your goals, convenient dates and documents for your accounting department."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Как мы работаем",
+     "en": "How we work"
+    },
+    "text": {
+     "ru": "Обсуждаем задачи и оборудование команды, предлагаем программу и тренера, проводим обучение у нас, у вас в офисе или онлайн. В конце — сертификаты и отчёт об обучении для руководителя.",
+     "en": "We discuss your team’s goals and equipment, propose a program and an instructor, and deliver the training at our site, at your office or online. At the end you receive certificates and a training report for your manager."
+    }
+   },
+   {
+    "type": "video",
+    "caption": {
+     "ru": "Видео о центре — вставьте ссылку на YouTube",
+     "en": "Video about the center — paste a YouTube link"
+    },
+    "url": ""
+   },
+   {
+    "type": "cta",
+    "heading": {
+     "ru": "Обсудим обучение вашей команды?",
+     "en": "Shall we discuss training for your team?"
+    },
+    "text": {
+     "ru": "Ответим в течение рабочего дня.",
+     "en": "We’ll reply within one business day."
+    },
+    "button": {
+     "ru": "Отправить запрос",
+     "en": "Send an inquiry"
+    }
+   }
+  ],
+  "seo": {}
+ }
+]

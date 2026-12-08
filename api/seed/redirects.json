@@ -1,0 +1,30 @@
+[
+ {
+  "from_path": "/kursy",
+  "to_path": "/courses"
+ },
+ {
+  "from_path": "/cisco",
+  "to_path": "/courses?v=cisco"
+ },
+ {
+  "from_path": "/vmware",
+  "to_path": "/courses?v=vmware"
+ },
+ {
+  "from_path": "/avtorizovannye-kursy-fortinet",
+  "to_path": "/courses?v=fortinet"
+ },
+ {
+  "from_path": "/kursy-huawei",
+  "to_path": "/courses?v=huawei"
+ },
+ {
+  "from_path": "/courses/vnedrenie-i-administrirovanie-setev",
+  "to_path": "/courses/ccna"
+ },
+ {
+  "from_path": "/category/blog",
+  "to_path": "/news"
+ }
+]

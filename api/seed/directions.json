@@ -1,0 +1,47 @@
+[
+ {
+  "id": "networks",
+  "position": 0,
+  "name": {
+   "ru": "Сети",
+   "en": "Networking"
+  },
+  "icon": "network"
+ },
+ {
+  "id": "security",
+  "position": 1,
+  "name": {
+   "ru": "Кибербезопасность",
+   "en": "Cybersecurity"
+  },
+  "icon": "shield"
+ },
+ {
+  "id": "datacenter",
+  "position": 2,
+  "name": {
+   "ru": "Виртуализация и ЦОД",
+   "en": "Virtualization and data center"
+  },
+  "icon": "server"
+ },
+ {
+  "id": "collaboration",
+  "position": 3,
+  "name": {
+   "ru": "Коллаборация",
+   "en": "Collaboration"
+  },
+  "icon": "chat"
+ },
+ {
+  "id": "itsm",
+  "position": 4,
+  "name": {
+   "ru": "Управление ИТ",
+   "en": "IT management"
+  },
+  "icon": "layers"
+ }
+]

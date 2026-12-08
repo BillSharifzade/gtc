@@ -1,0 +1,164 @@
+[
+ {
+  "id": "cisco-networking",
+  "vendor_id": "cisco",
+  "position": 0,
+  "name": {
+   "ru": "Cisco Networking",
+   "en": "Cisco Networking"
+  }
+ },
+ {
+  "id": "cisco-security",
+  "vendor_id": "cisco",
+  "position": 1,
+  "name": {
+   "ru": "Cisco Security",
+   "en": "Cisco Security"
+  }
+ },
+ {
+  "id": "cisco-data-center",
+  "vendor_id": "cisco",
+  "position": 2,
+  "name": {
+   "ru": "Cisco Data Center",
+   "en": "Cisco Data Center"
+  }
+ },
+ {
+  "id": "cisco-collaboration",
+  "vendor_id": "cisco",
+  "position": 3,
+  "name": {
+   "ru": "Cisco Collaboration",
+   "en": "Cisco Collaboration"
+  }
+ },
+ {
+  "id": "vmware-vsphere",
+  "vendor_id": "vmware",
+  "position": 0,
+  "name": {
+   "ru": "vSphere",
+   "en": "vSphere"
+  }
+ },
+ {
+  "id": "vmware-nsx",
+  "vendor_id": "vmware",
+  "position": 1,
+  "name": {
+   "ru": "Сети и безопасность NSX",
+   "en": "NSX networking and security"
+  }
+ },
+ {
+  "id": "vmware-vsan",
+  "vendor_id": "vmware",
+  "position": 2,
+  "name": {
+   "ru": "Хранилища vSAN",
+   "en": "vSAN storage"
+  }
+ },
+ {
+  "id": "vmware-horizon",
+  "vendor_id": "vmware",
+  "position": 3,
+  "name": {
+   "ru": "Рабочие места Horizon",
+   "en": "Horizon desktops"
+  }
+ },
+ {
+  "id": "vmware-cloud-director",
+  "vendor_id": "vmware",
+  "position": 4,
+  "name": {
+   "ru": "Облако Cloud Director",
+   "en": "Cloud Director"
+  }
+ },
+ {
+  "id": "fortinet-nse-4",
+  "vendor_id": "fortinet",
+  "position": 0,
+  "name": {
+   "ru": "NSE 4",
+   "en": "NSE 4"
+  }
+ },
+ {
+  "id": "fortinet-nse-5",
+  "vendor_id": "fortinet",
+  "position": 1,
+  "name": {
+   "ru": "NSE 5",
+   "en": "NSE 5"
+  }
+ },
+ {
+  "id": "fortinet-nse-6",
+  "vendor_id": "fortinet",
+  "position": 2,
+  "name": {
+   "ru": "NSE 6",
+   "en": "NSE 6"
+  }
+ },
+ {
+  "id": "fortinet-nse-7",
+  "vendor_id": "fortinet",
+  "position": 3,
+  "name": {
+   "ru": "NSE 7",
+   "en": "NSE 7"
+  }
+ },
+ {
+  "id": "fortinet-technical-training",
+  "vendor_id": "fortinet",
+  "position": 4,
+  "name": {
+   "ru": "Fortinet Technical Training",
+   "en": "Fortinet Technical Training"
+  }
+ },
+ {
+  "id": "huawei-hcia",
+  "vendor_id": "huawei",
+  "position": 0,
+  "name": {
+   "ru": "HCIA",
+   "en": "HCIA"
+  }
+ },
+ {
+  "id": "huawei-hcip",
+  "vendor_id": "huawei",
+  "position": 1,
+  "name": {
+   "ru": "HCIP",
+   "en": "HCIP"
+  }
+ },
+ {
+  "id": "gtc-security",
+  "vendor_id": "gtc",
+  "position": 0,
+  "name": {
+   "ru": "Кибербезопасность",
+   "en": "Cybersecurity"
+  }
+ },
+ {
+  "id": "gtc-itsm",
+  "vendor_id": "gtc",
+  "position": 1,
+  "name": {
+   "ru": "Управление ИТ",
+   "en": "IT management"
+  }
+ }
+]

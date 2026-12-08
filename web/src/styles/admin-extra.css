@@ -1,0 +1,80 @@
+/* Admin-panel additions that the concept did not have: sign-in, languages, loading states, accounts. */
+html{scrollbar-gutter:stable}
+.login{display:grid;place-items:center;min-height:100dvh;padding:24px;background:var(--bg-2)}
+.login__card{display:grid;gap:18px;width:min(400px,100%);padding:28px}
+.login__brand{display:flex;align-items:center;gap:12px}
+.login__brand svg{width:26px;height:30px;color:var(--brand)}
+.login__brand b{display:block;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.login__brand small{display:block;font-size:12.5px;color:var(--muted)}
+.login h1{font-size:24px;font-weight:600;letter-spacing:-.035em}
+.login__card>p{margin-top:-10px;font-size:14px;color:var(--fg-2)}
+.login .btn{height:44px}
+.login__foot{font-size:12.5px;color:var(--muted);text-align:center}
+.splash{display:grid;place-items:center;min-height:100dvh;background:var(--bg-2);color:var(--muted)}
+
+.langsw{flex:none}
+.langsw>button{height:30px;padding:0 12px;font-size:13px}
+.langtag{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:4px;background:var(--bg-3);font:600 10px/1.5 var(--mono);letter-spacing:.04em;color:var(--muted);vertical-align:1px}
+
+.aload{display:flex;align-items:center;justify-content:center;gap:10px}
+.spin{width:16px;height:16px;border:2px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.is-busy{opacity:.6;pointer-events:none}
+
+button.me{width:100%;border-radius:10px;text-align:left;transition:background .12s}
+button.me:hover{background:var(--bg-3)}
+.me>span:last-child{min-width:0}
+.me b,.me small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sitecard>span:nth-child(2){min-width:0}
+
+.pwbox{display:grid;gap:6px;padding:14px;border:1px dashed var(--line-2);border-radius:10px;background:var(--bg-2)}
+.pwbox code{font:600 17px var(--mono);letter-spacing:.04em;user-select:all;overflow-wrap:anywhere}
+.atable td .btn-icon{width:30px;height:30px}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:var(--info-soft);color:var(--info);font-size:13.5px;line-height:1.45}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.note .i{margin-top:2px}
+
+@media (max-width:860px){
+  .login__card{padding:22px}
+}
+.aside__btns{display:flex;flex:none;gap:2px}
+.aside__acct{display:none}
+@media (min-width:1021px){
+  .aside{overflow-y:auto;scrollbar-width:thin}
+}
+@media (max-width:1020px){
+  .aside__acct{display:inline-grid}
+  .aside__top{flex:none}
+  .aside{overflow:visible}
+}
+
+/* Reviews: the author photo in the form is round, as in the concept (.imgf__pv.round) */
+.revphoto .imgf__pv{width:60px;height:60px;border-radius:50%}
+
+/* Новости, Страницы: the delete button of a row is icon-sized until it asks «Удалить?» */
+.rowacts .rowdel{min-width:30px;height:30px;padding:0 7px;gap:6px}
+@media (max-width:860px){
+  /* on a phone the row's buttons go under the status, leaving the width to the title */
+  .atable td.r.nw .rowacts{display:flex;justify-content:flex-end;margin:6px 0 0}
+  /* «Основные страницы сайта»: the links to sections go under the text */
+  .syslist td.r{grid-column:1;grid-row:auto;text-align:left}
+  .syslist .rowacts{margin:6px 0 0;gap:6px}
+  .doclist .rowmain{align-items:flex-start}
+  .doclist .rowmain small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}
+/* The preview's address bar: a long address (/news/<slug>) is cut with an ellipsis instead of wrapping */
+.pvf__url span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* Фильтры каталога, SEO, Уведомления: the delete button of a row is icon-sized until it asks «Удалить?» */
+.sure-ic{min-width:32px;height:32px;padding:0 8px;gap:6px;flex:none;white-space:nowrap}
+/* SEO → Переадресации: the last column grows while its button asks «Удалить?» */
+.rrow{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) minmax(34px,auto)}
+@media (max-width:640px){
+  .rrow{grid-template-columns:minmax(0,1fr) minmax(34px,auto)}
+}
+
+/* Внешний вид: the style presets sit in a narrow column, where three side by side cannot hold «Сбалансированный» */
+.dcol .presets{grid-template-columns:minmax(0,1fr)}
+
+/* A round photo preview (people: managers, review authors), as in the concept */
+.imgf__pv.round{width:60px;height:60px;border-radius:50%}

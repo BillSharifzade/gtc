@@ -1,0 +1,2816 @@
+[
+ {
+  "id": "8a2b8888-1b21-4f38-acb6-7b00632efa73",
+  "slug": "cybersecurity-bootcamp",
+  "code": "",
+  "short_name": "Cybersecurity BootCamp",
+  "vendor_id": "gtc",
+  "category_id": "gtc-security",
+  "direction_id": "security",
+  "title": {
+   "ru": "Cybersecurity BootCamp (from Zero to Hero)",
+   "en": "Cybersecurity BootCamp (from Zero to Hero)"
+  },
+  "subtitle": {
+   "ru": "Интенсив по кибербезопасности с нуля",
+   "en": "Intensive cybersecurity course from scratch"
+  },
+  "description": {
+   "ru": "Фундамент для тех, кто начинает путь в ИБ: киберугрозы и методы атак, криптография, управление доступом, защита сети и работа SOC.",
+   "en": "A foundation for those starting out in information security: cyber threats and attack methods, cryptography, access control, network protection and how a SOC works."
+  },
+  "audience": {
+   "ru": [
+    "Начинающим специалистам в области ИТ и информационной безопасности",
+    "Сетевым и системным администраторам, которые переходят в безопасность",
+    "Всем, кто хочет разобраться в современных киберугрозах и защите информации"
+   ],
+   "en": [
+    "Entry-level IT and information security specialists",
+    "Network and system administrators moving into security",
+    "Anyone who wants to understand modern cyber threats and information protection"
+   ]
+  },
+  "prerequisites": {
+   "ru": "Начальные знания компьютерных сетей и основных сетевых протоколов, базовое понимание IP-адресации и принципов взаимодействия сетевых устройств.",
+   "en": "Basic knowledge of computer networks and the main network protocols, a basic understanding of IP addressing and of how network devices communicate."
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Основы информационной безопасности",
+     "en": "Information security fundamentals"
+    },
+    "topics": {
+     "ru": [
+      "Понятие информационной и кибербезопасности. Основные цели и задачи.",
+      "Конфиденциальность, целостность и доступность информации (CIA Triad).",
+      "Информационные активы, угрозы, уязвимости и риски.",
+      "Основные принципы защиты информации. Defense in Depth.",
+      "Организационные и технические меры обеспечения информационной безопасности.",
+      "Основы управления рисками информационной безопасности."
+     ],
+     "en": [
+      "The concept of information security and cybersecurity. Main goals and objectives.",
+      "Confidentiality, integrity and availability of information (CIA Triad).",
+      "Information assets, threats, vulnerabilities and risks.",
+      "Core principles of information protection. Defense in Depth.",
+      "Organizational and technical information security measures.",
+      "Fundamentals of information security risk management."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Современные киберугрозы и методы атак",
+     "en": "Modern cyber threats and attack methods"
+    },
+    "topics": {
+     "ru": [
+      "Современный ландшафт киберугроз. Основные категории нарушителей (Threat Actors).",
+      "Вредоносное программное обеспечение: вирусы, трояны, ransomware, spyware, botnets.",
+      "Социальная инженерия, фишинг и компрометация учётных данных.",
+      "Основные методы атак на информационные системы.",
+      "Сетевые атаки: DoS/DDoS, Spoofing, Man-in-the-Middle, Session Hijacking.",
+      "Этапы реализации кибератак. Cyber Kill Chain.",
+      "Использование MITRE ATT&CK для описания тактик и техник атакующих.",
+      "Основы управления уязвимостями и оценки рисков."
+     ],
+     "en": [
+      "The modern cyber threat landscape. Main categories of adversaries (Threat Actors).",
+      "Malware: viruses, trojans, ransomware, spyware, botnets.",
+      "Social engineering, phishing and credential compromise.",
+      "Main methods of attacking information systems.",
+      "Network attacks: DoS/DDoS, Spoofing, Man-in-the-Middle, Session Hijacking.",
+      "Stages of a cyberattack. Cyber Kill Chain.",
+      "Using MITRE ATT&CK to describe attacker tactics and techniques.",
+      "Fundamentals of vulnerability management and risk assessment."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Основы сетевых технологий и протоколов",
+     "en": "Fundamentals of network technologies and protocols"
+    },
+    "topics": {
+     "ru": [
+      "Основные принципы построения компьютерных сетей.",
+      "Модели OSI и TCP/IP. Функции сетевых уровней.",
+      "Ethernet, MAC-адресация и принципы коммутации.",
+      "IP-адресация, подсети и основы маршрутизации.",
+      "Протоколы TCP и UDP. Понятие сетевых портов и соединений.",
+      "Сетевые протоколы ARP, ICMP, DHCP и DNS.",
+      "Прикладные протоколы HTTP, HTTPS, FTP, SSH и SMTP.",
+      "Основные уязвимости сетевых протоколов."
+     ],
+     "en": [
+      "Core principles of building computer networks.",
+      "OSI and TCP/IP models. Functions of the network layers.",
+      "Ethernet, MAC addressing and switching principles.",
+      "IP addressing, subnets and routing basics.",
+      "TCP and UDP protocols. The concept of network ports and connections.",
+      "ARP, ICMP, DHCP and DNS network protocols.",
+      "HTTP, HTTPS, FTP, SSH and SMTP application protocols.",
+      "Main vulnerabilities of network protocols."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Основы криптографии",
+     "en": "Cryptography fundamentals"
+    },
+    "topics": {
+     "ru": [
+      "История криптографии.",
+      "Симметричное и асимметричное шифрование.",
+      "Криптографические хеш-функции и контроль целостности.",
+      "Цифровые подписи и сертификаты.",
+      "Инфраструктура открытых ключей (PKI)."
+     ],
+     "en": [
+      "History of cryptography.",
+      "Symmetric and asymmetric encryption.",
+      "Cryptographic hash functions and integrity checking.",
+      "Digital signatures and certificates.",
+      "Public key infrastructure (PKI)."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Управление доступом",
+     "en": "Access control"
+    },
+    "topics": {
+     "ru": [
+      "Идентификация, аутентификация и авторизация.",
+      "Принципы AAA (Authentication, Authorization, Accounting).",
+      "Модели управления доступом: DAC, MAC, RBAC и ABAC.",
+      "Протоколы LDAP, Kerberos, RADIUS и TACACS+.",
+      "Протокол EAP. Стандарт IEEE 802.1X.",
+      "Многофакторная аутентификация (MFA).",
+      "Концепции Least Privilege и Zero Trust."
+     ],
+     "en": [
+      "Identification, authentication and authorization.",
+      "AAA principles (Authentication, Authorization, Accounting).",
+      "Access control models: DAC, MAC, RBAC and ABAC.",
+      "LDAP, Kerberos, RADIUS and TACACS+ protocols.",
+      "The EAP protocol. The IEEE 802.1X standard.",
+      "Multi-factor authentication (MFA).",
+      "Least Privilege and Zero Trust concepts."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Защита сетевой инфраструктуры",
+     "en": "Protecting network infrastructure"
+    },
+    "topics": {
+     "ru": [
+      "Основные угрозы безопасности корпоративных сетей.",
+      "Принципы сетевой сегментации. VLAN и VRF.",
+      "Списки управления доступом ACL.",
+      "Защита L2 и L3-инфраструктуры.",
+      "Control Plane и Data Plane Protection.",
+      "Принципы безопасного управления сетевыми устройствами. SSH, SNMPv3 и AAA."
+     ],
+     "en": [
+      "Main security threats to corporate networks.",
+      "Network segmentation principles. VLAN and VRF.",
+      "Access control lists (ACL).",
+      "Protecting L2 and L3 infrastructure.",
+      "Control Plane and Data Plane Protection.",
+      "Principles of secure network device management. SSH, SNMPv3 and AAA."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Межсетевое экранирование и системы предотвращения вторжений",
+     "en": "Firewalls and intrusion prevention systems"
+    },
+    "topics": {
+     "ru": [
+      "Основные принципы межсетевого экранирования. Классификация МСЭ.",
+      "Политики безопасности и правила фильтрации сетевого трафика.",
+      "Технологии NAT и PAT.",
+      "Принципы работы систем обнаружения и предотвращения вторжений (IDS/IPS).",
+      "Сигнатурные и поведенческие методы обнаружения атак.",
+      "Прокси-серверы. Контроль Email и Web-трафика.",
+      "Web Application Firewall (WAF). Назначение и принципы работы.",
+      "Основы проектирования защищённого сетевого периметра и DMZ."
+     ],
+     "en": [
+      "Core principles of firewalling. Firewall classification.",
+      "Security policies and network traffic filtering rules.",
+      "NAT and PAT technologies.",
+      "How intrusion detection and prevention systems (IDS/IPS) work.",
+      "Signature-based and behavior-based attack detection methods.",
+      "Proxy servers. Email and Web traffic control.",
+      "Web Application Firewall (WAF). Purpose and operating principles.",
+      "Fundamentals of designing a secure network perimeter and DMZ."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Технология VPN",
+     "en": "VPN technology"
+    },
+    "topics": {
+     "ru": [
+      "Классификация VPN. Site-to-Site и Remote Access.",
+      "Архитектура и основные компоненты IPsec.",
+      "Протоколы IKE, ESP и основные режимы IPsec.",
+      "Принципы построения Point-to-Point и Multipoint VPN.",
+      "VPN на основе TLS.",
+      "Безопасность удалённого доступа пользователей.",
+      "Введение в современные подходы ZTNA и SASE."
+     ],
+     "en": [
+      "VPN classification. Site-to-Site and Remote Access.",
+      "IPsec architecture and main components.",
+      "IKE and ESP protocols and the main IPsec modes.",
+      "Principles of building Point-to-Point and Multipoint VPNs.",
+      "TLS-based VPN.",
+      "Security of remote user access.",
+      "Introduction to the modern ZTNA and SASE approaches."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Клиентская безопасность",
+     "en": "Endpoint security"
+    },
+    "topics": {
+     "ru": [
+      "Задача безопасности клиентов. Операционные системы.",
+      "Управление учётными записями, привилегиями и разрешениями.",
+      "Усиление безопасности операционных систем (System Hardening).",
+      "Управление обновлениями и исправлениями безопасности (Patch Management).",
+      "Антивирусная защита, EPP и EDR.",
+      "Основные угрозы веб-приложениям. Обзор OWASP Top 10.",
+      "Основы безопасности облачных сред. Shared Responsibility Model."
+     ],
+     "en": [
+      "The endpoint security challenge. Operating systems.",
+      "Managing accounts, privileges and permissions.",
+      "Strengthening operating system security (System Hardening).",
+      "Managing updates and security fixes (Patch Management).",
+      "Antivirus protection, EPP and EDR.",
+      "Main threats to web applications. OWASP Top 10 overview.",
+      "Cloud security fundamentals. Shared Responsibility Model."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Мониторинг безопасности",
+     "en": "Security monitoring"
+    },
+    "topics": {
+     "ru": [
+      "Анатомия современной атаки.",
+      "Источники событий безопасности и технологии мониторинга сетевого трафика.",
+      "Анализ журналов событий и выявление подозрительной активности.",
+      "Системы SIEM.",
+      "Технологии XDR и SOAR.",
+      "Центры мониторинга безопасности (SOC). Основные функции и роли специалистов.",
+      "Основы Threat Intelligence и индикаторы компрометации (IoC).",
+      "Метрики SOC.",
+      "Жизненный цикл реагирования на инциденты информационной безопасности."
+     ],
+     "en": [
+      "Anatomy of a modern attack.",
+      "Security event sources and network traffic monitoring technologies.",
+      "Analyzing event logs and detecting suspicious activity.",
+      "SIEM systems.",
+      "XDR and SOAR technologies.",
+      "Security operations centers (SOC). Main functions and specialist roles.",
+      "Threat Intelligence fundamentals and indicators of compromise (IoC).",
+      "SOC metrics.",
+      "The information security incident response lifecycle."
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Современные концепции ИБ",
+     "en": "Modern information security concepts"
+    },
+    "topics": {
+     "ru": [
+      "Политики, стандарты и процедуры информационной безопасности.",
+      "Основы Security Governance, Risk and Compliance (GRC).",
+      "Обзор ISO/IEC 27001, NIST Cybersecurity Framework и CIS Controls.",
+      "Принципы построения комплексной системы информационной безопасности.",
+      "Современные тенденции и направления развития кибербезопасности."
+     ],
+     "en": [
+      "Information security policies, standards and procedures.",
+      "Fundamentals of Security Governance, Risk and Compliance (GRC).",
+      "Overview of ISO/IEC 27001, NIST Cybersecurity Framework and CIS Controls.",
+      "Principles of building a comprehensive information security system.",
+      "Current trends and directions in the development of cybersecurity."
+     ]
+    }
+   }
+  ],
+  "exam": "",
+  "level": "entry_mid",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "/media/photo-lab.webp",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "00244bfc-9802-47dd-a016-801d37573f44",
+  "slug": "itil4",
+  "code": "ITIL4",
+  "short_name": "",
+  "vendor_id": "gtc",
+  "category_id": "gtc-itsm",
+  "direction_id": "itsm",
+  "title": {
+   "ru": "ITIL 4 Foundation",
+   "en": "ITIL 4 Foundation"
+  },
+  "subtitle": {
+   "ru": "Основы управления ИТ-услугами",
+   "en": "IT service management fundamentals"
+  },
+  "description": {
+   "ru": "Ключевые понятия и практики ITIL 4: система создания ценности, цепочка ценности услуг и управление ИТ-услугами.",
+   "en": "Key ITIL 4 concepts and practices: the service value system, the service value chain and IT service management."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Ключевые понятия управления услугами",
+     "en": "Key concepts of service management"
+    },
+    "topics": {
+     "ru": [
+      "Ценность, результаты, затраты и риски",
+      "Услуги, продукты и отношения с потребителями",
+      "Совместное создание ценности"
+     ],
+     "en": [
+      "Value, outcomes, costs and risks",
+      "Services, products and consumer relationships",
+      "Value co-creation"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Четыре измерения управления услугами",
+     "en": "The four dimensions of service management"
+    },
+    "topics": {
+     "ru": [
+      "Организации и люди",
+      "Информация и технологии",
+      "Партнёры и поставщики",
+      "Потоки создания ценности и процессы"
+     ],
+     "en": [
+      "Organizations and people",
+      "Information and technology",
+      "Partners and suppliers",
+      "Value streams and processes"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Система создания ценности услуг (SVS)",
+     "en": "Service value system (SVS)"
+    },
+    "topics": {
+     "ru": [
+      "Компоненты системы создания ценности",
+      "Руководство и постоянное улучшение",
+      "Возможности и спрос"
+     ],
+     "en": [
+      "Components of the service value system",
+      "Governance and continual improvement",
+      "Opportunity and demand"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Руководящие принципы ITIL",
+     "en": "ITIL guiding principles"
+    },
+    "topics": {
+     "ru": [
+      "Фокус на ценности",
+      "Начинать с того, где вы сейчас",
+      "Итеративное продвижение с обратной связью",
+      "Сотрудничество и прозрачность",
+      "Целостное мышление, простота и практичность, оптимизация и автоматизация"
+     ],
+     "en": [
+      "Focus on value",
+      "Start where you are",
+      "Progress iteratively with feedback",
+      "Collaborate and promote visibility",
+      "Think and work holistically, keep it simple and practical, optimize and automate"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Цепочка создания ценности услуг",
+     "en": "Service value chain"
+    },
+    "topics": {
+     "ru": [
+      "Планирование, улучшение и вовлечение",
+      "Проектирование, переход, получение и разработка",
+      "Предоставление и поддержка"
+     ],
+     "en": [
+      "Plan, improve and engage",
+      "Design and transition, obtain/build",
+      "Deliver and support"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Практики ITIL",
+     "en": "ITIL practices"
+    },
+    "topics": {
+     "ru": [
+      "Назначение 15 практик ITIL",
+      "Подробно: постоянное улучшение и контроль изменений",
+      "Подробно: управление инцидентами, проблемами и запросами",
+      "Подробно: Service Desk и управление уровнем услуг"
+     ],
+     "en": [
+      "Purpose of 15 ITIL practices",
+      "In detail: continual improvement and change enablement",
+      "In detail: incident, problem and service request management",
+      "In detail: Service Desk and service level management"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Подготовка к экзамену",
+     "en": "Exam preparation"
+    },
+    "topics": {
+     "ru": [
+      "Формат экзамена ITIL 4 Foundation",
+      "Пробный экзамен и разбор ответов"
+     ],
+     "en": [
+      "ITIL 4 Foundation exam format",
+      "Practice exam and answer review"
+     ]
+    }
+   }
+  ],
+  "exam": "ITIL 4 Foundation (PeopleCert)",
+  "level": "entry",
+  "days": 3,
+  "hours": 24,
+  "price": null,
+  "currency": "USD",
+  "cover": "/media/photo-class.webp",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "731454f0-981a-4f02-a6d0-aa7eb26ffb24",
+  "slug": "cissp",
+  "code": "CISSP",
+  "short_name": "",
+  "vendor_id": "gtc",
+  "category_id": "gtc-security",
+  "direction_id": "security",
+  "title": {
+   "ru": "CISSP: подготовка к сертификации",
+   "en": "CISSP: подготовка к сертификации"
+  },
+  "subtitle": {
+   "ru": "Подготовка к экзамену ISC2 CISSP",
+   "en": "ISC2 CISSP exam preparation"
+  },
+  "description": {
+   "ru": "Восемь доменов CBK — от управления рисками до безопасности разработки. Подготовка к одной из самых признанных сертификаций в ИБ.",
+   "en": "Eight CBK domains — from risk management to software development security. Preparation for one of the most recognized certifications in information security."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Безопасность и управление рисками",
+     "en": "Security and risk management"
+    },
+    "topics": {
+     "ru": [
+      "Принципы ИБ и кодекс этики ISC2",
+      "Управление безопасностью и соответствие требованиям",
+      "Оценка и обработка рисков",
+      "Непрерывность бизнеса"
+     ],
+     "en": [
+      "Security principles and the ISC2 Code of Ethics",
+      "Security governance and compliance",
+      "Risk assessment and treatment",
+      "Business continuity"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Безопасность активов",
+     "en": "Asset security"
+    },
+    "topics": {
+     "ru": [
+      "Классификация информации и активов",
+      "Владение данными и их жизненный цикл",
+      "Требования к обработке и хранению"
+     ],
+     "en": [
+      "Information and asset classification",
+      "Data ownership and the data lifecycle",
+      "Handling and storage requirements"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Архитектура и инженерия безопасности",
+     "en": "Security architecture and engineering"
+    },
+    "topics": {
+     "ru": [
+      "Модели безопасности",
+      "Уязвимости архитектур и систем",
+      "Криптография",
+      "Физическая безопасность"
+     ],
+     "en": [
+      "Security models",
+      "Architecture and system vulnerabilities",
+      "Cryptography",
+      "Physical security"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Безопасность сетей и коммуникаций",
+     "en": "Communication and network security"
+    },
+    "topics": {
+     "ru": [
+      "Защищённое проектирование сетей",
+      "Компоненты сетевой безопасности",
+      "Защищённые каналы связи"
+     ],
+     "en": [
+      "Secure network design",
+      "Network security components",
+      "Secure communication channels"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Управление идентификацией и доступом (IAM)",
+     "en": "Identity and access management (IAM)"
+    },
+    "topics": {
+     "ru": [
+      "Физический и логический доступ",
+      "Идентификация и аутентификация",
+      "Федерация и сторонние сервисы",
+      "Модели авторизации"
+     ],
+     "en": [
+      "Physical and logical access",
+      "Identification and authentication",
+      "Federation and third-party services",
+      "Authorization models"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Оценка безопасности и тестирование",
+     "en": "Security assessment and testing"
+    },
+    "topics": {
+     "ru": [
+      "Стратегии оценки и аудита",
+      "Тестирование средств защиты",
+      "Анализ результатов и отчётность"
+     ],
+     "en": [
+      "Assessment and audit strategies",
+      "Security control testing",
+      "Analysis of results and reporting"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Операционная безопасность",
+     "en": "Security operations"
+    },
+    "topics": {
+     "ru": [
+      "Расследования и сбор доказательств",
+      "Журналирование и мониторинг",
+      "Управление инцидентами",
+      "Восстановление после аварий"
+     ],
+     "en": [
+      "Investigations and evidence collection",
+      "Logging and monitoring",
+      "Incident management",
+      "Disaster recovery"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Безопасность разработки ПО",
+     "en": "Software development security"
+    },
+    "topics": {
+     "ru": [
+      "Безопасность в жизненном цикле разработки",
+      "Средства защиты в средах разработки",
+      "Оценка безопасности приобретаемого ПО"
+     ],
+     "en": [
+      "Security in the development lifecycle",
+      "Security controls in development environments",
+      "Assessing the security of acquired software"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Подготовка к экзамену",
+     "en": "Exam preparation"
+    },
+    "topics": {
+     "ru": [
+      "Формат адаптивного экзамена CISSP",
+      "Пробные тесты и разбор сложных вопросов"
+     ],
+     "en": [
+      "CISSP adaptive exam format",
+      "Practice tests and review of difficult questions"
+     ]
+    }
+   }
+  ],
+  "exam": "CISSP (ISC2)",
+  "level": "expert",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "/media/photo-trainer.webp",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "1dc3deed-04aa-4924-a382-c3e2cb75eb73",
+  "slug": "ccna",
+  "code": "CCNA",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-networking",
+  "direction_id": "networks",
+  "title": {
+   "ru": "Implementing and Administering Cisco Solutions",
+   "en": "Implementing and Administering Cisco Solutions"
+  },
+  "subtitle": {
+   "ru": "Внедрение и администрирование сетевых решений Cisco",
+   "en": "Implementing and administering Cisco network solutions"
+  },
+  "description": {
+   "ru": "Базовый курс сетевого инженера: как устроена сеть, коммутация и маршрутизация, IP-сервисы, основы безопасности и автоматизации.",
+   "en": "The foundational course for network engineers: how a network works, switching and routing, IP services, and the basics of security and automation."
+  },
+  "audience": {
+   "ru": [
+    "Начинающим сетевым инженерам",
+    "Системным администраторам, которые отвечают за сеть",
+    "Специалистам техподдержки, которые хотят расти в сетевые инженеры"
+   ],
+   "en": [
+    "Entry-level network engineers",
+    "System administrators responsible for the network",
+    "Technical support specialists who want to grow into network engineers"
+   ]
+  },
+  "prerequisites": {
+   "ru": "Базовые знания компьютерных сетей и TCP/IP, уверенная работа с ПК.",
+   "en": "Basic knowledge of computer networks and TCP/IP, confident PC skills."
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Основы сетей",
+     "en": "Network fundamentals"
+    },
+    "topics": {
+     "ru": [
+      "Роли сетевых устройств: маршрутизаторы, коммутаторы, точки доступа, МСЭ",
+      "Топологии и архитектуры сетей",
+      "IPv4 и IPv6: адресация и подсети",
+      "Протоколы TCP и UDP"
+     ],
+     "en": [
+      "Roles of network devices: routers, switches, access points, firewalls",
+      "Network topologies and architectures",
+      "IPv4 and IPv6: addressing and subnetting",
+      "TCP and UDP protocols"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Доступ к сети",
+     "en": "Network access"
+    },
+    "topics": {
+     "ru": [
+      "VLAN и транки",
+      "STP и EtherChannel",
+      "Беспроводные сети Cisco"
+     ],
+     "en": [
+      "VLANs and trunks",
+      "STP and EtherChannel",
+      "Cisco wireless networks"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "IP-связность",
+     "en": "IP connectivity"
+    },
+    "topics": {
+     "ru": [
+      "Таблица маршрутизации",
+      "Статическая маршрутизация",
+      "OSPFv2 в одной области",
+      "Протоколы резервирования шлюза (FHRP)"
+     ],
+     "en": [
+      "Routing table",
+      "Static routing",
+      "Single-area OSPFv2",
+      "First hop redundancy protocols (FHRP)"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "IP-сервисы",
+     "en": "IP services"
+    },
+    "topics": {
+     "ru": [
+      "NAT",
+      "NTP, DHCP и DNS",
+      "SNMP и Syslog",
+      "Основы QoS"
+     ],
+     "en": [
+      "NAT",
+      "NTP, DHCP and DNS",
+      "SNMP and Syslog",
+      "QoS fundamentals"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Основы безопасности",
+     "en": "Security fundamentals"
+    },
+    "topics": {
+     "ru": [
+      "Угрозы и уязвимости",
+      "Списки доступа ACL",
+      "Защита L2: DHCP snooping, port security",
+      "VPN и безопасность беспроводных сетей"
+     ],
+     "en": [
+      "Threats and vulnerabilities",
+      "Access control lists (ACL)",
+      "L2 security: DHCP snooping, port security",
+      "VPN and wireless security"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Автоматизация и программируемость",
+     "en": "Automation and programmability"
+    },
+    "topics": {
+     "ru": [
+      "Контроллерная архитектура и SDN",
+      "REST API и JSON",
+      "Обзор Ansible, Puppet и Chef"
+     ],
+     "en": [
+      "Controller-based architecture and SDN",
+      "REST API and JSON",
+      "Overview of Ansible, Puppet and Chef"
+     ]
+    }
+   }
+  ],
+  "exam": "200-301 CCNA",
+  "level": "entry",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "7653d93e-e26b-4b31-ab83-bff842b85b1d",
+  "slug": "encor",
+  "code": "ENCOR",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-networking",
+  "direction_id": "networks",
+  "title": {
+   "ru": "Implementing Cisco Enterprise Network Core Technologies",
+   "en": "Implementing Cisco Enterprise Network Core Technologies"
+  },
+  "subtitle": {
+   "ru": "Ключевые технологии корпоративных сетей Cisco",
+   "en": "Cisco enterprise network core technologies"
+  },
+  "description": {
+   "ru": "Архитектура, виртуализация, инфраструктура, безопасность и автоматизация корпоративных сетей. Ключевой курс трека CCNP Enterprise.",
+   "en": "Architecture, virtualization, infrastructure, security and automation of enterprise networks. The core course of the CCNP Enterprise track."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": "Знания на уровне CCNA.",
+   "en": "CCNA-level knowledge."
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Архитектура",
+     "en": "Architecture"
+    },
+    "topics": {
+     "ru": [
+      "Принципы проектирования корпоративных сетей",
+      "Развёртывание беспроводных сетей",
+      "SD-WAN и SD-Access",
+      "QoS"
+     ],
+     "en": [
+      "Enterprise network design principles",
+      "Wireless network deployment",
+      "SD-WAN and SD-Access",
+      "QoS"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Виртуализация",
+     "en": "Virtualization"
+    },
+    "topics": {
+     "ru": [
+      "Гипервизоры и виртуальные коммутаторы",
+      "VRF, GRE и IPsec",
+      "LISP и VXLAN"
+     ],
+     "en": [
+      "Hypervisors and virtual switches",
+      "VRF, GRE and IPsec",
+      "LISP and VXLAN"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Коммутация",
+     "en": "Switching"
+    },
+    "topics": {
+     "ru": [
+      "VLAN и транки",
+      "EtherChannel",
+      "RSTP и MST"
+     ],
+     "en": [
+      "VLANs and trunks",
+      "EtherChannel",
+      "RSTP and MST"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Маршрутизация",
+     "en": "Routing"
+    },
+    "topics": {
+     "ru": [
+      "Сравнение EIGRP и OSPF",
+      "OSPFv2 и OSPFv3",
+      "eBGP между автономными системами"
+     ],
+     "en": [
+      "Comparing EIGRP and OSPF",
+      "OSPFv2 and OSPFv3",
+      "eBGP between autonomous systems"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "IP-сервисы и беспроводные сети",
+     "en": "IP services and wireless networks"
+    },
+    "topics": {
+     "ru": [
+      "NTP, NAT и PAT",
+      "HSRP и VRRP",
+      "Многоадресная рассылка",
+      "Роуминг и определение местоположения клиентов Wi-Fi"
+     ],
+     "en": [
+      "NTP, NAT and PAT",
+      "HSRP and VRRP",
+      "Multicast",
+      "Wi-Fi client roaming and location services"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Контроль работы сети",
+     "en": "Network assurance"
+    },
+    "topics": {
+     "ru": [
+      "Отладка и диагностика",
+      "NetFlow и Flexible NetFlow",
+      "SPAN, RSPAN и ERSPAN",
+      "IP SLA, Syslog и SNMP"
+     ],
+     "en": [
+      "Debugging and diagnostics",
+      "NetFlow and Flexible NetFlow",
+      "SPAN, RSPAN and ERSPAN",
+      "IP SLA, Syslog and SNMP"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Безопасность",
+     "en": "Security"
+    },
+    "topics": {
+     "ru": [
+      "Защита доступа к устройствам: AAA, ACL, CoPP",
+      "Защита беспроводных сетей",
+      "Компоненты сетевой безопасности: МСЭ, IPS, NAC"
+     ],
+     "en": [
+      "Securing device access: AAA, ACL, CoPP",
+      "Securing wireless networks",
+      "Network security components: firewall, IPS, NAC"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Автоматизация",
+     "en": "Automation"
+    },
+    "topics": {
+     "ru": [
+      "Python и JSON",
+      "YANG, NETCONF и RESTCONF",
+      "API Cisco Catalyst Center и SD-WAN",
+      "EEM, Ansible и Chef"
+     ],
+     "en": [
+      "Python and JSON",
+      "YANG, NETCONF and RESTCONF",
+      "Cisco Catalyst Center and SD-WAN APIs",
+      "EEM, Ansible and Chef"
+     ]
+    }
+   }
+  ],
+  "exam": "350-401 ENCOR",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "32afec20-607b-440a-a7dd-336ddee4eb75",
+  "slug": "enarsi",
+  "code": "ENARSI",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-networking",
+  "direction_id": "networks",
+  "title": {
+   "ru": "Implementing Cisco Enterprise Advanced Routing and Services",
+   "en": "Implementing Cisco Enterprise Advanced Routing and Services"
+  },
+  "subtitle": {
+   "ru": "Продвинутая маршрутизация и сервисы",
+   "en": "Advanced routing and services"
+  },
+  "description": {
+   "ru": "OSPF, EIGRP и BGP на продвинутом уровне, VPN-сервисы, защита инфраструктуры и поиск неисправностей.",
+   "en": "Advanced-level OSPF, EIGRP and BGP, VPN services, infrastructure security and troubleshooting."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": "Знания на уровне CCNA, желательно пройти ENCOR.",
+   "en": "CCNA-level knowledge; completing ENCOR first is recommended."
+  },
+  "program": [],
+  "exam": "300-410 ENARSI",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "a8216e4c-21a8-4e9d-ad83-326158480c14",
+  "slug": "ensld",
+  "code": "ENSLD",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-networking",
+  "direction_id": "networks",
+  "title": {
+   "ru": "Designing Cisco Enterprise Networks",
+   "en": "Designing Cisco Enterprise Networks"
+  },
+  "subtitle": {
+   "ru": "Проектирование корпоративных сетей",
+   "en": "Designing enterprise networks"
+  },
+  "description": {
+   "ru": "Проектирование корпоративных сетей: адресация, маршрутизация, кампусные сети, WAN и SD-Access.",
+   "en": "Enterprise network design: addressing, routing, campus networks, WAN and SD-Access."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "300-420 ENSLD",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "b9487c1f-f3d4-4d7f-acd7-6e370410f8fe",
+  "slug": "spcor",
+  "code": "SPCOR",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-networking",
+  "direction_id": "networks",
+  "title": {
+   "ru": "Implementing and Operating Cisco Service Provider Network Core Technologies",
+   "en": "Implementing and Operating Cisco Service Provider Network Core Technologies"
+  },
+  "subtitle": {
+   "ru": "Ключевые технологии сетей операторов связи",
+   "en": "Service provider network core technologies"
+  },
+  "description": {
+   "ru": "Архитектура сетей операторов связи, MPLS, маршрутизация, QoS и автоматизация.",
+   "en": "Service provider network architecture, MPLS, routing, QoS and automation."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "350-501 SPCOR",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "4c0d1ff0-59a2-402b-a570-e1cafdb606cd",
+  "slug": "cbrops",
+  "code": "CBROPS",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-security",
+  "direction_id": "security",
+  "title": {
+   "ru": "Understanding Cisco Cybersecurity Operations Fundamentals",
+   "en": "Understanding Cisco Cybersecurity Operations Fundamentals"
+  },
+  "subtitle": {
+   "ru": "Основы операций кибербезопасности",
+   "en": "Cybersecurity operations fundamentals"
+  },
+  "description": {
+   "ru": "Основы работы аналитика SOC: мониторинг, анализ вторжений, работа с событиями безопасности и реагирование.",
+   "en": "The basics of SOC analyst work: monitoring, intrusion analysis, handling security events and response."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Концепции безопасности",
+     "en": "Security concepts"
+    },
+    "topics": {
+     "ru": [
+      "Триада CIA и модели защиты",
+      "Угрозы, уязвимости и эксплойты",
+      "Модели контроля доступа"
+     ],
+     "en": [
+      "CIA triad and defense models",
+      "Threats, vulnerabilities and exploits",
+      "Access control models"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Мониторинг безопасности",
+     "en": "Security monitoring"
+    },
+    "topics": {
+     "ru": [
+      "Источники данных для мониторинга",
+      "Атаки на сеть, веб-приложения и конечные точки",
+      "Что мешает анализу: шифрование, NAT, туннели"
+     ],
+     "en": [
+      "Data sources for monitoring",
+      "Network, web application and endpoint attacks",
+      "What hinders analysis: encryption, NAT, tunneling"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Анализ на хостах",
+     "en": "Host-based analysis"
+    },
+    "topics": {
+     "ru": [
+      "Средства защиты конечных точек",
+      "Журналы ОС и приложений",
+      "Анализ вредоносного кода в песочнице"
+     ],
+     "en": [
+      "Endpoint protection tools",
+      "OS and application logs",
+      "Malware analysis in a sandbox"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Анализ сетевых вторжений",
+     "en": "Network intrusion analysis"
+    },
+    "topics": {
+     "ru": [
+      "Анализ пакетов и потоков",
+      "Сигнатуры IPS и корреляция событий",
+      "Индикаторы компрометации"
+     ],
+     "en": [
+      "Packet and flow analysis",
+      "IPS signatures and event correlation",
+      "Indicators of compromise"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Политики и процедуры",
+     "en": "Policies and procedures"
+    },
+    "topics": {
+     "ru": [
+      "Процесс реагирования на инциденты (NIST SP 800-61)",
+      "Профилирование сети и серверов",
+      "Классификация инцидентов"
+     ],
+     "en": [
+      "Incident response process (NIST SP 800-61)",
+      "Network and server profiling",
+      "Incident classification"
+     ]
+    }
+   }
+  ],
+  "exam": "200-201 CBROPS",
+  "level": "entry",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "5a151663-1ed6-4d7a-ae06-96371f441f7f",
+  "slug": "clcor",
+  "code": "CLCOR",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-collaboration",
+  "direction_id": "collaboration",
+  "title": {
+   "ru": "Implementing and Operating Cisco Collaboration Core Technologies",
+   "en": "Implementing and Operating Cisco Collaboration Core Technologies"
+  },
+  "subtitle": {
+   "ru": "Ключевые технологии Cisco Collaboration",
+   "en": "Cisco Collaboration core technologies"
+  },
+  "description": {
+   "ru": "Инфраструктура совместной работы Cisco: IP-телефония, управление вызовами, QoS и видеоконференции.",
+   "en": "Cisco collaboration infrastructure: IP telephony, call control, QoS and video conferencing."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "350-801 CLCOR",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "4edbc4ce-3026-405a-a58c-684f18effe35",
+  "slug": "scor",
+  "code": "SCOR",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-security",
+  "direction_id": "security",
+  "title": {
+   "ru": "Implementing and Operating Cisco Security Core Technologies",
+   "en": "Implementing and Operating Cisco Security Core Technologies"
+  },
+  "subtitle": {
+   "ru": "Ключевые технологии безопасности Cisco",
+   "en": "Cisco security core technologies"
+  },
+  "description": {
+   "ru": "Безопасность сети, облака, контента и конечных точек, защищённый доступ и видимость угроз.",
+   "en": "Network, cloud, content and endpoint security, secure access and threat visibility."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Концепции безопасности",
+     "en": "Security concepts"
+    },
+    "topics": {
+     "ru": [
+      "Угрозы и уязвимости",
+      "Криптография и PKI",
+      "VPN: IPsec, DMVPN и FlexVPN",
+      "Безопасность автоматизации и API"
+     ],
+     "en": [
+      "Threats and vulnerabilities",
+      "Cryptography and PKI",
+      "VPN: IPsec, DMVPN and FlexVPN",
+      "Automation and API security"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Сетевая безопасность",
+     "en": "Network security"
+    },
+    "topics": {
+     "ru": [
+      "Межсетевые экраны и системы предотвращения вторжений",
+      "Cisco Secure Firewall",
+      "Сегментация и защита инфраструктуры"
+     ],
+     "en": [
+      "Firewalls and intrusion prevention systems",
+      "Cisco Secure Firewall",
+      "Segmentation and infrastructure protection"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Безопасность облаков",
+     "en": "Cloud security"
+    },
+    "topics": {
+     "ru": [
+      "Модели облачных сервисов и разделение ответственности",
+      "Защита облачных приложений",
+      "DevSecOps"
+     ],
+     "en": [
+      "Cloud service models and shared responsibility",
+      "Protecting cloud applications",
+      "DevSecOps"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Защита контента",
+     "en": "Content security"
+    },
+    "topics": {
+     "ru": [
+      "Защита веб-трафика",
+      "Защита электронной почты",
+      "Cisco Umbrella"
+     ],
+     "en": [
+      "Web traffic security",
+      "Email security",
+      "Cisco Umbrella"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Защита конечных точек",
+     "en": "Endpoint protection"
+    },
+    "topics": {
+     "ru": [
+      "Cisco Secure Endpoint",
+      "Обнаружение угроз и реагирование",
+      "Управление устройствами"
+     ],
+     "en": [
+      "Cisco Secure Endpoint",
+      "Threat detection and response",
+      "Device management"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Защищённый доступ и видимость",
+     "en": "Secure access and visibility"
+    },
+    "topics": {
+     "ru": [
+      "802.1X и MAB",
+      "Cisco ISE",
+      "Телеметрия и видимость в сети"
+     ],
+     "en": [
+      "802.1X and MAB",
+      "Cisco ISE",
+      "Network telemetry and visibility"
+     ]
+    }
+   }
+  ],
+  "exam": "350-701 SCOR",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "073fa386-ce5d-4067-ae3b-ca288d642507",
+  "slug": "sise",
+  "code": "SISE",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-security",
+  "direction_id": "security",
+  "title": {
+   "ru": "Implementing and Configuring Cisco Identity Services Engine",
+   "en": "Implementing and Configuring Cisco Identity Services Engine"
+  },
+  "subtitle": {
+   "ru": "Внедрение и настройка Cisco ISE",
+   "en": "Implementing and configuring Cisco ISE"
+  },
+  "description": {
+   "ru": "Контроль доступа к сети с Cisco ISE: политики, гостевой доступ, профилирование устройств и BYOD.",
+   "en": "Network access control with Cisco ISE: policies, guest access, device profiling and BYOD."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "300-715 SISE",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "815e6d8b-22b4-42a3-a5ce-587c9ad7afbd",
+  "slug": "svpn",
+  "code": "SVPN",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-security",
+  "direction_id": "security",
+  "title": {
+   "ru": "Implementing Secure Solutions with Virtual Private Networks",
+   "en": "Implementing Secure Solutions with Virtual Private Networks"
+  },
+  "subtitle": {
+   "ru": "Защищённые VPN-решения Cisco",
+   "en": "Cisco secure VPN solutions"
+  },
+  "description": {
+   "ru": "Site-to-Site и Remote Access VPN на решениях Cisco: IPsec, DMVPN, FlexVPN и удалённый доступ.",
+   "en": "Site-to-Site and Remote Access VPN on Cisco solutions: IPsec, DMVPN, FlexVPN and remote access."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "300-730 SVPN",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "5c2eb2bb-e145-4e6a-acf9-bd72267d9cfc",
+  "slug": "cbrcor",
+  "code": "CBRCOR",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-security",
+  "direction_id": "security",
+  "title": {
+   "ru": "Performing CyberOps Using Cisco Security Technologies",
+   "en": "Performing CyberOps Using Cisco Security Technologies"
+  },
+  "subtitle": {
+   "ru": "Операции кибербезопасности на технологиях Cisco",
+   "en": "Cybersecurity operations using Cisco technologies"
+  },
+  "description": {
+   "ru": "Продвинутые операции SOC: поиск угроз, расследование инцидентов, автоматизация реагирования.",
+   "en": "Advanced SOC operations: threat hunting, incident investigation and response automation."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "350-201 CBRCOR",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "68e423eb-6605-488d-a428-93080d4c1aa2",
+  "slug": "ensdwi",
+  "code": "ENSDWI",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-networking",
+  "direction_id": "networks",
+  "title": {
+   "ru": "Implementing Cisco SD-WAN Solutions",
+   "en": "Implementing Cisco SD-WAN Solutions"
+  },
+  "subtitle": {
+   "ru": "Внедрение Cisco SD-WAN",
+   "en": "Implementing Cisco SD-WAN"
+  },
+  "description": {
+   "ru": "Развёртывание и эксплуатация Cisco SD-WAN: архитектура, политики, безопасность и мониторинг.",
+   "en": "Deploying and operating Cisco SD-WAN: architecture, policies, security and monitoring."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "300-415 ENSDWI",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "5a9a3f02-0122-4523-a79d-f11a7526badc",
+  "slug": "dccor",
+  "code": "DCCOR",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-data-center",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "Implementing and Operating Cisco Data Center Core Technologies",
+   "en": "Implementing and Operating Cisco Data Center Core Technologies"
+  },
+  "subtitle": {
+   "ru": "Ключевые технологии ЦОД Cisco",
+   "en": "Cisco data center core technologies"
+  },
+  "description": {
+   "ru": "Сети, вычисления, хранение и автоматизация в центрах обработки данных на решениях Cisco.",
+   "en": "Networking, compute, storage and automation in data centers built on Cisco solutions."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "350-601 DCCOR",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "5966418f-ec92-473d-a0a6-25e0ce4a1173",
+  "slug": "bgp",
+  "code": "BGP",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-networking",
+  "direction_id": "networks",
+  "title": {
+   "ru": "Configuring BGP on Cisco Routers",
+   "en": "Configuring BGP on Cisco Routers"
+  },
+  "subtitle": {
+   "ru": "Настройка BGP на маршрутизаторах Cisco",
+   "en": "Configuring BGP on Cisco routers"
+  },
+  "description": {
+   "ru": "BGP от базовой настройки до политик маршрутизации, масштабирования и защиты в сетях предприятий и операторов.",
+   "en": "BGP from basic configuration to routing policies, scaling and security in enterprise and service provider networks."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "9b761f1e-8367-49aa-a74f-14de5947efca",
+  "slug": "mpls",
+  "code": "MPLS",
+  "short_name": "",
+  "vendor_id": "cisco",
+  "category_id": "cisco-networking",
+  "direction_id": "networks",
+  "title": {
+   "ru": "Implementing Cisco Multiprotocol Label Switching",
+   "en": "Implementing Cisco Multiprotocol Label Switching"
+  },
+  "subtitle": {
+   "ru": "Внедрение MPLS",
+   "en": "Implementing MPLS"
+  },
+  "description": {
+   "ru": "Архитектура MPLS, LDP, MPLS VPN третьего уровня и Traffic Engineering на оборудовании Cisco.",
+   "en": "MPLS architecture, LDP, Layer 3 MPLS VPN and Traffic Engineering on Cisco equipment."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "9f73f5c5-a225-405f-a3ac-2b0d3af27e6a",
+  "slug": "vsicm8",
+  "code": "VSICM8",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-vsphere",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware vSphere 8: Install, Configure, Manage",
+   "en": "VMware vSphere 8: Install, Configure, Manage"
+  },
+  "subtitle": {
+   "ru": "Установка, настройка и управление vSphere 8",
+   "en": "Installing, configuring and managing vSphere 8"
+  },
+  "description": {
+   "ru": "Установка и администрирование vSphere 8: ESXi, vCenter, сети, хранилища и кластеры.",
+   "en": "Installing and administering vSphere 8: ESXi, vCenter, networking, storage and clusters."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Виртуализация и vSphere",
+     "en": "Virtualization and vSphere"
+    },
+    "topics": {
+     "ru": [
+      "Компоненты vSphere 8",
+      "Виртуальные машины и шаблоны",
+      "Лицензирование"
+     ],
+     "en": [
+      "vSphere 8 components",
+      "Virtual machines and templates",
+      "Licensing"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "ESXi и vCenter",
+     "en": "ESXi and vCenter"
+    },
+    "topics": {
+     "ru": [
+      "Установка и настройка ESXi",
+      "Развёртывание vCenter Server Appliance",
+      "Роли и права доступа"
+     ],
+     "en": [
+      "Installing and configuring ESXi",
+      "Deploying vCenter Server Appliance",
+      "Roles and permissions"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Сети vSphere",
+     "en": "vSphere networking"
+    },
+    "topics": {
+     "ru": [
+      "Стандартные коммутаторы",
+      "Распределённые коммутаторы (vDS)",
+      "Политики безопасности и балансировки"
+     ],
+     "en": [
+      "Standard switches",
+      "Distributed switches (vDS)",
+      "Security and load balancing policies"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Хранилища",
+     "en": "Storage"
+    },
+    "topics": {
+     "ru": [
+      "VMFS и NFS",
+      "iSCSI и Fibre Channel",
+      "Обзор vSAN"
+     ],
+     "en": [
+      "VMFS and NFS",
+      "iSCSI and Fibre Channel",
+      "vSAN overview"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Управление ВМ",
+     "en": "VM management"
+    },
+    "topics": {
+     "ru": [
+      "vMotion и Storage vMotion",
+      "Снимки и клоны",
+      "Библиотеки контента"
+     ],
+     "en": [
+      "vMotion and Storage vMotion",
+      "Snapshots and clones",
+      "Content libraries"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Ресурсы и мониторинг",
+     "en": "Resources and monitoring"
+    },
+    "topics": {
+     "ru": [
+      "Пулы ресурсов",
+      "Мониторинг производительности",
+      "Оповещения"
+     ],
+     "en": [
+      "Resource pools",
+      "Performance monitoring",
+      "Alarms"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Кластеры и жизненный цикл",
+     "en": "Clusters and lifecycle"
+    },
+    "topics": {
+     "ru": [
+      "vSphere DRS",
+      "vSphere HA",
+      "vSphere Lifecycle Manager"
+     ],
+     "en": [
+      "vSphere DRS",
+      "vSphere HA",
+      "vSphere Lifecycle Manager"
+     ]
+    }
+   }
+  ],
+  "exam": "VCP-DCV",
+  "level": "basic",
+  "days": 5,
+  "hours": 40,
+  "price": 2000,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "4aca6cf6-2c35-4dbb-a887-f842d2da12c5",
+  "slug": "vsoss8",
+  "code": "VSOSS8",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-vsphere",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware vSphere 8: Operate, Scale and Secure",
+   "en": "VMware vSphere 8: Operate, Scale and Secure"
+  },
+  "subtitle": {
+   "ru": "Эксплуатация, масштабирование и защита vSphere 8",
+   "en": "Operating, scaling and securing vSphere 8"
+  },
+  "description": {
+   "ru": "Продвинутые функции vSphere 8: производительность, масштабирование, безопасность и автоматизация задач.",
+   "en": "Advanced vSphere 8 features: performance, scaling, security and task automation."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": 2500,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "58b1b486-eb73-4158-a7ef-25110edba100",
+  "slug": "vsft8",
+  "code": "VSFT8",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-vsphere",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware vSphere 8: Fast Track",
+   "en": "VMware vSphere 8: Fast Track"
+  },
+  "subtitle": {
+   "ru": "Ускоренный курс по vSphere 8",
+   "en": "vSphere 8 fast-track course"
+  },
+  "description": {
+   "ru": "Установка, управление, масштабирование и защита vSphere 8 за одну насыщенную неделю.",
+   "en": "Installing, managing, scaling and securing vSphere 8 in one intensive week."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": 2500,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "7dea68a5-97ad-4c8f-adcd-57ea6b9256a5",
+  "slug": "vtsw8",
+  "code": "VTSW8",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-vsphere",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware vSphere 8: Troubleshooting",
+   "en": "VMware vSphere 8: Troubleshooting"
+  },
+  "subtitle": {
+   "ru": "Поиск и устранение неисправностей vSphere 8",
+   "en": "Troubleshooting vSphere 8"
+  },
+  "description": {
+   "ru": "Методика и инструменты поиска неисправностей в vSphere 8 на практических кейсах.",
+   "en": "Troubleshooting methodology and tools for vSphere 8, with hands-on case studies."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": 2000,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "fc529008-2bf7-4244-a1d8-e7f23a65fc0d",
+  "slug": "vsaaw8",
+  "code": "VSAAW8",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-vsphere",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware vSphere 8: Design",
+   "en": "VMware vSphere 8: Design"
+  },
+  "subtitle": {
+   "ru": "Проектирование инфраструктуры vSphere 8",
+   "en": "Designing vSphere 8 infrastructure"
+  },
+  "description": {
+   "ru": "Сбор требований, логический и физический дизайн инфраструктуры vSphere 8.",
+   "en": "Requirements gathering, logical and physical design of vSphere 8 infrastructure."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 3,
+  "hours": 24,
+  "price": 2000,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "561ca23a-31e3-4b29-afaa-822757930885",
+  "slug": "nsx40",
+  "code": "NSXTICM40",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-nsx",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware NSX: Install, Configure, Manage V4.0",
+   "en": "VMware NSX: Install, Configure, Manage V4.0"
+  },
+  "subtitle": {
+   "ru": "Установка и администрирование NSX 4.0",
+   "en": "Installing and administering NSX 4.0"
+  },
+  "description": {
+   "ru": "Логическая коммутация и маршрутизация, распределённый межсетевой экран и VPN в VMware NSX.",
+   "en": "Logical switching and routing, distributed firewall and VPN in VMware NSX."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": 2000,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "78c52e00-5e85-4fee-a398-b80b61bd7384",
+  "slug": "hdm88",
+  "code": "HDM88",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-horizon",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware Horizon 8: Deploy and Manage V8.8",
+   "en": "VMware Horizon 8: Deploy and Manage V8.8"
+  },
+  "subtitle": {
+   "ru": "Развёртывание и управление Horizon 8",
+   "en": "Deploying and managing Horizon 8"
+  },
+  "description": {
+   "ru": "Виртуальные рабочие места и приложения на VMware Horizon 8: развёртывание и ежедневное управление.",
+   "en": "Virtual desktops and applications on VMware Horizon 8: deployment and day-to-day management."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": 1500,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "dbb4803c-4d61-4839-a36f-61d86ffee315",
+  "slug": "vsanicm8",
+  "code": "VSANICM8",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-vsan",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware vSAN 8: Install, Configure, Manage",
+   "en": "VMware vSAN 8: Install, Configure, Manage"
+  },
+  "subtitle": {
+   "ru": "Установка, настройка и управление vSAN 8",
+   "en": "Installing, configuring and managing vSAN 8"
+  },
+  "description": {
+   "ru": "Кластеры vSAN 8, политики хранения и отказоустойчивость.",
+   "en": "vSAN 8 clusters, storage policies and fault tolerance."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": 2000,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "12339522-4caf-41ca-a666-4ea84956869d",
+  "slug": "vsant8",
+  "code": "VSANT8",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-vsan",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware vSAN 8: Troubleshooting",
+   "en": "VMware vSAN 8: Troubleshooting"
+  },
+  "subtitle": {
+   "ru": "Устранение неисправностей vSAN 8",
+   "en": "Troubleshooting vSAN 8"
+  },
+  "description": {
+   "ru": "Диагностика и устранение неисправностей vSAN 8.",
+   "en": "Diagnosing and troubleshooting vSAN 8."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 2,
+  "hours": 16,
+  "price": 1000,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "08a53da9-1b81-4b7a-a13b-bf6a1fdfdc26",
+  "slug": "vcd104",
+  "code": "VCDICM104",
+  "short_name": "",
+  "vendor_id": "vmware",
+  "category_id": "vmware-cloud-director",
+  "direction_id": "datacenter",
+  "title": {
+   "ru": "VMware Cloud Director: Install, Configure, Manage V10.4",
+   "en": "VMware Cloud Director: Install, Configure, Manage V10.4"
+  },
+  "subtitle": {
+   "ru": "Cloud Director 10.4 для облачных провайдеров",
+   "en": "Cloud Director 10.4 for cloud providers"
+  },
+  "description": {
+   "ru": "Установка и управление VMware Cloud Director 10.4: арендаторы, сети и ресурсы облака.",
+   "en": "Installing and managing VMware Cloud Director 10.4: tenants, networks and cloud resources."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": 2000,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "74f0fa36-896f-4961-a943-cda70e00771a",
+  "slug": "fgt-admin",
+  "code": "FGT-ADM",
+  "short_name": "",
+  "vendor_id": "fortinet",
+  "category_id": "fortinet-nse-4",
+  "direction_id": "security",
+  "title": {
+   "ru": "FortiGate Administrator",
+   "en": "FortiGate Administrator"
+  },
+  "subtitle": {
+   "ru": "Администрирование FortiGate",
+   "en": "FortiGate administration"
+  },
+  "description": {
+   "ru": "Настройка и эксплуатация FortiGate: политики, NAT, VPN, контроль приложений, SD-WAN и отказоустойчивость.",
+   "en": "Configuring and operating FortiGate: policies, NAT, VPN, application control, SD-WAN and high availability."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Развёртывание и система",
+     "en": "Deployment and system"
+    },
+    "topics": {
+     "ru": [
+      "Начальная настройка FortiGate",
+      "Режимы работы и VDOM",
+      "Резервное копирование и обновление прошивки"
+     ],
+     "en": [
+      "Initial FortiGate setup",
+      "Operation modes and VDOMs",
+      "Backup and firmware upgrade"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Политики и NAT",
+     "en": "Policies and NAT"
+    },
+    "topics": {
+     "ru": [
+      "Политики межсетевого экрана",
+      "Source NAT и Destination NAT",
+      "Аутентификация пользователей и FSSO"
+     ],
+     "en": [
+      "Firewall policies",
+      "Source NAT and Destination NAT",
+      "User authentication and FSSO"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Маршрутизация и SD-WAN",
+     "en": "Routing and SD-WAN"
+    },
+    "topics": {
+     "ru": [
+      "Статическая и динамическая маршрутизация",
+      "Маршрутизация по политикам",
+      "SD-WAN: правила и контроль качества каналов"
+     ],
+     "en": [
+      "Static and dynamic routing",
+      "Policy-based routing",
+      "SD-WAN: rules and link quality monitoring"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Инспекция трафика",
+     "en": "Traffic inspection"
+    },
+    "topics": {
+     "ru": [
+      "Сертификаты и SSL-инспекция",
+      "Веб-фильтрация и контроль приложений",
+      "Антивирус и IPS"
+     ],
+     "en": [
+      "Certificates and SSL inspection",
+      "Web filtering and application control",
+      "Antivirus and IPS"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "VPN и удалённый доступ",
+     "en": "VPN and remote access"
+    },
+    "topics": {
+     "ru": [
+      "IPsec Site-to-Site и Dial-up",
+      "Удалённый доступ и ZTNA"
+     ],
+     "en": [
+      "IPsec Site-to-Site and Dial-up",
+      "Remote access and ZTNA"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Отказоустойчивость и Security Fabric",
+     "en": "High availability and Security Fabric"
+    },
+    "topics": {
+     "ru": [
+      "Кластеры FortiGate (HA)",
+      "Security Fabric: FortiAnalyzer и FortiManager",
+      "Диагностика и поиск неисправностей"
+     ],
+     "en": [
+      "FortiGate clusters (HA)",
+      "Security Fabric: FortiAnalyzer and FortiManager",
+      "Diagnostics and troubleshooting"
+     ]
+    }
+   }
+  ],
+  "exam": "FCP — FortiGate Administrator",
+  "level": "pro",
+  "days": 4,
+  "hours": 32,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "be2aa716-369a-4425-a625-d6127944084d",
+  "slug": "fmg-admin",
+  "code": "FMG-ADM",
+  "short_name": "",
+  "vendor_id": "fortinet",
+  "category_id": "fortinet-nse-6",
+  "direction_id": "security",
+  "title": {
+   "ru": "FortiManager Administrator",
+   "en": "FortiManager Administrator"
+  },
+  "subtitle": {
+   "ru": "Централизованное управление FortiGate",
+   "en": "Centralized FortiGate management"
+  },
+  "description": {
+   "ru": "Централизованное управление устройствами FortiGate: политики, шаблоны и обновления.",
+   "en": "Centralized management of FortiGate devices: policies, templates and updates."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "FCP — FortiManager Administrator",
+  "level": "pro",
+  "days": 2,
+  "hours": 16,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "6edd3322-674c-42a4-a820-05ab08180826",
+  "slug": "faz-analyst",
+  "code": "FAZ-AN",
+  "short_name": "",
+  "vendor_id": "fortinet",
+  "category_id": "fortinet-nse-5",
+  "direction_id": "security",
+  "title": {
+   "ru": "FortiAnalyzer Analyst",
+   "en": "FortiAnalyzer Analyst"
+  },
+  "subtitle": {
+   "ru": "Анализ событий безопасности в FortiAnalyzer",
+   "en": "Security event analysis in FortiAnalyzer"
+  },
+  "description": {
+   "ru": "Журналы и отчёты FortiAnalyzer: поиск угроз, расследование инцидентов и автоматизация реагирования с плейбуками.",
+   "en": "FortiAnalyzer logs and reports: threat hunting, incident investigation and response automation with playbooks."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "FCP — FortiAnalyzer Analyst",
+  "level": "pro",
+  "days": 1,
+  "hours": 8,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "a2fdf30f-f789-4df0-acb5-3cf6018fcdda",
+  "slug": "efw-admin",
+  "code": "EFW-ADM",
+  "short_name": "",
+  "vendor_id": "fortinet",
+  "category_id": "fortinet-nse-7",
+  "direction_id": "security",
+  "title": {
+   "ru": "Enterprise Firewall Administrator",
+   "en": "Enterprise Firewall Administrator"
+  },
+  "subtitle": {
+   "ru": "FortiGate в крупных распределённых сетях",
+   "en": "FortiGate in large distributed networks"
+  },
+  "description": {
+   "ru": "Проектирование и эксплуатация FortiGate в корпоративных сетях: централизованное управление, VPN, маршрутизация и поиск неисправностей.",
+   "en": "Designing and operating FortiGate in enterprise networks: centralized management, VPN, routing and troubleshooting."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "FCSS — Enterprise Firewall Administrator",
+  "level": "expert",
+  "days": 3,
+  "hours": 24,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "7e84d610-d8e5-43f0-a950-ceb92da1263e",
+  "slug": "hcia-datacom",
+  "code": "HCIA-DC",
+  "short_name": "",
+  "vendor_id": "huawei",
+  "category_id": "huawei-hcia",
+  "direction_id": "networks",
+  "title": {
+   "ru": "HCIA-Datacom",
+   "en": "HCIA-Datacom"
+  },
+  "subtitle": {
+   "ru": "Основы сетей передачи данных Huawei",
+   "en": "Huawei data communication fundamentals"
+  },
+  "description": {
+   "ru": "Коммутация, маршрутизация, беспроводные сети, безопасность и основы автоматизации на оборудовании Huawei.",
+   "en": "Switching, routing, wireless networks, security and automation basics on Huawei equipment."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [
+   {
+    "title": {
+     "ru": "Основы сетей передачи данных",
+     "en": "Data communication network fundamentals"
+    },
+    "topics": {
+     "ru": [
+      "Модели OSI и TCP/IP",
+      "IPv4-адресация и подсети",
+      "Работа с VRP"
+     ],
+     "en": [
+      "OSI and TCP/IP models",
+      "IPv4 addressing and subnetting",
+      "Working with VRP"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Ethernet-коммутация",
+     "en": "Ethernet switching"
+    },
+    "topics": {
+     "ru": [
+      "VLAN и транки",
+      "STP и RSTP",
+      "Агрегация каналов",
+      "Маршрутизация между VLAN"
+     ],
+     "en": [
+      "VLANs and trunks",
+      "STP and RSTP",
+      "Link aggregation",
+      "Inter-VLAN routing"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "IP-маршрутизация",
+     "en": "IP routing"
+    },
+    "topics": {
+     "ru": [
+      "Статическая маршрутизация",
+      "OSPF в одной области"
+     ],
+     "en": [
+      "Static routing",
+      "Single-area OSPF"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Сетевые сервисы и безопасность",
+     "en": "Network services and security"
+    },
+    "topics": {
+     "ru": [
+      "ACL и AAA",
+      "NAT",
+      "DHCP и FTP"
+     ],
+     "en": [
+      "ACL and AAA",
+      "NAT",
+      "DHCP and FTP"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "WLAN и WAN",
+     "en": "WLAN and WAN"
+    },
+    "topics": {
+     "ru": [
+      "Основы беспроводных сетей Huawei",
+      "PPP и PPPoE"
+     ],
+     "en": [
+      "Huawei wireless network fundamentals",
+      "PPP and PPPoE"
+     ]
+    }
+   },
+   {
+    "title": {
+     "ru": "Управление и автоматизация",
+     "en": "Management and automation"
+    },
+    "topics": {
+     "ru": [
+      "SNMP и мониторинг",
+      "Основы IPv6",
+      "SDN и автоматизация на Python"
+     ],
+     "en": [
+      "SNMP and monitoring",
+      "IPv6 fundamentals",
+      "SDN and automation with Python"
+     ]
+    }
+   }
+  ],
+  "exam": "H12-811 HCIA-Datacom",
+  "level": "entry",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ },
+ {
+  "id": "690d9ebf-2025-465d-acee-f7de6c150677",
+  "slug": "hcip-datacom",
+  "code": "HCIP-DC",
+  "short_name": "",
+  "vendor_id": "huawei",
+  "category_id": "huawei-hcip",
+  "direction_id": "networks",
+  "title": {
+   "ru": "HCIP-Datacom-Core Technology",
+   "en": "HCIP-Datacom-Core Technology"
+  },
+  "subtitle": {
+   "ru": "Ключевые технологии корпоративных сетей Huawei",
+   "en": "Huawei enterprise network core technologies"
+  },
+  "description": {
+   "ru": "OSPF, IS-IS, BGP, MPLS, мультикаст и высокая доступность в сетях Huawei.",
+   "en": "OSPF, IS-IS, BGP, MPLS, multicast and high availability in Huawei networks."
+  },
+  "audience": {
+   "ru": [],
+   "en": []
+  },
+  "prerequisites": {
+   "ru": ""
+  },
+  "program": [],
+  "exam": "H12-821 HCIP-Datacom",
+  "level": "pro",
+  "days": 5,
+  "hours": 40,
+  "price": null,
+  "currency": "USD",
+  "cover": "",
+  "published": true,
+  "show_catalog": true,
+  "show_home": true,
+  "show_schedule": true,
+  "seo": {}
+ }
+]

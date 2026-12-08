@@ -1,0 +1,39 @@
+/* Rules the production site needs on top of the approved concept stylesheet (site.css). */
+
+/* Initials in a circle when a review has no photo */
+.ava{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--fg);color:var(--bg);font:600 12px var(--mono)}
+/* The language link sits where the concept had its "RU" button */
+a.lang{display:inline-flex;align-items:center}
+/* Theme switch icons */
+.t-d{display:none}[data-theme=dark] .t-l{display:none}[data-theme=dark] .t-d{display:block}
+.hdr__end .btn-icon{flex:none}
+
+/* Intro: shown once per browser session by the boot script, which removes .no-pre from <html> */
+html.loaded .pre{visibility:hidden;pointer-events:none;transition:clip-path 1s cubic-bezier(.76,0,.24,1),visibility 0s 1s}
+.abar-off .abar{display:none}
+
+/* Bots fill this field in, people never see it */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-error{padding:12px 14px;border-radius:10px;background:var(--danger-soft);color:var(--danger);font-size:14px;line-height:1.45}
+.btn[aria-busy=true]{opacity:.7;pointer-events:none}
+
+/* The departures board row and cards are links: keep them free of underline and inherit colour */
+.board__list a,.dir,.ncard a,.nmini{color:inherit}
+
+/* Catalog list rows are links inside a bordered box */
+.clist>a:last-child{border-bottom:0}
+
+/* 404 and error pages */
+.nf{display:grid;justify-items:start;gap:14px}
+.nf .hero__acts{margin-top:8px}
+
+@media (max-width:640px){
+  /* Search, language, theme and menu must fit a phone header */
+  .hdr__in{gap:12px}
+  .hdr__end{gap:4px}
+  .brand span{font-size:14.5px}
+}
+@media (max-width:380px){.brand span{display:none}}
+
+/* The seat counter keeps its natural width inside a form row */
+.stepper{justify-self:start}

@@ -1,0 +1,85 @@
+# Production: everything runs on our own server.
+#   cp .env.example .env   (then fill it in)
+#   docker compose -f compose.prod.yaml up -d --build
+#   docker compose -f compose.prod.yaml run --rm api gtc-api seed    (first start only: starting content)
+name: gtc
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - api
+
+  web:
+    build:
+      context: ./web
+      args:
+        API_URL: http://api:8080
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:8080
+      SITE_URL: ${SITE_URL:?set SITE_URL in .env}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:?set REVALIDATE_SECRET in .env}
+      SITE_NOINDEX: ${SITE_NOINDEX:-false}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://gtc:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/gtc
+      SITE_URL: ${SITE_URL}
+      SITE_TZ: ${SITE_TZ:-Asia/Almaty}
+      TRUST_PROXY: "true"
+      # The site inside the Docker network: the API tells it to refresh its cache after every change in the admin panel
+      WEB_URL: http://web:3000
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET}
+      # Notifications (optional): the bot for Telegram, an SMTP server for e-mail. Recipients are chosen in the admin panel.
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_IDS: ${TELEGRAM_CHAT_IDS:-}
+      SMTP_URL: ${SMTP_URL:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes:
+      - media:/data/media
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", ": > /dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gtc
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: gtc
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gtc -d gtc"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  caddy_data:
+  caddy_config:
+  media:
+  dbdata:

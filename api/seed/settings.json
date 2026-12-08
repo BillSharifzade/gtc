@@ -1,0 +1,505 @@
+[
+ {
+  "key": "design",
+  "value": {
+   "sections": [
+    {
+     "id": "logos",
+     "on": true
+    },
+    {
+     "id": "dirs",
+     "on": true
+    },
+    {
+     "id": "steps",
+     "on": true
+    },
+    {
+     "id": "corp",
+     "on": true
+    },
+    {
+     "id": "news",
+     "on": true
+    },
+    {
+     "id": "vue",
+     "on": true
+    },
+    {
+     "id": "about",
+     "on": true
+    },
+    {
+     "id": "cta",
+     "on": true
+    },
+    {
+     "id": "contacts",
+     "on": true
+    }
+   ],
+   "accent": "green",
+   "theme": "light",
+   "font": "geist",
+   "photos": "soft",
+   "threads": true,
+   "threadsLevel": "calm",
+   "announce": true,
+   "badges": true,
+   "boardRows": 6,
+   "newsHero": false,
+   "ctaMode": "team",
+   "preloader": true,
+   "reveal": true,
+   "marquee": "normal",
+   "bar": {
+    "on": false,
+    "text": {
+     "ru": "Открыт набор на Cybersecurity BootCamp — старт уже скоро",
+     "en": "Enrollment is open for Cybersecurity BootCamp — starting soon"
+    },
+    "cta": {
+     "ru": "Записаться",
+     "en": "Enroll"
+    },
+    "link": "next"
+   }
+  }
+ },
+ {
+  "key": "texts",
+  "value": {
+   "eyebrow": {
+    "ru": "Учебный центр · Алматы · Бишкек · Ташкент · Душанбе",
+    "en": "Training center · Almaty · Bishkek · Tashkent · Dushanbe"
+   },
+   "h1": {
+    "ru": "Курсы для IT-инженеров",
+    "en": "Courses for IT engineers"
+   },
+   "h1b": {
+    "ru": "в четырёх странах Центральной Азии",
+    "en": "in four countries of Central Asia"
+   },
+   "lead": {
+    "ru": "Авторизованные программы Cisco, VMware и Fortinet, курсы Huawei, собственные интенсивы по кибербезопасности и экзамены Pearson VUE. Очно в наших офисах или онлайн с тренером.",
+    "en": "Authorized Cisco, VMware and Fortinet programs, Huawei courses, our own cybersecurity intensives and Pearson VUE exams. In person at our offices or online with an instructor."
+   },
+   "dirsK": {
+    "ru": "Направления",
+    "en": "Training areas"
+   },
+   "dirsH": {
+    "ru": "Курсы вендоров и собственные программы",
+    "en": "Vendor courses and our own programs"
+   },
+   "stepsK": {
+    "ru": "Как проходит обучение",
+    "en": "How training works"
+   },
+   "stepsH": {
+    "ru": "От заявки до сертификата",
+    "en": "From request to certificate"
+   },
+   "steps": [
+    {
+     "title": {
+      "ru": "Заявка",
+      "en": "Request"
+     },
+     "text": {
+      "ru": "Оставьте заявку на сайте, в Telegram или WhatsApp. Менеджер перезвонит, ответит на вопросы и согласует даты и стоимость.",
+      "en": "Send a request on the website, in Telegram or WhatsApp. A manager will call you back, answer your questions and agree on dates and price."
+     }
+    },
+    {
+     "title": {
+      "ru": "Договор и оплата",
+      "en": "Contract and payment"
+     },
+     "text": {
+      "ru": "Работаем с частными слушателями и компаниями: договор, счёт и закрывающие документы.",
+      "en": "We work with individuals and companies: contract, invoice and closing documents."
+     }
+    },
+    {
+     "title": {
+      "ru": "Обучение",
+      "en": "Training"
+     },
+     "text": {
+      "ru": "Занятия с сертифицированным тренером по материалам вендора — теория и лабораторные работы. Очно или онлайн.",
+      "en": "Classes with a certified instructor based on vendor materials — theory and labs. In person or online."
+     }
+    },
+    {
+     "title": {
+      "ru": "Сертификат и экзамен",
+      "en": "Certificate and exam"
+     },
+     "text": {
+      "ru": "Сертификат об окончании курса. Экзамен вендора можно сдать здесь же — в нашем центре тестирования Pearson VUE.",
+      "en": "A course completion certificate. You can take the vendor exam right here — at our Pearson VUE test center."
+     }
+    }
+   ],
+   "corpK": {
+    "ru": "Компаниям",
+    "en": "For companies"
+   },
+   "corpH": {
+    "ru": "Обучим всю команду",
+    "en": "We’ll train your whole team"
+   },
+   "corpSub": {
+    "ru": "Соберём закрытую группу под ваши даты и задачи — на нашей площадке, у вас в офисе или онлайн.",
+    "en": "We’ll put together a private group around your dates and goals — at our site, at your office or online."
+   },
+   "corpChecks": [
+    {
+     "title": {
+      "ru": "Программа под задачи команды",
+      "en": "A program built around your team’s goals"
+     },
+     "text": {
+      "ru": "Сделаем упор на технологии и оборудование, с которыми работают ваши инженеры.",
+      "en": "We’ll focus on the technologies and equipment your engineers work with."
+     }
+    },
+    {
+     "title": {
+      "ru": "Закрытая группа и удобные даты",
+      "en": "A private group and convenient dates"
+     },
+     "text": {
+      "ru": "Только ваши сотрудники и расписание, которое не мешает работе.",
+      "en": "Only your employees and a schedule that doesn’t get in the way of work."
+     }
+    },
+    {
+     "title": {
+      "ru": "Документы для бухгалтерии",
+      "en": "Documents for accounting"
+     },
+     "text": {
+      "ru": "Договор, счёт и закрывающие документы.",
+      "en": "Contract, invoice and closing documents."
+     }
+    }
+   ],
+   "corpBtn": {
+    "ru": "Обсудить обучение команды",
+    "en": "Discuss team training"
+   },
+   "trusted": [
+    {
+     "ru": "Коммерческий банк КЫРГЫЗСТАН",
+     "en": "Commercial Bank KYRGYZSTAN"
+    },
+    {
+     "ru": "Оптима Банк",
+     "en": "Optima Bank"
+    },
+    {
+     "ru": "Альфа Телеком",
+     "en": "Alfa Telecom"
+    },
+    {
+     "ru": "Университет Центральной Азии",
+     "en": "University of Central Asia"
+    }
+   ],
+   "newsK": {
+    "ru": "Новости и события",
+    "en": "News and events"
+   },
+   "newsH": {
+    "ru": "Мероприятия, фотоотчёты и анонсы",
+    "en": "Events, photo reports and announcements"
+   },
+   "vueK": {
+    "ru": "Центр тестирования Pearson VUE",
+    "en": "Pearson VUE test center"
+   },
+   "vueH": {
+    "ru": "Сдайте экзамен там же, где учились",
+    "en": "Take the exam where you trained"
+   },
+   "vueSub": {
+    "ru": "GTC — авторизованный центр тестирования Pearson VUE. Здесь сдают сертификационные экзамены более 80 компаний — от Cisco и VMware до CompTIA и ISC2.",
+    "en": "GTC is an authorized Pearson VUE test center. Take certification exams from more than 80 companies here — from Cisco and VMware to CompTIA and ISC2."
+   },
+   "vueSteps": [
+    {
+     "ru": "Выберите экзамен и удобную дату — подскажем код экзамена, если сомневаетесь",
+     "en": "Choose an exam and a convenient date — we’ll help with the exam code if you’re unsure"
+    },
+    {
+     "ru": "Оплатите экзамен: по ваучеру или по договору и счёту для компаний",
+     "en": "Pay for the exam: with a voucher, or by contract and invoice for companies"
+    },
+    {
+     "ru": "Приходите в центр с удостоверением личности — предварительный результат сразу после экзамена",
+     "en": "Come to the center with your ID — you get a preliminary result right after the exam"
+    }
+   ],
+   "vueBtn": {
+    "ru": "Записаться на экзамен",
+    "en": "Book an exam"
+   },
+   "aboutK": {
+    "ru": "О центре",
+    "en": "About the center"
+   },
+   "aboutH": {
+    "ru": "Сеть тренинга и консалтинга для IT-специалистов",
+    "en": "A training and consulting network for IT professionals"
+   },
+   "aboutP1": {
+    "ru": "Green Train Center помогает компаниям и специалистам успевать за технологиями. Учим сетевых инженеров, системных администраторов и специалистов по безопасности — по официальным программам вендоров и по собственным курсам центра.",
+    "en": "Green Train Center helps companies and professionals keep up with technology. We train network engineers, system administrators and security specialists — using official vendor programs and the center’s own courses."
+   },
+   "aboutP2": {
+    "ru": "Занятия ведут сертифицированные тренеры, используются учебные материалы вендоров и лабораторные работы.",
+    "en": "Classes are taught by certified instructors, using vendor training materials and labs."
+   },
+   "statsOn": true,
+   "stats": [
+    {
+     "value": 5,
+     "suffix": "+",
+     "label": {
+      "ru": "лет на рынке образования",
+      "en": "years in the education market"
+     }
+    },
+    {
+     "value": 20,
+     "suffix": "+",
+     "label": {
+      "ru": "направлений обучения",
+      "en": "training areas"
+     }
+    },
+    {
+     "value": 10000,
+     "suffix": "+",
+     "label": {
+      "ru": "обученных специалистов",
+      "en": "specialists trained"
+     }
+    },
+    {
+     "value": 4,
+     "suffix": "",
+     "label": {
+      "ru": "офиса в Центральной Азии",
+      "en": "offices in Central Asia"
+     }
+    }
+   ],
+   "caps": [
+    {
+     "ru": "Лекции и разборы кейсов",
+     "en": "Lectures and case studies"
+    },
+    {
+     "ru": "Сертифицированные тренеры",
+     "en": "Certified instructors"
+    },
+    {
+     "ru": "Лабораторные работы",
+     "en": "Hands-on labs"
+    },
+    {
+     "ru": "Очные группы и онлайн",
+     "en": "In-person groups and online"
+    }
+   ],
+   "ctaK": {
+    "ru": "Консультация",
+    "en": "Consultation"
+   },
+   "ctaH": {
+    "ru": "Не знаете, с чего начать?",
+    "en": "Not sure where to start?"
+   },
+   "ctaSub": {
+    "ru": "Расскажите, чем занимаетесь и чему хотите научиться, — менеджер подберёт курс, даты и формат обучения.",
+    "en": "Tell us what you do and what you want to learn — a manager will find the right course, dates and format."
+   },
+   "ctaNote": {
+    "ru": "Отвечаем в рабочее время",
+    "en": "We reply during business hours"
+   },
+   "team": [
+    {
+     "name": "",
+     "role": {
+      "ru": "Менеджер по обучению",
+      "en": "Training manager"
+     },
+     "office_id": "almaty",
+     "photo": "",
+     "telegram": "https://t.me/+996507515477"
+    },
+    {
+     "name": "",
+     "role": {
+      "ru": "Менеджер по обучению",
+      "en": "Training manager"
+     },
+     "office_id": "bishkek",
+     "photo": "",
+     "telegram": "https://t.me/+996507515477"
+    },
+    {
+     "name": "",
+     "role": {
+      "ru": "Менеджер по обучению",
+      "en": "Training manager"
+     },
+     "office_id": "tashkent",
+     "photo": "",
+     "telegram": "https://t.me/+996507515477"
+    },
+    {
+     "name": "",
+     "role": {
+      "ru": "Менеджер по обучению",
+      "en": "Training manager"
+     },
+     "office_id": "dushanbe",
+     "photo": "",
+     "telegram": "https://t.me/+992999606060"
+    }
+   ],
+   "contactsK": {
+    "ru": "Контакты",
+    "en": "Contacts"
+   },
+   "contactsH": {
+    "ru": "Приходите в офис или напишите в мессенджер",
+    "en": "Visit our office or write to us in a messaging app"
+   },
+   "email": "info@greentraincenter.com"
+  }
+ },
+ {
+  "key": "catalog",
+  "value": {
+   "filters": {
+    "dir": true,
+    "lvl": true,
+    "len": false,
+    "ex": true,
+    "dated": true
+   }
+  }
+ },
+ {
+  "key": "slots",
+  "value": {
+   "about-1": "/media/photo-stage.webp",
+   "about-2": "/media/photo-trainer.webp",
+   "about-3": "/media/photo-lab.webp",
+   "about-4": "/media/photo-class.webp",
+   "vue": "/media/pearson-vue.webp",
+   "cta": "/media/cta-gtc.webp"
+  }
+ },
+ {
+  "key": "seo",
+  "value": {
+   "pages": {
+    "home": {
+     "title": {
+      "ru": "IT-курсы в Алматы, Бишкеке, Ташкенте и Душанбе — GTC",
+      "en": "IT courses in Almaty, Bishkek, Tashkent and Dushanbe — GTC"
+     },
+     "description": {
+      "ru": "Авторизованные курсы Cisco, VMware, Fortinet и Huawei, интенсивы по кибербезопасности и экзамены Pearson VUE. Очно и онлайн.",
+      "en": "Authorized Cisco, VMware, Fortinet and Huawei courses, cybersecurity intensives and Pearson VUE exams. In person and online."
+     },
+     "index": true
+    },
+    "courses": {
+     "title": {
+      "ru": "Каталог IT-курсов Cisco, VMware, Fortinet и Huawei — GTC",
+      "en": "IT course catalog: Cisco, VMware, Fortinet and Huawei — GTC"
+     },
+     "description": {
+      "ru": ""
+     },
+     "index": true
+    },
+    "schedule": {
+     "title": {
+      "ru": "Расписание курсов — Green Train Center",
+      "en": "Course schedule — Green Train Center"
+     },
+     "description": {
+      "ru": "Ближайшие старты курсов во всех офисах и онлайн: даты, город и свободные места.",
+      "en": "Upcoming course starts at all offices and online: dates, city and available seats."
+     },
+     "index": true
+    },
+    "news": {
+     "title": {
+      "ru": "Новости и события — Green Train Center",
+      "en": "News and events — Green Train Center"
+     },
+     "description": {
+      "ru": ""
+     },
+     "index": true
+    }
+   },
+   "ga": "",
+   "ym": "",
+   "webvisor": true,
+   "gsc": "",
+   "ywm": "",
+   "goals": {
+    "lead": true,
+    "phone": true,
+    "messenger": true,
+    "event": true
+   }
+  }
+ },
+ {
+  "key": "notify",
+  "value": {
+   "events": {
+    "new": {
+     "admin": true,
+     "tg": true,
+     "email": true
+    },
+    "status": {
+     "admin": true,
+     "tg": true,
+     "email": false
+    },
+    "seats": {
+     "admin": true,
+     "tg": true,
+     "email": false
+    },
+    "full": {
+     "admin": true,
+     "tg": true,
+     "email": true
+    },
+    "site": {
+     "admin": true,
+     "tg": false,
+     "email": false
+    }
+   }
+  }
+ }
+]

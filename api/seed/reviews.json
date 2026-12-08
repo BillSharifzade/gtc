@@ -1,0 +1,82 @@
+[
+ {
+  "id": "7dfb4cc7-0bcf-4ccc-a9dc-81ec3edca8e5",
+  "position": 0,
+  "visible": true,
+  "photo": "/media/r-konurbaev.webp",
+  "name": "Акжолбек Конурбаев",
+  "role": {
+   "ru": "Начальник отдела технического и сетевого сопровождения УИТ",
+   "en": "Head of the Technical and Network Support Division, IT Department"
+  },
+  "company": {
+   "ru": "ОАО «Коммерческий банк КЫРГЫЗСТАН»",
+   "en": "OJSC “Commercial Bank KYRGYZSTAN”"
+  },
+  "course": "ITIL Foundation",
+  "body": {
+   "ru": "Вне всяких сомнений, вы не пожалеете, а только приобретёте неоценимый багаж знаний.",
+   "en": "Without a doubt, you will not regret it; you will only gain an invaluable wealth of knowledge."
+  }
+ },
+ {
+  "id": "56461d56-6ba8-4ed6-a987-f31782220a9e",
+  "position": 1,
+  "visible": true,
+  "photo": "/media/r-panikhin.webp",
+  "name": "Леонид Панихин",
+  "role": {
+   "ru": "Заместитель начальника управления информационной безопасности",
+   "en": "Deputy Head of the Information Security Department"
+  },
+  "company": {
+   "ru": "ОАО «Оптима Банк»",
+   "en": "OJSC “Optima Bank”"
+  },
+  "course": "CISSP",
+  "body": {
+   "ru": "По окончании курса для себя получили представление — куда двигаться дальше в своём профессиональном развитии.",
+   "en": "After the course we came away with a clear idea — where to go next in our professional development."
+  }
+ },
+ {
+  "id": "d7953724-09c6-4f26-a0f9-0570f3391d1e",
+  "position": 2,
+  "visible": true,
+  "photo": "/media/r-sadybakasov.webp",
+  "name": "Уланбек Садыбакасов",
+  "role": {
+   "ru": "Старший менеджер по ИТ",
+   "en": "Senior IT Manager"
+  },
+  "company": {
+   "ru": "Университет Центральной Азии",
+   "en": "University of Central Asia"
+  },
+  "course": "ITIL Foundation",
+  "body": {
+   "ru": "В учебном центре Green Train Center всё понравилось, а особенно — методы обучения.",
+   "en": "We liked everything about the Green Train Center training center — especially the teaching methods."
+  }
+ },
+ {
+  "id": "623d3fca-3f7b-4a6d-a423-cffea9cdebe6",
+  "position": 3,
+  "visible": true,
+  "photo": "/media/r-melezhik.webp",
+  "name": "Игорь Мележик",
+  "role": {
+   "ru": "Руководитель отдела информационной и технической безопасности",
+   "en": "Head of the Information and Technical Security Department"
+  },
+  "company": {
+   "ru": "ЗАО «Альфа Телеком»",
+   "en": "CJSC “Alfa Telecom”"
+  },
+  "course": "CISSP",
+  "body": {
+   "ru": "После прохождения курсов получены новые знания, пройдено повторение и закрепление ранее полученной информации.",
+   "en": "After taking the courses we gained new knowledge and reviewed and reinforced what we had learned before."
+  }
+ }
+]

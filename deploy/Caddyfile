@@ -1,0 +1,31 @@
+# Reverse proxy for the whole site. Caddy obtains and renews the HTTPS certificate by itself
+# when SITE_ADDRESS is a domain name whose DNS points at this server.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# The API and uploaded photos are served by the Rust service
+	@api path /api/* /media/*
+	handle @api {
+		reverse_proxy api:8080
+	}
+
+	# Internal hooks (cache refresh) are for the API only, never for the outside world
+	@hooks path /hooks/*
+	handle @hooks {
+		respond 404
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}
+
+# To send www.example.com to example.com, uncomment and set the names:
+# www.greentraincenter.com {
+# 	redir https://greentraincenter.com{uri} permanent
+# }

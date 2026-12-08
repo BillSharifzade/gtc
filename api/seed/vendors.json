@@ -1,0 +1,107 @@
+[
+ {
+  "id": "cisco",
+  "position": 0,
+  "name": {
+   "ru": "Cisco",
+   "en": "Cisco"
+  },
+  "description": {
+   "ru": "Сети, безопасность, центры обработки данных и коллаборация. Авторизованные курсы по официальным материалам.",
+   "en": "Networking, security, data centers and collaboration. Authorized courses based on official materials."
+  },
+  "kind": "authorized",
+  "filters": {
+   "cat": true,
+   "dir": false,
+   "lvl": true,
+   "len": false,
+   "ex": true,
+   "dated": true
+  }
+ },
+ {
+  "id": "vmware",
+  "position": 1,
+  "name": {
+   "ru": "VMware",
+   "en": "VMware"
+  },
+  "description": {
+   "ru": "vSphere, NSX, vSAN и Horizon — виртуализация от установки до поиска неисправностей.",
+   "en": "vSphere, NSX, vSAN and Horizon — virtualization from installation to troubleshooting."
+  },
+  "kind": "authorized",
+  "filters": {
+   "cat": true,
+   "dir": false,
+   "lvl": true,
+   "len": false,
+   "ex": true,
+   "dated": true
+  }
+ },
+ {
+  "id": "fortinet",
+  "position": 2,
+  "name": {
+   "ru": "Fortinet",
+   "en": "Fortinet"
+  },
+  "description": {
+   "ru": "FortiGate и Security Fabric: настройка и эксплуатация с практическими лабораторными.",
+   "en": "FortiGate and Security Fabric: configuration and operation with hands-on labs."
+  },
+  "kind": "authorized",
+  "filters": {
+   "cat": true,
+   "dir": false,
+   "lvl": false,
+   "len": false,
+   "ex": true,
+   "dated": true
+  }
+ },
+ {
+  "id": "huawei",
+  "position": 3,
+  "name": {
+   "ru": "Huawei",
+   "en": "Huawei"
+  },
+  "description": {
+   "ru": "Маршрутизация, коммутация и безопасность на оборудовании Huawei, подготовка к HCIA и HCIP.",
+   "en": "Routing, switching and security on Huawei equipment, preparation for HCIA and HCIP."
+  },
+  "kind": "technology",
+  "filters": {
+   "cat": true,
+   "dir": true,
+   "lvl": false,
+   "len": false,
+   "ex": true,
+   "dated": true
+  }
+ },
+ {
+  "id": "gtc",
+  "position": 4,
+  "name": {
+   "ru": "Курсы GTC",
+   "en": "GTC courses"
+  },
+  "description": {
+   "ru": "Собственные программы центра: интенсив по кибербезопасности, ITIL и подготовка к CISSP.",
+   "en": "The center’s own programs: a cybersecurity intensive, ITIL and CISSP preparation."
+  },
+  "kind": "own",
+  "filters": {
+   "cat": true,
+   "dir": false,
+   "lvl": true,
+   "len": false,
+   "ex": true,
+   "dated": true
+  }
+ }
+]
