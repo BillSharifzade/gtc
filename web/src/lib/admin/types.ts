@@ -24,7 +24,7 @@ export type Module = { title: Loc; topics: LocList };
 export type Level = 'entry' | 'entry_mid' | 'basic' | 'pro' | 'expert';
 export type Course = {
   id: string; slug: string; code: string; short_name: string; vendor_id: string; category_id: string | null; direction_id: string | null;
-  title: Loc; subtitle: Loc; description: Loc; audience: LocList; prerequisites: Loc; program: Module[];
+  title: Loc; subtitle: Loc; description: Loc; goals: LocList; outcomes: LocList; audience: LocList; prerequisites: Loc; program: Module[];
   exam: string; level: Level; days: number; hours: number; price: number | null; currency: string; cover: string;
   published: boolean; show_catalog: boolean; show_home: boolean; show_schedule: boolean; seo: Seo;
   created_at: string; updated_at: string;

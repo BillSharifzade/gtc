@@ -121,7 +121,7 @@ export const en: Dict = {
   },
   catalog: {
     title: 'Course catalog',
-    lead: 'Cisco, VMware, Fortinet and Huawei courses and GTC’s own programs. Find a course by name, code or topic — or answer three questions and we will show the ones that fit.',
+    lead: '{vendors} courses, plus GTC’s own programs. Find a course by name, code or topic — or answer three questions and we will show the ones that fit.',
     statCourses: 'courses in the catalog',
     statVendors: 'vendors',
     statNext: 'next start',
@@ -244,6 +244,9 @@ export const en: Dict = {
     pdf: 'Download PDF',
     noProgram: 'The course follows the official {vendor} program. We will send the detailed module-by-module program by email or Telegram.',
     getProgram: 'Get the program',
+    showAll: 'Show the whole program — {n} more',
+    goals: 'This course will help you',
+    outcomes: 'You will learn to',
     audience: 'Who it is for',
     prerequisites: 'What you should know beforehand',
     price: 'Price',

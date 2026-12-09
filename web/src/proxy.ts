@@ -48,10 +48,9 @@ export async function proxy(request: NextRequest) {
   const trimmed = pathname.length > 1 && pathname.endsWith('/') ? pathname.replace(/\/+$/, '') || '/' : pathname;
   const english = trimmed === '/en' || trimmed.startsWith('/en/');
 
-  if (!english) {
-    const to = (await oldSiteRedirects()).get(trimmed);
-    if (to) return NextResponse.redirect(new URL(to, request.url), 301);
-  }
+  // The old site had its own addresses in both languages (/courses/<long-name>, /en/courses/<long-name>)
+  const to = (await oldSiteRedirects()).get(trimmed);
+  if (to) return NextResponse.redirect(new URL(to, request.url), 301);
   if (trimmed !== pathname) return NextResponse.redirect(new URL(trimmed + search, request.url), 308);
   if (english) return NextResponse.next();
 

@@ -6,7 +6,7 @@ import { SITE_URL, getCourse, getSite } from '@/lib/api';
 import { longDate, price, range, seatState } from '@/lib/format';
 import { count, fmt, getDict, href, isLocale, type Dict } from '@/lib/i18n';
 import { clip, pageMeta } from '@/lib/seo';
-import { applyAttr, cityOf, seatLabel, whereOf } from '@/lib/ui';
+import { applyAttr, cityOf, codeLabel, seatLabel, whereOf } from '@/lib/ui';
 import type { Course, Locale, Office } from '@/lib/types';
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -15,6 +15,9 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 export function generateStaticParams() {
   return [];
 }
+
+/** What the course is about in a sentence or two: its description, or else the first things it helps with. */
+const lead = (c: Course) => c.description || c.goals.slice(0, 2).map(g => g.replace(/[.;]+$/, '')).join('. ') || c.subtitle;
 
 const kindLabel = (d: Dict, c: Course) => (c.vendor.kind === 'own' ? d.course.kindOwn : fmt(c.vendor.kind === 'technology' ? d.course.kindTechnology : d.course.kindAuthorized, { vendor: c.vendor.name }));
 
@@ -25,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return { title: d.meta.notFoundTitle };
   return pageMeta(locale, `/courses/${c.slug}`, {
     title: c.seo.title || clip(fmt(d.meta.courseTitle, { name: `${c.code ? `${c.code}: ` : ''}${c.subtitle || c.title}` }), 70),
-    description: c.seo.description || clip(c.description || c.subtitle, 160),
+    description: c.seo.description || clip(lead(c), 160),
     index: c.seo.index !== false,
     image: c.seo.og || c.cover || undefined,
   });
@@ -42,10 +45,33 @@ function Cover({ c, d, locale }: { c: Course; d: Dict; locale: Locale }) {
         <span className="ccover__logo"><VendorLogo id={c.vendor.id} text={c.vendor.kind === 'own' ? 'GTC' : c.vendor.name} /></span>
       </div>
       <div className="ccover__main">
-        <span className="ccover__code">{c.code || c.short_name.split(' ').pop() || 'GTC'}</span>
+        <span className="ccover__code">{c.code || c.short_name.split(' ').pop() || codeLabel('', c.vendor)}</span>
         <ul className="ccover__meta">{facts.map(f => <li key={f}>{f}</li>)}</ul>
       </div>
     </div>
+  );
+}
+
+const FOLD = 24, SHOWN = 16;
+
+/** One item of the programme: a module that unfolds, a plain topic, or a footnote («* …»). */
+function ProgItem({ m, i, d, locale }: { m: Course['program'][number]; i: number; d: Dict; locale: Locale }) {
+  const n = String(i + 1).padStart(2, '0');
+  if (m.topics.length === 0) {
+    return m.title.startsWith('*')
+      ? <p className="prog__note">{m.title}</p>
+      : <div className="prog__row"><span className="prog__n">{n}</span><span className="prog__t">{m.title}</span></div>;
+  }
+  return (
+    <details open={i === 0}>
+      <summary>
+        <span className="prog__n">{n}</span>
+        <span className="prog__t">{m.title}</span>
+        <span className="prog__c">{count(locale, m.topics.length, d.plural.topic)}</span>
+        <Icon name="chev-down" />
+      </summary>
+      <ul>{m.topics.map((x, j) => <li key={j}>{x}</li>)}</ul>
+    </details>
   );
 }
 
@@ -57,7 +83,7 @@ function jsonLd(c: Course, locale: Locale, offices: Office[], d: Dict) {
     '@type': 'Course',
     name: c.title,
     alternateName: c.subtitle || undefined,
-    description: c.description || c.subtitle,
+    description: lead(c),
     courseCode: c.code || undefined,
     url,
     inLanguage: locale,
@@ -82,6 +108,11 @@ export default async function CoursePage({ params }: Props) {
   const d = getDict(locale), t = d.course, offices = site.offices;
   const open = c.sessions.filter(s => seatState(s) !== 'full'), first = open[0];
   const topics = c.program.reduce((n, m) => n + m.topics.length, 0), pr = price(locale, c.price, c.currency);
+  // A programme given as a plain list of topics has nothing to unfold
+  const items = c.program.filter(m => !(m.topics.length === 0 && m.title.startsWith('*'))).length;   // without footnotes
+  // A long plain list (some programmes have over a hundred lines) shows its beginning; the rest unfolds
+  const folded = topics === 0 && items > FOLD;
+  const flat = topics === 0, needs = c.prerequisites.split('\n').map(x => x.trim()).filter(Boolean);
   // What the application form needs to know about this course
   const apply = applyAttr({ mode: 'course', course: { slug: c.slug, title: c.title }, sessions: open.map(s => [s.id, `${range(s.starts_on, s.ends_on)} · ${cityOf(d, offices, s.office_id)}`, offices.find(o => o.id === s.office_id)?.phone_cc ?? '']) });
   const vendorShort = c.vendor.kind === 'own' ? 'GTC' : c.vendor.name;
@@ -115,34 +146,35 @@ export default async function CoursePage({ params }: Props) {
             <div className="fact"><dt className="label">{t.level}</dt><dd><b>{t.levels[c.level]}</b></dd></div>
             <div className="fact"><dt className="label">{c.exam ? t.exam : t.document}</dt><dd><b>{c.exam || t.certificate}</b></dd></div>
           </dl>
+          {c.goals.length ? (
+            <section className="csec"><h2>{t.goals}</h2><ul className="bul">{c.goals.map((x, i) => <li key={i}><Icon name="check" /><span>{x}</span></li>)}</ul></section>
+          ) : null}
           <section className="csec" id="program">
             <div className="csec__head">
               <div>
                 <h2>{t.program}</h2>
-                {c.program.length ? <p className="csec__sub">{count(locale, c.program.length, d.plural.module)} · {count(locale, topics, d.plural.topic)}</p> : null}
+                {c.program.length ? <p className="csec__sub">{flat ? count(locale, items, d.plural.topic) : `${count(locale, items, d.plural.module)} · ${count(locale, topics, d.plural.topic)}`}</p> : null}
               </div>
               {c.program.length ? (
                 <div className="csec__tools">
-                  <button type="button" className="btn btn-secondary btn-sm" data-prog-all><Icon name="expand" /><span>{t.expand}</span></button>
+                  {flat ? null : <button type="button" className="btn btn-secondary btn-sm" data-prog-all><Icon name="expand" /><span>{t.expand}</span></button>}
                   <button type="button" className="btn btn-secondary btn-sm" data-prog-print title={d.misc.programTip}><Icon name="printer" />{t.pdf}</button>
                 </div>
               ) : null}
             </div>
             {c.program.length ? (
               <ol className="prog">
-                {c.program.map((m, i) => (
-                  <li key={i}>
-                    <details open={i === 0}>
-                      <summary>
-                        <span className="prog__n">{String(i + 1).padStart(2, '0')}</span>
-                        <span className="prog__t">{m.title}</span>
-                        <span className="prog__c">{count(locale, m.topics.length, d.plural.topic)}</span>
-                        <Icon name="chev-down" />
-                      </summary>
-                      <ul>{m.topics.map((x, j) => <li key={j}>{x}</li>)}</ul>
+                {(folded ? c.program.slice(0, SHOWN) : c.program).map((m, i) => <li key={i}><ProgItem m={m} i={i} d={d} locale={locale} /></li>)}
+                {folded ? (
+                  <li className="prog__fold">
+                    <details>
+                      <summary><span className="btn btn-secondary btn-sm">{fmt(t.showAll, { n: count(locale, items - SHOWN, d.plural.topic) })}<Icon name="chev-down" /></span></summary>
+                      <ol className="prog prog--rest">
+                        {c.program.slice(SHOWN).map((m, i) => <li key={i}><ProgItem m={m} i={SHOWN + i} d={d} locale={locale} /></li>)}
+                      </ol>
                     </details>
                   </li>
-                ))}
+                ) : null}
               </ol>
             ) : (
               <div className="note">
@@ -151,10 +183,18 @@ export default async function CoursePage({ params }: Props) {
               </div>
             )}
           </section>
+          {c.outcomes.length ? (
+            <section className="csec"><h2>{t.outcomes}</h2><ul className="bul">{c.outcomes.map((x, i) => <li key={i}><Icon name="check" /><span>{x}</span></li>)}</ul></section>
+          ) : null}
           {c.audience.length ? (
             <section className="csec"><h2>{t.audience}</h2><ul className="bul">{c.audience.map((x, i) => <li key={i}><Icon name="check" /><span>{x}</span></li>)}</ul></section>
           ) : null}
-          {c.prerequisites ? <section className="csec"><h2>{t.prerequisites}</h2><p className="csec__p">{c.prerequisites}</p></section> : null}
+          {needs.length ? (
+            <section className="csec">
+              <h2>{t.prerequisites}</h2>
+              {needs.length === 1 ? <p className="csec__p">{needs[0]}</p> : <ul className="bul">{needs.map((x, i) => <li key={i}><Icon name="check" /><span>{x}</span></li>)}</ul>}
+            </section>
+          ) : null}
         </article>
         <aside className="buy">
           <div className="buy__card">
@@ -185,7 +225,7 @@ export default async function CoursePage({ params }: Props) {
           <div className="rgrid">
             {c.related.map(x => (
               <Link key={x.slug} className="rcard" href={href(locale, `/courses/${x.slug}`)}>
-                <code>{x.code || 'GTC'}</code><b>{x.title}</b>
+                <code>{codeLabel(x.code, c.vendor)}</code><b>{x.title}</b>
                 <span>{x.next ? fmt(t.relatedStart, { date: longDate(locale, x.next.starts_on), city: cityOf(d, offices, x.next.office_id) }) : t.relatedOnRequest}</span>
               </Link>
             ))}

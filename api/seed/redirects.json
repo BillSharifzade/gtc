@@ -1,30 +1,1574 @@
 [
  {
-  "from_path": "/kursy",
-  "to_path": "/courses"
+  "from_path": "/about_us",
+  "to_path": "/about"
  },
  {
-  "from_path": "/cisco",
-  "to_path": "/courses?v=cisco"
- },
- {
-  "from_path": "/vmware",
-  "to_path": "/courses?v=vmware"
+  "from_path": "/avtorizovannye-kursy-citrix",
+  "to_path": "/courses?v=citrix"
  },
  {
   "from_path": "/avtorizovannye-kursy-fortinet",
   "to_path": "/courses?v=fortinet"
  },
  {
-  "from_path": "/kursy-huawei",
+  "from_path": "/avtorizovannye-kursy-netapp",
+  "to_path": "/courses?v=netapp"
+ },
+ {
+  "from_path": "/category/blog",
+  "to_path": "/news"
+ },
+ {
+  "from_path": "/cisco",
+  "to_path": "/courses?v=cisco"
+ },
+ {
+  "from_path": "/contacts",
+  "to_path": "/#contacts"
+ },
+ {
+  "from_path": "/course_category/cisco",
+  "to_path": "/courses?v=cisco"
+ },
+ {
+  "from_path": "/course_category/cisco-automation-courses",
+  "to_path": "/en/courses?v=cisco&c=cisco-automation"
+ },
+ {
+  "from_path": "/course_category/cisco-collaboration-courses",
+  "to_path": "/en/courses?v=cisco&c=cisco-collaboration"
+ },
+ {
+  "from_path": "/course_category/cisco-courses-in-english",
+  "to_path": "/en/courses?v=cisco"
+ },
+ {
+  "from_path": "/course_category/cisco-data-center-courses",
+  "to_path": "/en/courses?v=cisco&c=cisco-data-center"
+ },
+ {
+  "from_path": "/course_category/cisco-networking-courses",
+  "to_path": "/en/courses?v=cisco&c=cisco-networking"
+ },
+ {
+  "from_path": "/course_category/cisco-security-courses",
+  "to_path": "/en/courses?v=cisco&c=cisco-security"
+ },
+ {
+  "from_path": "/course_category/citrix",
+  "to_path": "/courses?v=citrix"
+ },
+ {
+  "from_path": "/course_category/citrix-courses-in-english",
+  "to_path": "/en/courses?v=citrix"
+ },
+ {
+  "from_path": "/course_category/citrix-digital-workspace-courses",
+  "to_path": "/en/courses?v=citrix&c=citrix-digital-workspace"
+ },
+ {
+  "from_path": "/course_category/citrix-networking-courses",
+  "to_path": "/en/courses?v=citrix&c=citrix-networking"
+ },
+ {
+  "from_path": "/course_category/courses-in-english",
+  "to_path": "/en/courses"
+ },
+ {
+  "from_path": "/course_category/datacom",
+  "to_path": "/courses?v=huawei&c=huawei-datacom"
+ },
+ {
+  "from_path": "/course_category/datacom-en",
+  "to_path": "/en/courses?v=huawei&c=huawei-datacom"
+ },
+ {
+  "from_path": "/course_category/fortinet-courses",
+  "to_path": "/en/courses?v=fortinet"
+ },
+ {
+  "from_path": "/course_category/fortinet-nse-1",
+  "to_path": "/en/courses?v=fortinet&c=fortinet-nse-1"
+ },
+ {
+  "from_path": "/course_category/fortinet-nse-2",
+  "to_path": "/en/courses?v=fortinet&c=fortinet-nse-2"
+ },
+ {
+  "from_path": "/course_category/fortinet-nse-3",
+  "to_path": "/en/courses?v=fortinet&c=fortinet-nse-3"
+ },
+ {
+  "from_path": "/course_category/fortinet-nse-4",
+  "to_path": "/en/courses?v=fortinet&c=fortinet-nse-4"
+ },
+ {
+  "from_path": "/course_category/fortinet-nse-7",
+  "to_path": "/en/courses?v=fortinet&c=fortinet-nse-7"
+ },
+ {
+  "from_path": "/course_category/fortinet-nse-8",
+  "to_path": "/en/courses?v=fortinet"
+ },
+ {
+  "from_path": "/course_category/fortinet-technical-training",
+  "to_path": "/en/courses?v=fortinet&c=fortinet-technical-training"
+ },
+ {
+  "from_path": "/course_category/https-greentraincenter-com-fortinet",
+  "to_path": "/courses?v=fortinet"
+ },
+ {
+  "from_path": "/course_category/huawei-courses",
+  "to_path": "/en/courses?v=huawei"
+ },
+ {
+  "from_path": "/course_category/kursy-cisco-automation",
+  "to_path": "/courses?v=cisco&c=cisco-automation"
+ },
+ {
+  "from_path": "/course_category/kursy-cisco-collaboration",
+  "to_path": "/courses?v=cisco&c=cisco-collaboration"
+ },
+ {
+  "from_path": "/course_category/kursy-cisco-data-center",
+  "to_path": "/courses?v=cisco&c=cisco-data-center"
+ },
+ {
+  "from_path": "/course_category/kursy-cisco-networking",
+  "to_path": "/courses?v=cisco&c=cisco-networking"
+ },
+ {
+  "from_path": "/course_category/kursy-cisco-security",
+  "to_path": "/courses?v=cisco&c=cisco-security"
+ },
+ {
+  "from_path": "/course_category/kursy-citrix-digital-workspace",
+  "to_path": "/courses?v=citrix&c=citrix-digital-workspace"
+ },
+ {
+  "from_path": "/course_category/kursy-citrix-networking",
+  "to_path": "/courses?v=citrix&c=citrix-networking"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-1",
+  "to_path": "/courses?v=fortinet&c=fortinet-nse-1"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-2",
+  "to_path": "/courses?v=fortinet&c=fortinet-nse-2"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-3",
+  "to_path": "/courses?v=fortinet&c=fortinet-nse-3"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-4",
+  "to_path": "/courses?v=fortinet&c=fortinet-nse-4"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-5",
+  "to_path": "/courses?v=fortinet&c=fortinet-nse-5"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-5-fortinet-courses",
+  "to_path": "/en/courses?v=fortinet&c=fortinet-nse-5"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-6",
+  "to_path": "/courses?v=fortinet&c=fortinet-nse-6"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-6-fortinet-courses",
+  "to_path": "/en/courses?v=fortinet&c=fortinet-nse-6"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-7",
+  "to_path": "/courses?v=fortinet&c=fortinet-nse-7"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-nse-8",
+  "to_path": "/courses?v=fortinet"
+ },
+ {
+  "from_path": "/course_category/kursy-fortinet-technical-training",
+  "to_path": "/courses?v=fortinet&c=fortinet-technical-training"
+ },
+ {
+  "from_path": "/course_category/kursy-huawei",
   "to_path": "/courses?v=huawei"
+ },
+ {
+  "from_path": "/course_category/kursy-na-russkom-yazyke",
+  "to_path": "/courses"
+ },
+ {
+  "from_path": "/course_category/kursy-netapp-data-protection",
+  "to_path": "/courses?v=netapp&c=netapp-data-protection"
+ },
+ {
+  "from_path": "/course_category/kursy-netapp-storage-systems",
+  "to_path": "/courses?v=netapp&c=netapp-storage-systems"
+ },
+ {
+  "from_path": "/course_category/kursy-sobstvennoj-razrabotki",
+  "to_path": "/courses?v=gtc"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-app-volumes-and-dynamic-environment-manager",
+  "to_path": "/courses?v=vmware"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-aria-automation",
+  "to_path": "/courses?v=vmware&c=vmware-aria-automation"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-cloud-director",
+  "to_path": "/courses?v=vmware&c=vmware-cloud-director"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-dlya-konechnyh-polzovatelej",
+  "to_path": "/courses?v=vmware&c=vmware-for-end-users"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-horizon-7",
+  "to_path": "/courses?v=vmware&c=vmware-horizon-7"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-horizon-8",
+  "to_path": "/courses?v=vmware&c=vmware-horizon-8"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-nsx",
+  "to_path": "/courses?v=vmware&c=vmware-nsx"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-nsx-t-data-center",
+  "to_path": "/courses?v=vmware&c=vmware-nsx-t-data-center"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-site-recovery-manager",
+  "to_path": "/courses?v=vmware&c=vmware-site-recovery-manager"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-vrealize-operations",
+  "to_path": "/courses?v=vmware&c=vmware-vrealize-operations"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-vsan-7",
+  "to_path": "/courses?v=vmware&c=vmware-vsan-7"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-vsan-8",
+  "to_path": "/courses?v=vmware&c=vmware-vsan-8"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-vsphere-7",
+  "to_path": "/courses?v=vmware&c=vmware-vsphere-7"
+ },
+ {
+  "from_path": "/course_category/kursy-vmware-vsphere-8",
+  "to_path": "/courses?v=vmware&c=vmware-vsphere-8"
+ },
+ {
+  "from_path": "/course_category/netapp",
+  "to_path": "/courses?v=netapp"
+ },
+ {
+  "from_path": "/course_category/netapp-courses-in-english",
+  "to_path": "/en/courses?v=netapp"
+ },
+ {
+  "from_path": "/course_category/netapp-data-protection-courses",
+  "to_path": "/en/courses?v=netapp&c=netapp-data-protection"
+ },
+ {
+  "from_path": "/course_category/netapp-storage-systems-courses",
+  "to_path": "/en/courses?v=netapp&c=netapp-storage-systems"
+ },
+ {
+  "from_path": "/course_category/self-developed-courses",
+  "to_path": "/en/courses?v=gtc"
+ },
+ {
+  "from_path": "/course_category/storage",
+  "to_path": "/courses?v=huawei&c=huawei-storage"
+ },
+ {
+  "from_path": "/course_category/storage-en",
+  "to_path": "/en/courses?v=huawei&c=huawei-storage"
+ },
+ {
+  "from_path": "/course_category/transmission",
+  "to_path": "/courses?v=huawei&c=huawei-transmission"
+ },
+ {
+  "from_path": "/course_category/transmission-en",
+  "to_path": "/en/courses?v=huawei&c=huawei-transmission"
+ },
+ {
+  "from_path": "/course_category/vmware",
+  "to_path": "/courses?v=vmware"
+ },
+ {
+  "from_path": "/course_category/vmware-app-volumes-and-dynamic-environment-manager-courses",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/course_category/vmware-aria-automation-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-aria-automation"
+ },
+ {
+  "from_path": "/course_category/vmware-cloud-director-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-cloud-director"
+ },
+ {
+  "from_path": "/course_category/vmware-courses-for-end-users",
+  "to_path": "/en/courses?v=vmware&c=vmware-for-end-users"
+ },
+ {
+  "from_path": "/course_category/vmware-courses-in-english",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/course_category/vmware-horizon-7-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-horizon-7"
+ },
+ {
+  "from_path": "/course_category/vmware-horizon-8-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-horizon-8"
+ },
+ {
+  "from_path": "/course_category/vmware-kubernetes",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/course_category/vmware-kubernetes-vmware",
+  "to_path": "/courses?v=vmware"
+ },
+ {
+  "from_path": "/course_category/vmware-nsx-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-nsx"
+ },
+ {
+  "from_path": "/course_category/vmware-nsx-t-data-center-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-nsx-t-data-center"
+ },
+ {
+  "from_path": "/course_category/vmware-site-recovery-manager-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-site-recovery-manager"
+ },
+ {
+  "from_path": "/course_category/vmware-vrealize-operations-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-vrealize-operations"
+ },
+ {
+  "from_path": "/course_category/vmware-vsan-7-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-vsan-7"
+ },
+ {
+  "from_path": "/course_category/vmware-vsan-8-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-vsan-8"
+ },
+ {
+  "from_path": "/course_category/vmware-vsphere-7-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-vsphere-7"
+ },
+ {
+  "from_path": "/course_category/vmware-vsphere-8-courses",
+  "to_path": "/en/courses?v=vmware&c=vmware-vsphere-8"
+ },
+ {
+  "from_path": "/course_category/wlan",
+  "to_path": "/courses?v=huawei&c=huawei-wlan"
+ },
+ {
+  "from_path": "/course_category/wlan-en",
+  "to_path": "/en/courses?v=huawei&c=huawei-wlan"
+ },
+ {
+  "from_path": "/courses/administrirovanie-cisco-contact-center-enterprise-administering-cisco-contact-center-enterprise-ccea",
+  "to_path": "/courses/ccea"
+ },
+ {
+  "from_path": "/courses/administrirovanie-cisco-contact-center-enterprise-uglublennyj-kurs-administering-advanced-cisco-contact-center-enterprise-cceaa",
+  "to_path": "/courses/cceaa"
+ },
+ {
+  "from_path": "/courses/administrirovanie-citrix-provisioning-7-cws-316",
+  "to_path": "/courses/cws-316"
+ },
+ {
+  "from_path": "/courses/administrirovanie-klastera-ontap-ontap-cluster-administration-ontap9adm",
+  "to_path": "/courses/ontap9adm"
+ },
+ {
+  "from_path": "/courses/administrirovanie-servisa-citrix-virtual-apps-desktops-7-razvernutogo-lokalno-ili-v-oblake-citrix-cws-215",
+  "to_path": "/courses/cws-215"
+ },
+ {
+  "from_path": "/courses/analiz-proizvoditelnosti-sistem-hraneniya-dannyh-ontap-ontap-performance-analysis-perfcdot",
+  "to_path": "/courses/perfcdot"
+ },
+ {
+  "from_path": "/courses/app-volumes-fast-track-plyus-vmware-horizon-8-vnedrenie-i-upravlenie-hdmapft8",
+  "to_path": "/courses/hdmapft8"
+ },
+ {
+  "from_path": "/courses/avtomatizacziya-dlya-reshenij-cisco-introducing-automation-for-cisco-solutions-csau",
+  "to_path": "/courses/csau"
+ },
+ {
+  "from_path": "/courses/avtomatizacziya-raboty-reshenij-cisco-dlya-korporativnyh-setej-implementing-automation-for-cisco-enterprise-solutions-enaui",
+  "to_path": "/courses/enaui"
+ },
+ {
+  "from_path": "/courses/avtomatizacziya-raboty-reshenij-cisco-dlya-setej-provajdera-implementing-automation-for-cisco-service-provider-solutions-spaui",
+  "to_path": "/courses/spaui"
+ },
+ {
+  "from_path": "/courses/avtomatizacziya-raboty-reshenij-cisco-po-obespecheniyu-bezopasnosti-implementing-automation-for-cisco-security-solutions-saui",
+  "to_path": "/courses/saui"
+ },
+ {
+  "from_path": "/courses/avtomatizacziya-setevyh-reshenij-cisco-dlya-czentrov-obrabotki-dannyh-dcnauto-automating-cisco-data-center-networking-solutions-dcnauto",
+  "to_path": "/courses/dcnauto"
+ },
+ {
+  "from_path": "/courses/bazovye-nastrojki-setej-servis-provajdera-understanding-cisco-service-provider-network-foundations-spfndu",
+  "to_path": "/courses/spfndu"
+ },
+ {
+  "from_path": "/courses/bezopasnost-besprovodnyh-setej-standarta-ieee-802-11-wi-fi-ieee-802-11-wlan-security-sewlan",
+  "to_path": "/courses/sewlan"
+ },
+ {
+  "from_path": "/courses/citrix-networking-proektirovanie-analiz-i-nastrojka-cns-420",
+  "to_path": "/courses/cns-420"
+ },
+ {
+  "from_path": "/courses/fa-an-fortianalyzer-analyst-nse5",
+  "to_path": "/courses/fortianalyzer-analyst"
+ },
+ {
+  "from_path": "/courses/fg-faadm-fortianalyzer-administrator",
+  "to_path": "/courses/fortianalyzer-administrator"
+ },
+ {
+  "from_path": "/courses/fg-fweb-fortiweb-administrator-nse5",
+  "to_path": "/courses/fortiweb-administrator"
+ },
+ {
+  "from_path": "/courses/fg-m-fortimanager-administrator-nse5",
+  "to_path": "/courses/fortimanager-administrator"
+ },
+ {
+  "from_path": "/courses/fortiddos-f-series-6-3-self-paced",
+  "to_path": "/courses/fortiddos-f-series-6-3"
+ },
+ {
+  "from_path": "/courses/fortinet-fortiappsec-cloud-administrator",
+  "to_path": "/courses/fortiappsec-cloud-administrator"
+ },
+ {
+  "from_path": "/courses/fortinet-fortisase-core-administrator-nse-5",
+  "to_path": "/courses/fortisase-core-administrator"
+ },
+ {
+  "from_path": "/courses/fortinet-network-security-support-engineer",
+  "to_path": "/courses/network-security-support-engineer"
+ },
+ {
+  "from_path": "/courses/fs-a-fortisandbox-administrator-nse6",
+  "to_path": "/courses/fortisandbox-administrator"
+ },
+ {
+  "from_path": "/courses/ft-enterprise-firewall-7-6-administrator",
+  "to_path": "/courses/enterprise-firewall-7-6-administrator"
+ },
+ {
+  "from_path": "/courses/ft-fml-fortimail-administrator-nse6",
+  "to_path": "/courses/fortimail-administrator"
+ },
+ {
+  "from_path": "/courses/ft-fortisase-enterprise-administrator",
+  "to_path": "/courses/fortisase-enterprise-administrator"
+ },
+ {
+  "from_path": "/courses/ft-fos-fortios-administrator-nse4",
+  "to_path": "/courses/fortios-administrator"
+ },
+ {
+  "from_path": "/courses/ft-fsoara-fortisoar-administrator-nse6",
+  "to_path": "/courses/fortisoar-administrator"
+ },
+ {
+  "from_path": "/courses/ft-siema-fortisiem-analyst-nse6",
+  "to_path": "/courses/fortisiem-analyst"
+ },
+ {
+  "from_path": "/courses/ft-swlan-secure-wireless-lan-administrator",
+  "to_path": "/courses/secure-wireless-lan-administrator"
+ },
+ {
+  "from_path": "/courses/hcip-datacom-advanced-routing-switching-technology",
+  "to_path": "/courses/hcip-datacom-advanced-routing-and-switching-technology"
+ },
+ {
+  "from_path": "/courses/ispolzovanie-rasshirennyh-funkczij-marshrutizaczii-i-vnedrenie-dopolnitelnyh-servisov-cisco-v-korporativnuyu-set-the-implementing-cisco-enterprise-advanced-routing-and-services-enarsi",
+  "to_path": "/courses/enarsi"
+ },
+ {
+  "from_path": "/courses/ispolzovanie-servisov-vpn-v-seti-operatora-svyazi-implementing-cisco-service-provider-vpn-services-spvi",
+  "to_path": "/courses/spvi"
+ },
+ {
+  "from_path": "/courses/ispolzovanie-virtualnyh-chastnyh-setej-dlya-sozdaniya-bezopasnogo-soedineniya-implementing-secure-solutions-with-virtual-private-networks-svpn",
+  "to_path": "/courses/svpn"
+ },
+ {
+  "from_path": "/courses/kurs-molodogo-bojcza-networking-bootcamp-from-zero-to-hero-junior-engineer",
+  "to_path": "/courses/networking-bootcamp-from-zero-to-hero-junior-engineer"
+ },
+ {
+  "from_path": "/courses/nac-adm-fortinac-f-administrator",
+  "to_path": "/courses/fortinac-f-administrator"
+ },
+ {
+  "from_path": "/courses/nachalo-raboty-s-cisco-unified-computing-system-introducing-cisco-unified-computing-system-dciucs",
+  "to_path": "/courses/dciucs"
+ },
+ {
+  "from_path": "/courses/nastrojka-bgp-na-marshrutizatorah-cisco-configuring-bgp-on-cisco-routers-bgp",
+  "to_path": "/courses/bgp"
+ },
+ {
+  "from_path": "/courses/nastrojka-i-upravlenie-mnogoadresnymi-rassylkami-implementing-cisco-multicast-mcast",
+  "to_path": "/courses/mcast"
+ },
+ {
+  "from_path": "/courses/nastrojka-kommutatorov-cisco-mds-9000-configuring-cisco-mds-9000-series-switches-dcmds",
+  "to_path": "/courses/dcmds"
+ },
+ {
+  "from_path": "/courses/ontap-administrirovanie-klastera-i-zashhita-dannyh-ontap-data-protection-administration-dataprot9",
+  "to_path": "/courses/dataprot9"
+ },
+ {
+  "from_path": "/courses/ontap-administrirovanie-nfs-protokola-ontap-nfs-administration-nfsad",
+  "to_path": "/courses/nfsad"
+ },
+ {
+  "from_path": "/courses/ontap-administrirovanie-smb-protokola-ontap-smb-administration-cifsad",
+  "to_path": "/courses/cifsad"
+ },
+ {
+  "from_path": "/courses/ontap-san-vnedrenie-i-upravlenie-ontap-san-implementation-sanimp",
+  "to_path": "/courses/sanimp"
+ },
+ {
+  "from_path": "/courses/osnovy-besprovodnyh-setej-standarta-ieee-802-11-wi-fi-ieee-802-11-wlan-basics-bawlan",
+  "to_path": "/courses/bawlan"
+ },
+ {
+  "from_path": "/courses/osnovy-cisco-network-service-orchestrator-nso-dlya-programmistov-i-setevyh-arhitektorov-cisco-network-service-orchestrator-nso-essentials-for-programmers-and-network-architects-nso201",
+  "to_path": "/courses/nso201"
+ },
+ {
+  "from_path": "/courses/osnovy-itil-itil-foundation-itilf",
+  "to_path": "/courses/itilf"
+ },
+ {
+  "from_path": "/courses/osnovy-kiberbezopasnosti-cisco-understanding-cisco-cybersecurity-operations-fundamentals-cbrops",
+  "to_path": "/courses/cbrops"
+ },
+ {
+  "from_path": "/courses/osnovy-nastrojki-marshrutizatorov-cisco-8000-cisco-8000-series-routers-essentials-sp8ke",
+  "to_path": "/courses/sp8ke"
+ },
+ {
+  "from_path": "/courses/osnovy-nastrojki-marshrutizatorov-cisco-aggregation-services-router-9000-series-cisco-aggregation-services-router-9000-series-essentials-asr9ke",
+  "to_path": "/courses/asr9ke"
+ },
+ {
+  "from_path": "/courses/osnovy-postroeniya-besprovodnyh-setej-cisco-understanding-cisco-wireless-foundations-wlfndu",
+  "to_path": "/courses/wlfndu"
+ },
+ {
+  "from_path": "/courses/osnovy-postroeniya-i-raboty-czentrov-obrabotki-dannyh-cisco-understanding-cisco-data-center-foundations-dcfndu",
+  "to_path": "/courses/dcfndu"
+ },
+ {
+  "from_path": "/courses/osnovy-protokola-ipv6-dizajn-i-postroenie-setej-na-ego-osnove-ipv6-fundamentals-design-and-deployment-ip6fd",
+  "to_path": "/courses/ip6fd"
+ },
+ {
+  "from_path": "/courses/osnovy-raboty-s-cisco-catalyst-center-ccfnd-cisco-catalyst-center-foundations-ccfnd",
+  "to_path": "/courses/ccfnd"
+ },
+ {
+  "from_path": "/courses/osnovy-tehnologij-cisco-5g-dlya-setej-servis-provajdera-service-provider-5g-technologies-foundations-spmbl100",
+  "to_path": "/courses/spmbl100"
+ },
+ {
+  "from_path": "/courses/otchetnost-v-cisco-contact-center-enterprise-reporting-cisco-contact-center-enterprise-ccer",
+  "to_path": "/courses/ccer"
+ },
+ {
+  "from_path": "/courses/perehod-k-setyam-cisco-osnovannyh-na-namereniyah-transforming-to-a-cisco-intent-based-network-ibntrn",
+  "to_path": "/courses/ibntrn"
+ },
+ {
+  "from_path": "/courses/podgotovka-k-ekzamenu-cissp-preparing-for-the-cissp-exam-cissp-exam-preparation",
+  "to_path": "/courses/preparing-for-the-cissp-exam-cissp-exam-preparation"
+ },
+ {
+  "from_path": "/courses/poisk-i-ustranenie-neispravnostej-besprovodnyh-setej-standarta-ieee-802-11-wi-fi-ieee-802-11-wlan-tshoot-twlan",
+  "to_path": "/courses/twlan"
+ },
+ {
+  "from_path": "/courses/poisk-i-ustranenie-nepoladok-v-rabote-cisco-contact-center-enterprise-troubleshooting-cisco-contact-center-enterprise-ccet",
+  "to_path": "/courses/ccet"
+ },
+ {
+  "from_path": "/courses/poisk-ugroz-i-obespechenie-bezopasnosti-s-ispolzovaniem-tehnologij-cisco-v-oblasti-kiberbezopasnosti-cbrthd-conducting-threat-hunting-and-defending-using-cisco-technologies-for-cybersecurity-cbrthd",
+  "to_path": "/courses/cbrthd"
+ },
+ {
+  "from_path": "/courses/postroenie-besprovodnyh-korporativnyh-setej-cisco-implementing-cisco-enterprise-wireless-networks-enwlsi",
+  "to_path": "/courses/enwlsi"
+ },
+ {
+  "from_path": "/courses/primenenie-tehnologii-cisco-multiprotokolnoj-marshrutizaczii-po-metkam-implementing-cisco-mpls-mpls",
+  "to_path": "/courses/mpls"
+ },
+ {
+  "from_path": "/courses/proektirovanie-besprovodnyh-setej-standarta-ieee-802-11-wi-fi-ieee-802-11-wlan-design-dewlan",
+  "to_path": "/courses/dewlan"
+ },
+ {
+  "from_path": "/courses/proektirovanie-i-rasshirennaya-nastrojka-infrastruktury-servisa-citrix-virtual-apps-and-desktops-7-cws-415",
+  "to_path": "/courses/cws-415"
+ },
+ {
+  "from_path": "/courses/proektirovanie-i-vnedrenie-oblachnoj-infrastruktury-cisco-service-provider-spcni-designing-and-implementing-cisco-service-provider-cloud-network-infrastructure-spcni",
+  "to_path": "/courses/spcni"
+ },
+ {
+  "from_path": "/courses/proektirovanie-i-vnedrenie-reshenij-cisco-enterprise-network-assurance-encc-designing-and-implementing-cisco-enterprise-campus-connectivity-encc",
+  "to_path": "/courses/encc"
+ },
+ {
+  "from_path": "/courses/proektirovanie-i-vnedrenie-reshenij-cisco-enterprise-network-assurance-enna-designing-and-implementing-enterprise-network-assurance-enna",
+  "to_path": "/courses/enna"
+ },
+ {
+  "from_path": "/courses/proektirovanie-infrastruktury-bezopasnosti-cisco-sdsi",
+  "to_path": "/courses/sdsi"
+ },
+ {
+  "from_path": "/courses/proektirovanie-infrastruktury-czod-cisco-designing-cisco-data-center-infrastructure-dcid",
+  "to_path": "/courses/dcid"
+ },
+ {
+  "from_path": "/courses/proektirovanie-infrastruktury-czod-na-osnove-cisco-aci-designing-cisco-application-centric-infrastructure-dcacid",
+  "to_path": "/courses/dcacid"
+ },
+ {
+  "from_path": "/courses/proektirovanie-korporativnyh-besprovodnyh-setej-cisco-designing-cisco-enterprise-wireless-networks-enwlsd",
+  "to_path": "/courses/enwlsd"
+ },
+ {
+  "from_path": "/courses/proektirovanie-korporativnyh-setej-cisco-designing-cisco-enterprise-networks-ensld",
+  "to_path": "/courses/ensld"
+ },
+ {
+  "from_path": "/courses/provedenie-kriminalisticheskogo-analiza-i-reagirovaniya-na-inczidenty-s-ispolzovaniem-tehnologij-cisco-dlya-kiberbezopasnosti-cbrfir-conducting-forensic-analysis-and-inciden",
+  "to_path": "/courses/cbrfir"
+ },
+ {
+  "from_path": "/courses/rasshirennye-funkczii-citrix-adc-12-x-mehanizmy-bezopasnosti-upravleniya-i-optimizaczii-cns-320",
+  "to_path": "/courses/cns-320"
+ },
+ {
+  "from_path": "/courses/razrabotka-prilozhenij-i-avtomatizacziya-rabochih-proczessov-s-ispolzovaniem-klyuchevyh-platform-cisco-developing-applications-and-automating-workflows-using-cisco-core-platforms-devasc",
+  "to_path": "/courses/devasc"
+ },
+ {
+  "from_path": "/courses/razrabotka-prilozhenij-s-ispolzovaniem-platform-i-api-cisco-developing-applications-using-cisco-core-platforms-and-apis-devcor",
+  "to_path": "/courses/devcor"
+ },
+ {
+  "from_path": "/courses/razvertyvanie-i-nastrojka-resheniya-cisco-identity-services-engine-implementing-and-configuring-cisco-identity-services-engine-sise",
+  "to_path": "/courses/sise"
+ },
+ {
+  "from_path": "/courses/realizacziya-segmentnoj-marshrutizaczii-v-cisco-ios-xr-implementing-segment-routing-on-cisco-ios-xr-segment-routing",
+  "to_path": "/courses/implementing-segment-routing-on-cisco-ios-xr"
+ },
+ {
+  "from_path": "/courses/realizacziya-segmentnoj-marshrutizaczii-v-cisco-ios-xr-implementing-segment-routing-on-cisco-ios-xr-segrte201",
+  "to_path": "/courses/segrte201"
+ },
+ {
+  "from_path": "/courses/uglublennoe-izuchenie-mehanizmov-administrirovaniya-citrix-virtual-apps-and-desktops-7-cws-315",
+  "to_path": "/courses/cws-315"
+ },
+ {
+  "from_path": "/courses/ustranenie-nepoladok-infrastruktury-cisco-aci-troubleshooting-cisco-application-centric-infrastructure-dcacit",
+  "to_path": "/courses/dcacit"
+ },
+ {
+  "from_path": "/courses/ustranenie-nepoladok-infrastruktury-czentra-obrabotki-dannyh-cisco-troubleshooting-cisco-data-center-infrastructure-dcit",
+  "to_path": "/courses/dcit"
+ },
+ {
+  "from_path": "/courses/ustranenie-nepoladok-v-setyah-s-pomoshhyu-cisco-thousandeyes-implementing-and-troubleshooting-networks-using-cisco-thousandeyes-enteit",
+  "to_path": "/courses/enteit"
+ },
+ {
+  "from_path": "/courses/vmware-aria-automation-ustanovka-nastrojka-upravlenie-install-configure-manage-v8-10",
+  "to_path": "/courses/vmware-aria-automation-install-configure-manage-v8-10"
+ },
+ {
+  "from_path": "/courses/vmware-cloud-director-seminar-po-rasshirennomu-administrirovaniyu-advanced-workshop-v10-2",
+  "to_path": "/courses/vmware-cloud-director-advanced-workshop-v10-2"
+ },
+ {
+  "from_path": "/courses/vmware-cloud-director-ustanovka-nastrojka-upravlenie-install-configure-manage-v10-4-vcdicm104",
+  "to_path": "/courses/vcdicm104"
+ },
+ {
+  "from_path": "/courses/vmware-dlya-konechnyh-polzovatelej-proektirovanie-vmware-end-user-computing-design-eucd",
+  "to_path": "/courses/eucd"
+ },
+ {
+  "from_path": "/courses/vmware-horizon-8-8-vnedrenie-i-upravlenie-deploy-and-manage-v8-8-hdm88",
+  "to_path": "/courses/hdm88"
+ },
+ {
+  "from_path": "/courses/vmware-horizon-8-bootcamp-virtualnye-rabochie-stoly-virtual-desktops-hvdb8",
+  "to_path": "/courses/hvdb8"
+ },
+ {
+  "from_path": "/courses/vmware-horizon-8-infrastruktura-administrirovaniya-poisk-i-ustranenie-neispravnostej-vmware-hiat8",
+  "to_path": "/courses/hiat8"
+ },
+ {
+  "from_path": "/courses/vmware-horizon-8-troubleshooting-bootcamp-htb8",
+  "to_path": "/courses/htb8"
+ },
+ {
+  "from_path": "/courses/vmware-nsx-proektirovanie-infrastruktury-design-v4-x",
+  "to_path": "/courses/vmware-nsx-design-v4-x"
+ },
+ {
+  "from_path": "/courses/vmware-nsx-upravlenie-i-ustranenie-nepoladok-troubleshooting-and-operations-v4-x",
+  "to_path": "/courses/vmware-nsx-troubleshooting-and-operations-v4-x"
+ },
+ {
+  "from_path": "/courses/vmware-nsx-ustanovka-nastrojka-upravlenie-install-configure-manage-v4-0-nsxticm40",
+  "to_path": "/courses/nsxticm40"
+ },
+ {
+  "from_path": "/courses/vmware-vrealize-operations-ustanovka-nastrojka-upravlenie-install-configure-manage-v8-6-vrodoc86",
+  "to_path": "/courses/vrodoc86"
+ },
+ {
+  "from_path": "/courses/vmware-vsan-7-ustranenie-nepoladok-troubleshooting-vsant7",
+  "to_path": "/courses/vsant8"
+ },
+ {
+  "from_path": "/courses/vmware-vsan-8-ustanovka-konfigurirovanie-upravlenie-install-configure-manage-vsanicm8",
+  "to_path": "/courses/vsanicm8"
+ },
+ {
+  "from_path": "/courses/vmware-vsphere-8-optimizacziya-masshtabirovanie-bezopasnost-operate-scale-and-secure-v8-vsoss8",
+  "to_path": "/courses/vsoss8"
+ },
+ {
+  "from_path": "/courses/vmware-vsphere-8-poisk-i-ustranenie-nepoladok-troubleshooting-v8-vtsw8",
+  "to_path": "/courses/vtsw8"
+ },
+ {
+  "from_path": "/courses/vmware-vsphere-8-proektirovanie-infrastruktury-design-v8-vsaaw8",
+  "to_path": "/courses/vsaaw8"
+ },
+ {
+  "from_path": "/courses/vmware-vsphere-8-uskorennyj-kurs-fast-track-v8-vsft8",
+  "to_path": "/courses/vsft8"
+ },
+ {
+  "from_path": "/courses/vmware-vsphere-8-ustanovka-konfigurirovanie-upravlenie-install-configure-manage-v8-vsicm8",
+  "to_path": "/courses/vsicm8"
+ },
+ {
+  "from_path": "/courses/vnedrenie-cisco-application-centric-infrastructure-implementing-cisco-application-centric-infrastructure-dcaci",
+  "to_path": "/courses/dcaci"
+ },
+ {
+  "from_path": "/courses/vnedrenie-cisco-application-centric-infrastructure-uglublennyj-kurs-implementing-cisco-application-centric-infrastructure-advanced-dcacia",
+  "to_path": "/courses/dcacia"
+ },
+ {
+  "from_path": "/courses/vnedrenie-cisco-contact-center-enterprise-implementing-cisco-contact-center-enterprise-ccei",
+  "to_path": "/courses/ccei"
+ },
+ {
+  "from_path": "/courses/vnedrenie-cisco-enterprise-sd-branch-implementing-cisco-enterprise-sd-branch-ensdbi",
+  "to_path": "/courses/ensdbi"
+ },
+ {
+  "from_path": "/courses/vnedrenie-cisco-hyperflex-implementing-cisco-hyperflex-dcihx",
+  "to_path": "/courses/dcihx"
+ },
+ {
+  "from_path": "/courses/vnedrenie-fabrik-i-kommutatorov-cisco-nx-os-v-czentrah-obrabotki-dannyh-implementing-cisco-nx-os-switches-and-fabrics-in-the-data-center-dcnx",
+  "to_path": "/courses/dcnx"
  },
  {
   "from_path": "/courses/vnedrenie-i-administrirovanie-setev",
   "to_path": "/courses/ccna"
  },
  {
-  "from_path": "/category/blog",
-  "to_path": "/news"
+  "from_path": "/courses/vnedrenie-i-ekspluatacziya-osnovnyh-tehnologij-czentrov-obrabotki-dannyh-cisco-implementing-and-operating-cisco-data-center-core-technologies-dccor",
+  "to_path": "/courses/dccor"
+ },
+ {
+  "from_path": "/courses/vnedrenie-i-ekspluatacziya-tehnologij-cisco-wireless-core-wlcor-implementing-and-operating-cisco-wireless-core-technologies-wlcor",
+  "to_path": "/courses/wlcor"
+ },
+ {
+  "from_path": "/courses/vnedrenie-i-ispolzovanie-osnovnyh-tehnologij-cisco-v-seti-operatora-svyazi-implementing-and-operating-cisco-service-provider-network-core-technologies-spcor",
+  "to_path": "/courses/spcor"
+ },
+ {
+  "from_path": "/courses/vnedrenie-i-upravlenie-citrix-adc-13-x-s-citrix-gateway-cns-227",
+  "to_path": "/courses/cns-227"
+ },
+ {
+  "from_path": "/courses/vnedrenie-i-upravlenie-resheniem-citrix-adc-13-x-s-traffic-management-cns-225",
+  "to_path": "/courses/cns-225"
+ },
+ {
+  "from_path": "/courses/vnedrenie-i-upravlenie-tehnologiyami-cisco-collaboration-core-implementing-and-operating-cisco-collaboration-core-technologies-clcor",
+  "to_path": "/courses/clcor"
+ },
+ {
+  "from_path": "/courses/vnedrenie-infrastruktury-iskusstvennogo-intellekta-cisco-dlya-czentrov-obrabotki-dannyh-dcai-implementing-cisco-data-center-ai-infrastructure-dcai",
+  "to_path": "/courses/dcai"
+ },
+ {
+  "from_path": "/courses/vnedrenie-kommutatorov-cisco-catalyst-9000-implementing-cisco-catalyst-9000-series-switches-enc9k",
+  "to_path": "/courses/enc9k"
+ },
+ {
+  "from_path": "/courses/vnedrenie-korporativnogo-chata-i-elektronnoj-pochty-cisco-contact-center-implementing-cisco-contact-center-enterprise-chat-and-email-ccece",
+  "to_path": "/courses/ccece"
+ },
+ {
+  "from_path": "/courses/vnedrenie-oblachnyh-i-pogranichnyh-reshenij-cisco-dlya-sovmestnoj-raboty-implementing-cisco-collaboration-cloud-and-edge-solutions-clcei",
+  "to_path": "/courses/clcei"
+ },
+ {
+  "from_path": "/courses/vnedrenie-osnovnyh-tehnologij-cisco-v-korporativnyh-setyah-implementing-cisco-enterprise-network-core-technologies-encor",
+  "to_path": "/courses/encor"
+ },
+ {
+  "from_path": "/courses/vnedrenie-prilozhenij-cisco-dlya-sovmestnoj-raboty-implementing-cisco-collaboration-applications-clica",
+  "to_path": "/courses/clica"
+ },
+ {
+  "from_path": "/courses/vnedrenie-rasshirennyh-servisov-mobilnosti-cisco-i-servisov-dlya-kontrolya-vyzovov-implementing-cisco-advanced-call-control-and-mobility-services-claccm",
+  "to_path": "/courses/claccm"
+ },
+ {
+  "from_path": "/courses/vnedrenie-reshenij-cisco-dlya-marshrutizaczii-prodvinutogo-urovnya-v-seti-operatora-svyazi-implementing-cisco-service-provider-advanced-routing-solutions-spri",
+  "to_path": "/courses/spri"
+ },
+ {
+  "from_path": "/courses/vnedrenie-reshenij-cisco-sd-wan-dlya-obespecheniya-bezopasnosti-i-oblachnyh-reshenij-implementing-cisco-sd-wan-security-and-cloud-solutions-sdwscs",
+  "to_path": "/courses/sdwscs"
+ },
+ {
+  "from_path": "/courses/vnedrenie-reshenij-cisco-sd-wan-implementing-cisco-sd-wan-solutions-ensdwi",
+  "to_path": "/courses/ensdwi"
+ },
+ {
+  "from_path": "/courses/vnedrenie-resheniya-cisco-secure-firewall-implementing-cisco-secure-firewall-cisco-secure-firewall",
+  "to_path": "/courses/implementing-cisco-secure-firewall"
+ },
+ {
+  "from_path": "/courses/vnedrenie-tehnologij-bezopasnosti-cisco-implementing-and-operating-cisco-security-core-technologies-scor",
+  "to_path": "/courses/scor"
+ },
+ {
+  "from_path": "/courses/vnedrenie-videokonferenczij-cisco-implementing-cisco-collaboration-conferencing-clcnf",
+  "to_path": "/courses/clcnf"
+ },
+ {
+  "from_path": "/courses/vvedenie-v-cisco-ios-xr-introduction-to-cisco-ios-xr-iosxr100",
+  "to_path": "/courses/iosxr100"
+ },
+ {
+  "from_path": "/courses/vvedenie-v-informaczionnuyu-bezopasnost",
+  "to_path": "/courses/cybersecurity-bootcamp-from-zero-to-hero"
+ },
+ {
+  "from_path": "/courses/vvedenie-v-osnovy-cisco-collaboration-understanding-cisco-collaboration-foundations-clfndu",
+  "to_path": "/courses/clfndu"
+ },
+ {
+  "from_path": "/courses/vvedenie-v-osnovy-cisco-contact-center-enterprise-understanding-cisco-contact-center-enterprise-foundations-ccef",
+  "to_path": "/courses/ccef"
+ },
+ {
+  "from_path": "/courses/vvedenie-v-rabotu-protokola-802-1x-dlya-speczialistov-po-bezopasnosti-introduction-to-802-1x-operations-for-cisco-security-professionals-802-1x",
+  "to_path": "/courses/802-1x"
+ },
+ {
+  "from_path": "/courses/vvedenie-v-reshenie-cisco-sd-wan-cisco-sd-wan-operation-and-deployment-sdwfnd",
+  "to_path": "/courses/sdwfnd"
+ },
+ {
+  "from_path": "/courses/vypolnenie-kiberoperaczij-s-ispolzovaniem-tehnologij-bezopasnosti-cisco-performing-cyberops-using-cisco-security-technologies-cbrcor",
+  "to_path": "/courses/cbrcor"
+ },
+ {
+  "from_path": "/en/about_us",
+  "to_path": "/en/about"
+ },
+ {
+  "from_path": "/en/avtorizirovannye-kursy-cisco-en",
+  "to_path": "/en/courses?v=cisco"
+ },
+ {
+  "from_path": "/en/citrix-authorized-courses",
+  "to_path": "/en/courses?v=citrix"
+ },
+ {
+  "from_path": "/en/contacts",
+  "to_path": "/en#contacts"
+ },
+ {
+  "from_path": "/en/courses/administering-advanced-cisco-contact-center-enterprise-cceaa-2",
+  "to_path": "/en/courses/cceaa"
+ },
+ {
+  "from_path": "/en/courses/administering-cisco-contact-center-enterprise-ccea-2",
+  "to_path": "/en/courses/ccea"
+ },
+ {
+  "from_path": "/en/courses/app-volumes-fast-track-vmware-horizon-8-hdmapft8-2",
+  "to_path": "/en/courses/hdmapft8"
+ },
+ {
+  "from_path": "/en/courses/automating-cisco-data-center-networking-solutions-dcnauto",
+  "to_path": "/en/courses/dcnauto"
+ },
+ {
+  "from_path": "/en/courses/cisco-8000-series-routers-essentials-sp8ke-2",
+  "to_path": "/en/courses/sp8ke"
+ },
+ {
+  "from_path": "/en/courses/cisco-aggregation-services-router-9000-series-essentials-asr9ke-2",
+  "to_path": "/en/courses/asr9ke"
+ },
+ {
+  "from_path": "/en/courses/cisco-catalyst-center-foundations-ccfnd",
+  "to_path": "/en/courses/ccfnd"
+ },
+ {
+  "from_path": "/en/courses/cisco-cybersecurity-operations-fundamentals-cbrops-2",
+  "to_path": "/en/courses/cbrops"
+ },
+ {
+  "from_path": "/en/courses/cisco-network-service-orchestrator-nso-essentials-for-programmers-and-network-architects-nso201-2",
+  "to_path": "/en/courses/nso201"
+ },
+ {
+  "from_path": "/en/courses/cisco-sd-wan-operation-and-deployment-sdwfnd-2",
+  "to_path": "/en/courses/sdwfnd"
+ },
+ {
+  "from_path": "/en/courses/citrix-adc-12-x-advanced-concepts-security-management-and-optimization-cns-320-2",
+  "to_path": "/en/courses/cns-320"
+ },
+ {
+  "from_path": "/en/courses/citrix-networking-assessment-design-and-advanced-configurationcns-420-2",
+  "to_path": "/en/courses/cns-420"
+ },
+ {
+  "from_path": "/en/courses/citrix-provisioning-7-administration-cws-316-2",
+  "to_path": "/en/courses/cws-316"
+ },
+ {
+  "from_path": "/en/courses/citrix-virtual-apps-and-desktops-7-administration-on-premises-and-in-citrix-cloud-cws-215-2",
+  "to_path": "/en/courses/cws-215"
+ },
+ {
+  "from_path": "/en/courses/citrix-virtual-apps-and-desktops-7-advanced-administration-cws-315-2",
+  "to_path": "/en/courses/cws-315"
+ },
+ {
+  "from_path": "/en/courses/citrix-virtual-apps-and-desktops-7-architect-design-solutions-cws-415-2",
+  "to_path": "/en/courses/cws-415"
+ },
+ {
+  "from_path": "/en/courses/conducting-forensic-analysis-and-incident-response-using-cisco-technologies-for-cybersecurity-cbrfir",
+  "to_path": "/en/courses/cbrfir"
+ },
+ {
+  "from_path": "/en/courses/conducting-threat-hunting-and-defending-using-cisco-technologies-for-cybersecurity-cbrthd",
+  "to_path": "/en/courses/cbrthd"
+ },
+ {
+  "from_path": "/en/courses/configuring-bgp-on-cisco-routers-bgp-2",
+  "to_path": "/en/courses/bgp"
+ },
+ {
+  "from_path": "/en/courses/configuring-cisco-mds-9000-series-switches-dcmds-2",
+  "to_path": "/en/courses/dcmds"
+ },
+ {
+  "from_path": "/en/courses/deploy-and-manage-citrix-adc-13-x-with-citrix-gateway-cns-227-2",
+  "to_path": "/en/courses/cns-227"
+ },
+ {
+  "from_path": "/en/courses/deploy-and-manage-citrix-adc-13-x-with-traffic-management-cns-225-2",
+  "to_path": "/en/courses/cns-225"
+ },
+ {
+  "from_path": "/en/courses/designing-and-implementing-cisco-enterprise-campus-connectivity-encc",
+  "to_path": "/en/courses/encc"
+ },
+ {
+  "from_path": "/en/courses/designing-and-implementing-cisco-service-provider-cloud-network-infrastructure-spcni",
+  "to_path": "/en/courses/spcni"
+ },
+ {
+  "from_path": "/en/courses/designing-and-implementing-enterprise-network-assurance-enna",
+  "to_path": "/en/courses/enna"
+ },
+ {
+  "from_path": "/en/courses/designing-cisco-application-centric-infrastructure-dcacid-2",
+  "to_path": "/en/courses/dcacid"
+ },
+ {
+  "from_path": "/en/courses/designing-cisco-data-center-infrastructure-dcid-2",
+  "to_path": "/en/courses/dcid"
+ },
+ {
+  "from_path": "/en/courses/designing-cisco-enterprise-networks-ensld-2",
+  "to_path": "/en/courses/ensld"
+ },
+ {
+  "from_path": "/en/courses/designing-cisco-enterprise-wireless-networks-enwlsd-2",
+  "to_path": "/en/courses/enwlsd"
+ },
+ {
+  "from_path": "/en/courses/developing-applications-and-automating-workflows-using-cisco-core-platforms-devasc-2",
+  "to_path": "/en/courses/devasc"
+ },
+ {
+  "from_path": "/en/courses/developing-applications-using-cisco-core-platforms-and-apis-devcor-2",
+  "to_path": "/en/courses/devcor"
+ },
+ {
+  "from_path": "/en/courses/fa-an-fortianalyzer-analyst-nse5",
+  "to_path": "/en/courses/fortianalyzer-analyst"
+ },
+ {
+  "from_path": "/en/courses/fg-faadm-fortianalyzer-administrator-nse6",
+  "to_path": "/en/courses/fortianalyzer-administrator"
+ },
+ {
+  "from_path": "/en/courses/fg-fweb-fortiweb-administrator-nse5",
+  "to_path": "/en/courses/fortiweb-administrator"
+ },
+ {
+  "from_path": "/en/courses/fg-m-fortimanager-administrator-nse5",
+  "to_path": "/en/courses/fortimanager-administrator"
+ },
+ {
+  "from_path": "/en/courses/fs-a-fortisandbox-administrator-nse6",
+  "to_path": "/en/courses/fortisandbox-administrator"
+ },
+ {
+  "from_path": "/en/courses/ft-enterprise-firewall-7-6-administrator",
+  "to_path": "/en/courses/enterprise-firewall-7-6-administrator"
+ },
+ {
+  "from_path": "/en/courses/ft-fml-fortimail-administrator-nse6",
+  "to_path": "/en/courses/fortimail-administrator"
+ },
+ {
+  "from_path": "/en/courses/ft-fortisase-enterprise-administrator",
+  "to_path": "/en/courses/fortisase-enterprise-administrator"
+ },
+ {
+  "from_path": "/en/courses/ft-fos-fortios-administrator-nse4",
+  "to_path": "/en/courses/fortios-administrator"
+ },
+ {
+  "from_path": "/en/courses/ft-fsoara-fortisoar-administrator-nse6",
+  "to_path": "/en/courses/fortisoar-administrator"
+ },
+ {
+  "from_path": "/en/courses/ft-siema-fortisiem-analyst-nse6",
+  "to_path": "/en/courses/fortisiem-analyst"
+ },
+ {
+  "from_path": "/en/courses/ieee-802-11-wlan-basics-bawlan-2",
+  "to_path": "/en/courses/bawlan"
+ },
+ {
+  "from_path": "/en/courses/ieee-802-11-wlan-design-dewlan-2",
+  "to_path": "/en/courses/dewlan"
+ },
+ {
+  "from_path": "/en/courses/ieee-802-11-wlan-security-sewlan-2",
+  "to_path": "/en/courses/sewlan"
+ },
+ {
+  "from_path": "/en/courses/ieee-802-11-wlan-troubleshooting-twlan-2",
+  "to_path": "/en/courses/twlan"
+ },
+ {
+  "from_path": "/en/courses/implementing-and-administering-cisco-networking-solutions-ccna",
+  "to_path": "/en/courses/ccna"
+ },
+ {
+  "from_path": "/en/courses/implementing-and-configuring-cisco-identity-services-engine-sise-2",
+  "to_path": "/en/courses/sise"
+ },
+ {
+  "from_path": "/en/courses/implementing-and-operating-cisco-collaboration-core-technologies-clcor-2",
+  "to_path": "/en/courses/clcor"
+ },
+ {
+  "from_path": "/en/courses/implementing-and-operating-cisco-data-center-core-technologies-dccor-2",
+  "to_path": "/en/courses/dccor"
+ },
+ {
+  "from_path": "/en/courses/implementing-and-operating-cisco-security-core-technologies-scor-2",
+  "to_path": "/en/courses/scor"
+ },
+ {
+  "from_path": "/en/courses/implementing-and-operating-cisco-service-provider-network-core-technologies-spcor-2",
+  "to_path": "/en/courses/spcor"
+ },
+ {
+  "from_path": "/en/courses/implementing-and-operating-cisco-wireless-core-technologies-wlcor",
+  "to_path": "/en/courses/wlcor"
+ },
+ {
+  "from_path": "/en/courses/implementing-and-troubleshooting-networks-using-cisco-thousandeyes-enteit-2",
+  "to_path": "/en/courses/enteit"
+ },
+ {
+  "from_path": "/en/courses/implementing-automation-for-cisco-enterprise-solutions-enaui-2",
+  "to_path": "/en/courses/enaui"
+ },
+ {
+  "from_path": "/en/courses/implementing-automation-for-cisco-security-solutions-saui-2",
+  "to_path": "/en/courses/saui"
+ },
+ {
+  "from_path": "/en/courses/implementing-automation-for-cisco-service-provider-solutions-spaui-2",
+  "to_path": "/en/courses/spaui"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-advanced-call-control-and-mobility-services-claccm-2",
+  "to_path": "/en/courses/claccm"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-application-centric-infrastructure-advanced-dcacia-2",
+  "to_path": "/en/courses/dcacia"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-application-centric-infrastructure-dcaci-2",
+  "to_path": "/en/courses/dcaci"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-catalyst-9000-series-switches-enc9k-2",
+  "to_path": "/en/courses/enc9k"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-collaboration-applications-clica-2",
+  "to_path": "/en/courses/clica"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-collaboration-cloud-and-edge-solutions-clcei-2",
+  "to_path": "/en/courses/clcei"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-collaboration-conferencing-clcnf-2",
+  "to_path": "/en/courses/clcnf"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-contact-center-enterprise-ccei-2",
+  "to_path": "/en/courses/ccei"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-contact-center-enterprise-chat-and-email-ccece-2",
+  "to_path": "/en/courses/ccece"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-data-center-ai-infrastructure-dcai",
+  "to_path": "/en/courses/dcai"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-enterprise-network-core-technologies-encor-2",
+  "to_path": "/en/courses/encor"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-enterprise-sd-branch-ensdbi-2",
+  "to_path": "/en/courses/ensdbi"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-enterprise-wireless-networks-enwlsi-2",
+  "to_path": "/en/courses/enwlsi"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-hyperflex-dcihx-2",
+  "to_path": "/en/courses/dcihx"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-mpls-mpls-2",
+  "to_path": "/en/courses/mpls"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-multicast-mcast-2",
+  "to_path": "/en/courses/mcast"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-nx-os-switches-and-fabrics-in-the-data-center-dcnx-2",
+  "to_path": "/en/courses/dcnx"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-sd-wan-security-and-cloud-solutions-sdwscs-2",
+  "to_path": "/en/courses/sdwscs"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-sd-wan-solutions-ensdwi-2",
+  "to_path": "/en/courses/ensdwi"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-secure-firewall-cisco-secure-firewall-2",
+  "to_path": "/en/courses/implementing-cisco-secure-firewall"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-service-provider-advanced-routing-solutions-spri-2",
+  "to_path": "/en/courses/spri"
+ },
+ {
+  "from_path": "/en/courses/implementing-cisco-service-provider-vpn-services-spvi-2",
+  "to_path": "/en/courses/spvi"
+ },
+ {
+  "from_path": "/en/courses/implementing-secure-solutions-with-virtual-private-networks-svpn-2",
+  "to_path": "/en/courses/svpn"
+ },
+ {
+  "from_path": "/en/courses/implementing-segment-routing-on-cisco-ios-xr-segment-routing-2",
+  "to_path": "/en/courses/implementing-segment-routing-on-cisco-ios-xr"
+ },
+ {
+  "from_path": "/en/courses/implementing-segment-routing-on-cisco-ios-xr-segrte201-2",
+  "to_path": "/en/courses/segrte201"
+ },
+ {
+  "from_path": "/en/courses/introducing-automation-for-cisco-solutions-csau-2",
+  "to_path": "/en/courses/csau"
+ },
+ {
+  "from_path": "/en/courses/introducing-cisco-unified-computing-system-dciucs-2",
+  "to_path": "/en/courses/dciucs"
+ },
+ {
+  "from_path": "/en/courses/introduction-to-802-1x-operations-for-cisco-security-professionals-802-1x-2",
+  "to_path": "/en/courses/802-1x"
+ },
+ {
+  "from_path": "/en/courses/introduction-to-cisco-ios-xr-iosxr100-2",
+  "to_path": "/en/courses/iosxr100"
+ },
+ {
+  "from_path": "/en/courses/ipv6-fundamentals-design-and-deployment-ip6fd-2",
+  "to_path": "/en/courses/ip6fd"
+ },
+ {
+  "from_path": "/en/courses/itil-foundation-itilf-2",
+  "to_path": "/en/courses/itilf"
+ },
+ {
+  "from_path": "/en/courses/networking-bootcamp-from-zero-to-hero-junior-engineer-2",
+  "to_path": "/en/courses/networking-bootcamp-from-zero-to-hero-junior-engineer"
+ },
+ {
+  "from_path": "/en/courses/ontap-cluster-administration-ontap9adm-2",
+  "to_path": "/en/courses/ontap9adm"
+ },
+ {
+  "from_path": "/en/courses/ontap-data-protection-administration-dataprot9-2",
+  "to_path": "/en/courses/dataprot9"
+ },
+ {
+  "from_path": "/en/courses/ontap-nfs-administration-nfsad-2",
+  "to_path": "/en/courses/nfsad"
+ },
+ {
+  "from_path": "/en/courses/ontap-performance-analysis-perfcdot-2",
+  "to_path": "/en/courses/perfcdot"
+ },
+ {
+  "from_path": "/en/courses/ontap-san-implementation-sanimp-2",
+  "to_path": "/en/courses/sanimp"
+ },
+ {
+  "from_path": "/en/courses/ontap-smb-administration-cifsad-2",
+  "to_path": "/en/courses/cifsad"
+ },
+ {
+  "from_path": "/en/courses/performing-cyberops-using-cisco-security-technologies-cbrcor-2",
+  "to_path": "/en/courses/cbrcor"
+ },
+ {
+  "from_path": "/en/courses/preparing-for-the-cissp-exam-cissp-exam-preparation-2",
+  "to_path": "/en/courses/preparing-for-the-cissp-exam-cissp-exam-preparation"
+ },
+ {
+  "from_path": "/en/courses/reporting-cisco-contact-center-enterprise-ccer-2",
+  "to_path": "/en/courses/ccer"
+ },
+ {
+  "from_path": "/en/courses/securing-email-with-cisco-email-security-appliance-sesa-2",
+  "to_path": "/en/courses?v=cisco"
+ },
+ {
+  "from_path": "/en/courses/securing-the-web-with-cisco-web-security-appliance-swsa-2",
+  "to_path": "/en/courses?v=cisco"
+ },
+ {
+  "from_path": "/en/courses/service-provider-5g-technologies-foundations-spmbl100-2",
+  "to_path": "/en/courses/spmbl100"
+ },
+ {
+  "from_path": "/en/courses/the-implementing-cisco-enterprise-advanced-routing-and-services-enarsi-2",
+  "to_path": "/en/courses/enarsi"
+ },
+ {
+  "from_path": "/en/courses/transforming-to-a-cisco-intent-based-network-ibntrn-2",
+  "to_path": "/en/courses/ibntrn"
+ },
+ {
+  "from_path": "/en/courses/troubleshooting-cisco-application-centric-infrastructure-dcacit-2",
+  "to_path": "/en/courses/dcacit"
+ },
+ {
+  "from_path": "/en/courses/troubleshooting-cisco-contact-center-enterprise-ccet-2",
+  "to_path": "/en/courses/ccet"
+ },
+ {
+  "from_path": "/en/courses/troubleshooting-cisco-data-center-infrastructure-dcit-2",
+  "to_path": "/en/courses/dcit"
+ },
+ {
+  "from_path": "/en/courses/understanding-cisco-collaboration-foundations-clfndu-2",
+  "to_path": "/en/courses/clfndu"
+ },
+ {
+  "from_path": "/en/courses/understanding-cisco-contact-center-enterprise-foundations-ccef-2",
+  "to_path": "/en/courses/ccef"
+ },
+ {
+  "from_path": "/en/courses/understanding-cisco-data-center-foundations-dcfndu-2",
+  "to_path": "/en/courses/dcfndu"
+ },
+ {
+  "from_path": "/en/courses/understanding-cisco-service-provider-network-foundations-spfndu-2",
+  "to_path": "/en/courses/spfndu"
+ },
+ {
+  "from_path": "/en/courses/understanding-cisco-wireless-foundations-wlfndu-2",
+  "to_path": "/en/courses/wlfndu"
+ },
+ {
+  "from_path": "/en/courses/vmware-aria-automation-install-configure-manage-v8-10-2",
+  "to_path": "/en/courses/vmware-aria-automation-install-configure-manage-v8-10"
+ },
+ {
+  "from_path": "/en/courses/vmware-cloud-director-advanced-workshop-v10-2-2",
+  "to_path": "/en/courses/vmware-cloud-director-advanced-workshop-v10-2"
+ },
+ {
+  "from_path": "/en/courses/vmware-cloud-director-install-configure-manage-v10-4-vcdicm104-2",
+  "to_path": "/en/courses/vcdicm104"
+ },
+ {
+  "from_path": "/en/courses/vmware-end-user-computing-design-eucd-2",
+  "to_path": "/en/courses/eucd"
+ },
+ {
+  "from_path": "/en/courses/vmware-horizon-7-workshop-vhdw-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-horizon-8-8-deploy-and-manage-v8-8-hdm88-2",
+  "to_path": "/en/courses/hdm88"
+ },
+ {
+  "from_path": "/en/courses/vmware-horizon-8-bootcamp-virtual-desktops-hvdb8-2",
+  "to_path": "/en/courses/hvdb8"
+ },
+ {
+  "from_path": "/en/courses/vmware-horizon-8-infrastructure-administration-and-troubleshooting-vmware-hiat8-2",
+  "to_path": "/en/courses/hiat8"
+ },
+ {
+  "from_path": "/en/courses/vmware-horizon-8-troubleshooting-bootcamp-htb8",
+  "to_path": "/en/courses/htb8"
+ },
+ {
+  "from_path": "/en/courses/vmware-nsx-install-configure-manage-v4-0-nsxticm40-2",
+  "to_path": "/en/courses/nsxticm40"
+ },
+ {
+  "from_path": "/en/courses/vmware-nsx-t-data-center-design-v3-2-nsxtd32-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-nsx-t-data-center-install-configure-manage-v3-2-nsxticm32-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-nsx-t-data-center-troubleshooting-and-operations-v3-2-nsxtot32-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-nsx-troubleshooting-and-operations-v4-x-2",
+  "to_path": "/en/courses/vmware-nsx-troubleshooting-and-operations-v4-x"
+ },
+ {
+  "from_path": "/en/courses/vmware-site-recovery-manager-install-configure-manage-v8-6-vsrm",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-vrealize-operations-install-configure-manage-v8-6-vrodoc86-2",
+  "to_path": "/en/courses/vrodoc86"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsan-7-fast-track-vsanft7-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsan-7-troubleshooting-vsant7-2",
+  "to_path": "/en/courses/vsant8"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsan-8-install-configure-manage-vsanicm8-2",
+  "to_path": "/en/courses/vsanicm8"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-7-design-v7-vsdw7-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-7-fast-track-v7-vsft7-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-7-install-configure-manage-v7-vsicm7-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-7-optimize-and-scale-plus-troubleshooting-fast-track-v7-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-7-optimize-and-scale-v7-vsos7-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-7-troubleshooting-v7-vtsw7-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-8-design-v8-vsaaw8-2",
+  "to_path": "/en/courses/vsaaw8"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-8-fast-track-v8-vsft8-2",
+  "to_path": "/en/courses/vsft8"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-8-install-configure-manage-v8-vsicm8-2",
+  "to_path": "/en/courses/vsicm8"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-8-operate-scale-and-secure-v8-vsoss8-2",
+  "to_path": "/en/courses/vsoss8"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-8-troubleshooting-v8-vtsw8-2",
+  "to_path": "/en/courses/vtsw8"
+ },
+ {
+  "from_path": "/en/courses/vmware-vsphere-workshop-vsaaw7-2",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/en/fortinet-authorized-courses",
+  "to_path": "/en/courses?v=fortinet"
+ },
+ {
+  "from_path": "/en/gtc-courses-en",
+  "to_path": "/en/courses?v=gtc"
+ },
+ {
+  "from_path": "/en/huawei-courses",
+  "to_path": "/en/courses?v=huawei"
+ },
+ {
+  "from_path": "/en/netapp-authorized-courses",
+  "to_path": "/en/courses?v=netapp"
+ },
+ {
+  "from_path": "/en/our-courses",
+  "to_path": "/en/courses"
+ },
+ {
+  "from_path": "/en/vmware-authorized-courses",
+  "to_path": "/en/courses?v=vmware"
+ },
+ {
+  "from_path": "/glcource",
+  "to_path": "/courses?v=gtc"
+ },
+ {
+  "from_path": "/kontakty",
+  "to_path": "/#contacts"
+ },
+ {
+  "from_path": "/kontakty-2",
+  "to_path": "/#contacts"
+ },
+ {
+  "from_path": "/kursy",
+  "to_path": "/courses"
+ },
+ {
+  "from_path": "/kursy-huawei",
+  "to_path": "/courses?v=huawei"
+ },
+ {
+  "from_path": "/o-nas",
+  "to_path": "/about"
+ },
+ {
+  "from_path": "/vmware",
+  "to_path": "/courses?v=vmware"
  }
 ]

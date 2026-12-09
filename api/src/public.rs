@@ -94,6 +94,7 @@ pub async fn course(State(st): State<AppState>, Path(slug): Path<String>, Query(
         select jsonb_build_object(
           'slug', c.slug, 'code', c.code, 'short_name', c.short_name,
           'title', c.title, 'subtitle', c.subtitle, 'description', c.description,
+          'goals', c.goals, 'outcomes', c.outcomes,
           'audience', c.audience, 'prerequisites', c.prerequisites, 'program', c.program,
           'exam', c.exam, 'level', c.level, 'days', c.days, 'hours', c.hours,
           'price', c.price, 'currency', c.currency, 'cover', c.cover, 'seo', c.seo, 'updated_at', c.updated_at,

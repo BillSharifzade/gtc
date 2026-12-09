@@ -1,7 +1,7 @@
 // The home page, block by block. Order and visibility come from the design settings,
 // texts and photos from the admin panel; see app/[locale]/page.tsx.
 import Link from 'next/link';
-import { Board, codeOf } from './Board';
+import { Board } from './Board';
 import { Icon, VendorLogo } from './Icon';
 import { NewsCard, NewsColumn } from './News';
 import { Threads } from './Threads';
@@ -31,7 +31,7 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).map(w => w[
 export function Hero({ data }: P) {
   const { site, d, locale, today, sessions, news } = data, D = site.settings.design, t = site.settings.texts;
   const next = sessions[0], latest = news.slice(0, 3);
-  const board = <Board sessions={sessions.slice(0, D.boardRows)} offices={site.offices} d={d} locale={locale} today={today} total={data.scheduleTotal} flip />;
+  const board = <Board sessions={sessions.slice(0, D.boardRows)} offices={site.offices} vendors={site.vendors} d={d} locale={locale} today={today} total={data.scheduleTotal} flip />;
   const city = next ? site.offices.find(o => o.id === next.office_id)?.city ?? d.board.online : '';
   return (
     <section className="hero" id="top">
@@ -103,7 +103,7 @@ function Directions({ data }: P) {
                   <span className="label">{count(locale, list.length, d.plural.course)}</span>
                 </span>
                 <p>{v.description}</p>
-                <span className="dir__codes">{list.filter(c => c.show_home).slice(0, 5).map(c => <code key={c.slug}>{c.code || c.short_name.split(' ').pop() || codeOf(c)}</code>)}</span>
+                <span className="dir__codes">{list.filter(c => c.show_home && (c.code || c.short_name)).sort((a, b) => Number(!a.next) - Number(!b.next)).slice(0, 5).map(c => <code key={c.slug}>{c.code || c.short_name.split(' ').pop()}</code>)}</span>
                 <span className="dir__foot">
                   <span>{next ? fmt(d.home.nextStart, { date: longDate(locale, next.starts_on) }) : d.home.onRequest}</span>
                   <Icon name="arrow-up-right" />
@@ -111,7 +111,8 @@ function Directions({ data }: P) {
               </Link>
             );
           })}
-          <div className="dir dir--ask" style={css({ '--d': site.vendors.length })}>
+          {/* The last card fills what is left of its row, whatever the number of vendors */}
+          <div className="dir dir--ask" style={css({ '--d': site.vendors.length, '--span3': 3 - (site.vendors.length % 3), '--span2': 2 - (site.vendors.length % 2) })}>
             <span className="dir__name">{d.home.askTitle}</span>
             <p>{d.home.askText}</p>
             <button type="button" className="btn btn-lg" data-apply={applyAttr({ mode: 'pick' })}>{d.hero.pick} <Icon name="arrow-right" /></button>

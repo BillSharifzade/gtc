@@ -92,7 +92,7 @@ export type CourseCard = {
 export type Seo = { title?: string; description?: string; index?: boolean; og?: string };
 export type Course = {
   slug: string; code: string; short_name: string; title: string; subtitle: string; description: string;
-  audience: string[]; prerequisites: string; program: { title: string; topics: string[] }[];
+  goals: string[]; outcomes: string[]; audience: string[]; prerequisites: string; program: { title: string; topics: string[] }[];
   exam: string; level: Level; days: number; hours: number; price: number | null; currency: string;
   cover: string; seo: Seo; updated_at: string;
   vendor: { id: string; name: string; kind: Vendor['kind'] };

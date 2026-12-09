@@ -114,7 +114,7 @@ type Errors = { title?: string; slug?: string };
 
 const toDraft = (c: Course): Draft => ({
   slug: c.slug, code: c.code, short_name: c.short_name, vendor_id: c.vendor_id, category_id: c.category_id, direction_id: c.direction_id,
-  title: c.title, subtitle: c.subtitle, description: c.description, audience: c.audience, prerequisites: c.prerequisites,
+  title: c.title, subtitle: c.subtitle, description: c.description, goals: c.goals ?? { ru: [] }, outcomes: c.outcomes ?? { ru: [] }, audience: c.audience, prerequisites: c.prerequisites,
   program: (c.program ?? []).map((m, key) => ({ ...m, key })),
   exam: c.exam, level: c.level, days: c.days, hours: c.hours, price: c.price, currency: c.currency, cover: c.cover,
   published: c.published, show_catalog: c.show_catalog, show_home: c.show_home, show_schedule: c.show_schedule, seo: c.seo ?? {},
@@ -122,7 +122,7 @@ const toDraft = (c: Course): Draft => ({
 const blank = (vendors: Vendor[], directions: Direction[]): Draft => ({
   slug: '', code: '', short_name: '',
   vendor_id: (vendors.find(v => v.kind === 'own') ?? vendors[0])?.id ?? '', category_id: null, direction_id: (directions.find(x => x.id === 'security') ?? directions[0])?.id ?? null,
-  title: { ru: '' }, subtitle: { ru: '' }, description: { ru: '' }, audience: { ru: [] }, prerequisites: { ru: '' },
+  title: { ru: '' }, subtitle: { ru: '' }, description: { ru: '' }, goals: { ru: [] }, outcomes: { ru: [] }, audience: { ru: [] }, prerequisites: { ru: '' },
   program: [{ key: 0, title: { ru: '' }, topics: { ru: [] } }],
   exam: '', level: 'entry', days: 5, hours: 40, price: null, currency: 'USD', cover: '',
   published: true, show_catalog: true, show_home: true, show_schedule: true, seo: {},
@@ -138,14 +138,15 @@ const clamp = (n: number | null, lo: number, hi: number) => Math.min(hi, Math.ma
 function toBody(d: Draft, slug: string) {
   const { title: st, description: sd, ...seoRest } = d.seo, seoTitle = text(st), seoDesc = text(sd);
   const seo: Seo = { ...seoRest, ...(seoTitle.ru || seoTitle.en ? { title: seoTitle } : {}), ...(seoDesc.ru || seoDesc.en ? { description: seoDesc } : {}) };
-  // Modules left empty are dropped; a module with topics but no name is called «Модуль», as in the concept
+  // Modules left empty are dropped; a module with Russian topics but no name is called «Модуль», as in the concept
   const program: Module[] = d.program
     .map(m => ({ title: text(m.title), topics: lines(m.topics) }))
     .filter(m => m.title.ru || m.title.en || m.topics.ru.length || m.topics.en?.length)
-    .map(m => (m.title.ru ? m : { ...m, title: { ...m.title, ru: 'Модуль' } }));
+    // an item written only in English stays English-only: the Russian programme may be shorter
+    .map(m => (m.title.ru || !m.topics.ru.length ? m : { ...m, title: { ...m.title, ru: 'Модуль' } }));
   return {
     slug, code: d.code.trim(), short_name: d.short_name.trim(), vendor_id: d.vendor_id, category_id: d.category_id, direction_id: d.direction_id,
-    title: text(d.title), subtitle: text(d.subtitle), description: text(d.description), audience: lines(d.audience), prerequisites: text(d.prerequisites),
+    title: text(d.title), subtitle: text(d.subtitle), description: text(d.description), goals: lines(d.goals), outcomes: lines(d.outcomes), audience: lines(d.audience), prerequisites: text(d.prerequisites),
     program, exam: d.exam.trim(), level: d.level, days: clamp(d.days, 1, 60), hours: clamp(d.hours, 1, 600),
     price: d.price && d.price > 0 ? Math.round(d.price) : null, currency: d.currency, cover: d.cover,
     published: d.published, show_catalog: d.show_catalog, show_home: d.show_home, show_schedule: d.show_schedule, seo,
@@ -164,8 +165,10 @@ const shown = (v: Loc | undefined, lang: Lang): string => ((lang === 'en' ? v?.e
 /** What search engines get when the SEO fields are empty — the same rule as the course page on the site. */
 function seoFallback(d: Draft): { title: Loc; description: Loc } {
   const one = (l: Lang) => {
-    const name = shown(d.subtitle, l) || shown(d.title, l);
-    return { title: name ? clip(`${d.code.trim() ? `${d.code.trim()}: ` : ''}${name} — GTC`, 70) : '', description: clip(shown(d.description, l) || shown(d.subtitle, l), 160) };
+    // As on the site: the Russian name is not borrowed by the English page, and without a description the first goals stand in
+    const own = ((l === 'ru' ? d.subtitle.ru : d.subtitle.en) ?? '').trim(), name = own || shown(d.title, l);
+    const goals = ((l === 'en' && d.goals.en?.length ? d.goals.en : d.goals.ru) ?? []).map(x => x.trim()).filter(Boolean).slice(0, 2).map(x => x.replace(/[.;]+$/, '')).join('. ');
+    return { title: name ? clip(`${d.code.trim() ? `${d.code.trim()}: ` : ''}${name} — GTC`, 70) : '', description: clip(shown(d.description, l) || goals || own, 160) };
   };
   const r = one('ru'), e = one('en');
   return { title: { ru: r.title, en: e.title }, description: { ru: r.description, en: e.description } };
@@ -442,9 +445,11 @@ function CourseForm({ row, all, vendors, categories, directions, next, dates, on
           </section>
           <section className="acard fcard">
             <h2>Описание</h2>
-            <LocField area label="О курсе" value={d.description} onChange={description => set({ description })} />
+            <LocField area label="О курсе" value={d.description} onChange={description => set({ description })} hint="Один-два предложения под названием курса. Можно оставить пустым." />
+            <LocListField label="Этот курс поможет" rows={3} value={d.goals} onChange={goals => set({ goals })} hint="Каждый пункт — с новой строки." />
+            <LocListField label="Вы научитесь" rows={5} value={d.outcomes} onChange={outcomes => set({ outcomes })} hint="Каждый пункт — с новой строки. На странице курса идёт после программы." />
             <LocListField label="Кому подойдёт" rows={3} value={d.audience} onChange={audience => set({ audience })} hint="Каждый пункт — с новой строки." />
-            <LocField area rows={2} label="Что нужно знать заранее" value={d.prerequisites} onChange={prerequisites => set({ prerequisites })} />
+            <LocField area rows={2} label="Что нужно знать заранее" value={d.prerequisites} onChange={prerequisites => set({ prerequisites })} hint="Несколько требований — каждое с новой строки." />
             <TextField label="Экзамен или документ" value={d.exam} onChange={exam => set({ exam })} placeholder="Например, 200-301 CCNA. Пусто — «Сертификат GTC»" maxLength={120} />
           </section>
           <section className="acard fcard">

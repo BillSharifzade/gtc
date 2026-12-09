@@ -74,6 +74,23 @@ docker compose -f compose.prod.yaml run --rm api gtc-api user add owner@example.
   Accounts, sign-in sessions, applications, content and uploaded photos all come back.
 - Logs: `docker compose -f compose.prod.yaml logs -f api web caddy`.
 
+## Content from the old site
+
+The starting content in `api/seed/` (vendors, categories, courses, upcoming dates, redirects from old addresses) is built from the old WordPress site, greentraincenter.com:
+
+```bash
+OLD_SITE_INSECURE=1 python3 tools/old-site-import/fetch.py   # saves the old site's course data into .tmp/old-site/ (about an hour; resumable)
+python3 tools/old-site-import/build_seed.py --check          # shows what would be written and what looks odd
+python3 tools/old-site-import/build_seed.py                  # writes api/seed/*.json
+cd api && cargo run -- seed --reset                          # loads it (keeps applications and accounts)
+```
+
+- `OLD_SITE_INSECURE=1` skips the certificate check: the old site's certificate expired on 2026-12-08. Drop it once the certificate is renewed.
+- Taken from the old site as is: names in both languages, codes, duration, price, dates, «Этот курс поможет», the programme, «Вы научитесь», prerequisites, vendor and category. English courses whose Russian version is unpublished there are imported hidden.
+- Not on the old site and set by rule in `build_seed.py`: the level, the subject area, and the exam number (only where the text names it). Course pictures: the old site shows one shared classroom photo for every course, so courses keep the drawn cover.
+- Every old course and category address, in both languages, becomes a redirect to its new page.
+- Run it again before launch if courses were edited on the old site meanwhile. `seed --reset` replaces all content edited in the admin panel (it keeps only applications and accounts), so on a live server import first and edit after.
+
 ## How it fits together
 
 ```

@@ -21,6 +21,9 @@ export function whereOf(d: Pick<Dict, 'board'>, offices: Office[], s: { office_i
   if (!office) return [d.board.online, d.board.onlineHint];
   return [office.city, s.mode === 'hybrid' ? d.board.hybrid : s.mode === 'online' ? d.board.onlineMode : d.board.offline];
 }
+/** What stands in a course code's place when the course has none: its vendor's name, or GTC for the centre's own courses. */
+export const codeLabel = (code: string, vendor?: { name: string; kind: string }): string => code || (vendor && vendor.kind !== 'own' ? vendor.name : 'GTC');
+
 export const cityOf = (d: Pick<Dict, 'board'>, offices: Office[], officeId: string | null): string => offices.find(o => o.id === officeId)?.city ?? d.board.online;
 
 /** ["few", "Осталось 4 места"] */

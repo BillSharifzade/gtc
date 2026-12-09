@@ -39,9 +39,44 @@ pub fn localize(v: &mut Value, lang: &str) {
             localize(&mut chosen, lang);
             *v = chosen;
         }
-        Value::Object(map) => map.values_mut().for_each(|x| localize(x, lang)),
+        Value::Object(map) => map.iter_mut().for_each(|(key, x)| {
+            // A course's subtitle is its name in the reader's language (on the Russian site, the Russian name of an
+            // English-titled course). Shown in another language it would be a stray line of Russian, so it has no fallback.
+            let untranslated =
+                key == "subtitle" && lang != DEFAULT && x.as_object().is_some_and(|m| is_localized(m) && m.get(lang).is_none_or(is_blank));
+            if untranslated {
+                *x = Value::String(String::new());
+                return;
+            }
+            if key == "program"
+                && let Value::Array(items) = x
+            {
+                program_for(items, lang);
+            }
+            localize(x, lang)
+        }),
         Value::Array(items) => items.iter_mut().for_each(|x| localize(x, lang)),
         _ => {}
+    }
+}
+
+/// A course programme may be longer in one language than in the other: the two were written separately.
+/// So an item belongs to a language when it has a title in it, and its topics are that language's own.
+/// A programme with no translation at all is shown in the default language.
+fn program_for(items: &mut Vec<Value>, lang: &str) {
+    let has = |m: &Value, l: &str| m.get("title").and_then(|t| t.get(l)).is_some_and(|x| !is_blank(x));
+    let own = if items.iter().any(|m| has(m, lang)) { lang } else { DEFAULT };
+    if !items.iter().any(|m| has(m, own)) {
+        return;
+    }
+    items.retain(|m| has(m, own));
+    if own == DEFAULT {
+        return;
+    }
+    for m in items.iter_mut() {
+        let Some(topics) = m.get("topics").and_then(Value::as_object).filter(|t| is_localized(t)) else { continue };
+        let picked = topics.get(own).cloned().unwrap_or_else(|| Value::Array(vec![]));
+        m["topics"] = picked;
     }
 }
 
@@ -64,6 +99,35 @@ mod tests {
             v,
             json!({ "title": "Course", "sub": "Только по-русски", "topics": ["а", "б"], "program": [{ "title": "Module", "n": 1 }], "plain": { "id": 7 } })
         );
+    }
+
+    #[test]
+    fn a_subtitle_is_not_borrowed_from_russian() {
+        let mut v = json!([{ "title": { "ru": "CCNA" }, "subtitle": { "ru": "Сетевые решения Cisco" } }, { "subtitle": { "ru": "Основы", "en": "Basics" } }]);
+        let mut ru = v.clone();
+        localize(&mut v, "en");
+        assert_eq!(v, json!([{ "title": "CCNA", "subtitle": "" }, { "subtitle": "Basics" }]));
+        localize(&mut ru, "ru");
+        assert_eq!(ru[0]["subtitle"], "Сетевые решения Cisco");
+    }
+
+    #[test]
+    fn each_language_has_its_own_programme() {
+        let course = json!({ "program": [
+            { "title": { "ru": "Сети", "en": "Networks" }, "topics": { "ru": ["IP", "TCP"], "en": [] } },
+            { "title": { "ru": "Безопасность" }, "topics": { "ru": ["ACL"] } },
+            { "title": { "ru": "", "en": "Automation" }, "topics": { "ru": [], "en": ["APIs"] } }
+        ]});
+        let (mut ru, mut en) = (course.clone(), course);
+        localize(&mut ru, "ru");
+        assert_eq!(ru["program"], json!([{ "title": "Сети", "topics": ["IP", "TCP"] }, { "title": "Безопасность", "topics": ["ACL"] }]));
+        localize(&mut en, "en");
+        assert_eq!(en["program"], json!([{ "title": "Networks", "topics": [] }, { "title": "Automation", "topics": ["APIs"] }]));
+
+        // not translated at all: the Russian programme is shown as it is
+        let mut plain = json!({ "program": [{ "title": { "ru": "Сети" }, "topics": { "ru": ["IP"] } }] });
+        localize(&mut plain, "en");
+        assert_eq!(plain["program"], json!([{ "title": "Сети", "topics": ["IP"] }]));
     }
 
     #[test]

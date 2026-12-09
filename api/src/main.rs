@@ -73,9 +73,27 @@ async fn main() -> Result<()> {
     match command {
         "serve" => serve(db, cfg).await,
         "migrate" => Ok(()),
-        "seed" => seed::run(&db, &cfg, args.iter().any(|a| a == "--reset")).await,
+        "seed" => {
+            seed::run(&db, &cfg, args.iter().any(|a| a == "--reset")).await?;
+            refresh_site_cache(&cfg).await;
+            Ok(())
+        }
         "user" => user_command(&db, &args[1..]).await,
         other => bail!("unknown command `{other}` (expected: serve, migrate, seed, user)"),
+    }
+}
+
+/// After seeding, a running site would go on showing what it had cached: tell it to forget everything.
+/// Nothing is wrong if the site is not running yet.
+async fn refresh_site_cache(cfg: &Config) {
+    let Some(secret) = cfg.revalidate_secret.as_deref() else { return };
+    let Ok(http) = reqwest::Client::builder().timeout(Duration::from_secs(5)).build() else { return };
+    let url = format!("{}/hooks/revalidate", cfg.web_url);
+    let tags = serde_json::json!({ "tags": ["site", "courses", "news", "pages", "redirects"] });
+    match http.post(&url).header("x-revalidate-secret", secret).json(&tags).send().await {
+        Ok(r) if r.status().is_success() => tracing::info!("the site's cache is refreshed"),
+        Ok(r) => tracing::warn!(status = %r.status(), "the site refused to refresh its cache"),
+        Err(_) => tracing::info!("the site is not running: nothing to refresh"),
     }
 }
 

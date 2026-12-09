@@ -2,163 +2,307 @@
  {
   "id": "cisco-networking",
   "vendor_id": "cisco",
-  "position": 0,
   "name": {
    "ru": "Cisco Networking",
    "en": "Cisco Networking"
-  }
+  },
+  "position": 0
  },
  {
   "id": "cisco-security",
   "vendor_id": "cisco",
-  "position": 1,
   "name": {
    "ru": "Cisco Security",
    "en": "Cisco Security"
-  }
+  },
+  "position": 1
  },
  {
   "id": "cisco-data-center",
   "vendor_id": "cisco",
-  "position": 2,
   "name": {
    "ru": "Cisco Data Center",
    "en": "Cisco Data Center"
-  }
+  },
+  "position": 2
  },
  {
   "id": "cisco-collaboration",
   "vendor_id": "cisco",
-  "position": 3,
   "name": {
    "ru": "Cisco Collaboration",
    "en": "Cisco Collaboration"
-  }
+  },
+  "position": 3
  },
  {
-  "id": "vmware-vsphere",
-  "vendor_id": "vmware",
-  "position": 0,
+  "id": "cisco-automation",
+  "vendor_id": "cisco",
   "name": {
-   "ru": "vSphere",
-   "en": "vSphere"
-  }
+   "ru": "Cisco Automation",
+   "en": "Cisco Automation"
+  },
+  "position": 4
+ },
+ {
+  "id": "vmware-horizon-8",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware Horizon 8",
+   "en": "VMware Horizon 8"
+  },
+  "position": 0
+ },
+ {
+  "id": "vmware-vsphere-8",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware vSphere 8",
+   "en": "VMware vSphere 8"
+  },
+  "position": 1
  },
  {
   "id": "vmware-nsx",
   "vendor_id": "vmware",
-  "position": 1,
   "name": {
-   "ru": "Сети и безопасность NSX",
-   "en": "NSX networking and security"
-  }
- },
- {
-  "id": "vmware-vsan",
-  "vendor_id": "vmware",
-  "position": 2,
-  "name": {
-   "ru": "Хранилища vSAN",
-   "en": "vSAN storage"
-  }
- },
- {
-  "id": "vmware-horizon",
-  "vendor_id": "vmware",
-  "position": 3,
-  "name": {
-   "ru": "Рабочие места Horizon",
-   "en": "Horizon desktops"
-  }
+   "ru": "VMware NSX",
+   "en": "VMware NSX"
+  },
+  "position": 2
  },
  {
   "id": "vmware-cloud-director",
   "vendor_id": "vmware",
-  "position": 4,
   "name": {
-   "ru": "Облако Cloud Director",
-   "en": "Cloud Director"
-  }
+   "ru": "VMware Cloud Director",
+   "en": "VMware Cloud Director"
+  },
+  "position": 3
+ },
+ {
+  "id": "vmware-vsan-8",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware vSAN 8",
+   "en": "VMware vSAN 8"
+  },
+  "position": 4
+ },
+ {
+  "id": "vmware-aria-automation",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware Aria Automation",
+   "en": "VMware Aria Automation"
+  },
+  "position": 5
+ },
+ {
+  "id": "vmware-for-end-users",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware для конечных пользователей",
+   "en": "VMware for End Users"
+  },
+  "position": 6
+ },
+ {
+  "id": "vmware-vrealize-operations",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware vRealize Operations",
+   "en": "VMware vRealize Operations"
+  },
+  "position": 7
+ },
+ {
+  "id": "vmware-horizon-7",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware Horizon 7",
+   "en": "VMware Horizon 7"
+  },
+  "position": 8
+ },
+ {
+  "id": "vmware-nsx-t-data-center",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware NSX-T Data Center",
+   "en": "VMware NSX-T Data Center"
+  },
+  "position": 9
+ },
+ {
+  "id": "vmware-site-recovery-manager",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware Site Recovery Manager",
+   "en": "VMware Site Recovery Manager"
+  },
+  "position": 10
+ },
+ {
+  "id": "vmware-vsan-7",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware vSAN 7",
+   "en": "VMware vSAN 7"
+  },
+  "position": 11
+ },
+ {
+  "id": "vmware-vsphere-7",
+  "vendor_id": "vmware",
+  "name": {
+   "ru": "VMware vSphere 7",
+   "en": "VMware vSphere 7"
+  },
+  "position": 12
+ },
+ {
+  "id": "fortinet-nse-1",
+  "vendor_id": "fortinet",
+  "name": {
+   "ru": "Fortinet NSE 1",
+   "en": "Fortinet NSE 1"
+  },
+  "position": 0
+ },
+ {
+  "id": "fortinet-nse-2",
+  "vendor_id": "fortinet",
+  "name": {
+   "ru": "Fortinet NSE 2",
+   "en": "Fortinet NSE 2"
+  },
+  "position": 1
+ },
+ {
+  "id": "fortinet-nse-3",
+  "vendor_id": "fortinet",
+  "name": {
+   "ru": "Fortinet NSE 3",
+   "en": "Fortinet NSE 3"
+  },
+  "position": 2
  },
  {
   "id": "fortinet-nse-4",
   "vendor_id": "fortinet",
-  "position": 0,
   "name": {
-   "ru": "NSE 4",
-   "en": "NSE 4"
-  }
+   "ru": "Fortinet NSE 4",
+   "en": "Fortinet NSE 4"
+  },
+  "position": 3
  },
  {
   "id": "fortinet-nse-5",
   "vendor_id": "fortinet",
-  "position": 1,
   "name": {
-   "ru": "NSE 5",
-   "en": "NSE 5"
-  }
+   "ru": "Fortinet NSE 5",
+   "en": "Fortinet NSE 5"
+  },
+  "position": 4
  },
  {
   "id": "fortinet-nse-6",
   "vendor_id": "fortinet",
-  "position": 2,
   "name": {
-   "ru": "NSE 6",
-   "en": "NSE 6"
-  }
+   "ru": "Fortinet NSE 6",
+   "en": "Fortinet NSE 6"
+  },
+  "position": 5
  },
  {
   "id": "fortinet-nse-7",
   "vendor_id": "fortinet",
-  "position": 3,
   "name": {
-   "ru": "NSE 7",
-   "en": "NSE 7"
-  }
+   "ru": "Fortinet NSE 7",
+   "en": "Fortinet NSE 7"
+  },
+  "position": 6
  },
  {
   "id": "fortinet-technical-training",
   "vendor_id": "fortinet",
-  "position": 4,
   "name": {
    "ru": "Fortinet Technical Training",
    "en": "Fortinet Technical Training"
-  }
+  },
+  "position": 7
  },
  {
-  "id": "huawei-hcia",
+  "id": "huawei-datacom",
   "vendor_id": "huawei",
-  "position": 0,
   "name": {
-   "ru": "HCIA",
-   "en": "HCIA"
-  }
+   "ru": "Datacom",
+   "en": "Datacom"
+  },
+  "position": 0
  },
  {
-  "id": "huawei-hcip",
+  "id": "huawei-storage",
   "vendor_id": "huawei",
-  "position": 1,
   "name": {
-   "ru": "HCIP",
-   "en": "HCIP"
-  }
+   "ru": "Storage",
+   "en": "Storage"
+  },
+  "position": 1
  },
  {
-  "id": "gtc-security",
-  "vendor_id": "gtc",
-  "position": 0,
+  "id": "huawei-transmission",
+  "vendor_id": "huawei",
   "name": {
-   "ru": "Кибербезопасность",
-   "en": "Cybersecurity"
-  }
+   "ru": "Transmission",
+   "en": "Transmission"
+  },
+  "position": 2
  },
  {
-  "id": "gtc-itsm",
-  "vendor_id": "gtc",
-  "position": 1,
+  "id": "huawei-wlan",
+  "vendor_id": "huawei",
   "name": {
-   "ru": "Управление ИТ",
-   "en": "IT management"
-  }
+   "ru": "WLAN",
+   "en": "WLAN"
+  },
+  "position": 3
+ },
+ {
+  "id": "citrix-networking",
+  "vendor_id": "citrix",
+  "name": {
+   "ru": "Citrix Networking",
+   "en": "Citrix Networking"
+  },
+  "position": 0
+ },
+ {
+  "id": "citrix-digital-workspace",
+  "vendor_id": "citrix",
+  "name": {
+   "ru": "Citrix Digital Workspace",
+   "en": "Citrix Digital Workspace"
+  },
+  "position": 1
+ },
+ {
+  "id": "netapp-storage-systems",
+  "vendor_id": "netapp",
+  "name": {
+   "ru": "NetApp Storage Systems",
+   "en": "NetApp Storage Systems"
+  },
+  "position": 0
+ },
+ {
+  "id": "netapp-data-protection",
+  "vendor_id": "netapp",
+  "name": {
+   "ru": "NetApp Data Protection",
+   "en": "NetApp Data Protection"
+  },
+  "position": 1
  }
 ]

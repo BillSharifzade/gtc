@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { mkdtempSync, rmSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import http from 'node:http';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
@@ -209,8 +209,10 @@ test('own password: change it, other devices are signed out', async () => {
 test('courses: create, validate, publish to the site, delete', async () => {
   const { editor } = ctx;
   const list = await ok(editor.c.get('/admin/r/courses'));
-  assert.equal(list.length, 34);
-  assert.ok(list[0].title.ru && list[0].title.en, 'the admin panel gets both languages');
+  const seeded = JSON.parse(readFileSync(path.join(root, 'api/seed/courses.json'), 'utf8'));
+  assert.equal(list.length, seeded.length);
+  assert.ok(list.some((c) => c.title.ru && c.title.en), 'the admin panel gets both languages');
+  assert.ok(list.every((c) => Array.isArray(c.goals.ru) && Array.isArray(c.outcomes.ru)), 'both lists of a course are there');
   await ok(editor.c.get('/admin/r/nothing'), 404);
   await ok(editor.c.post('/admin/r/courses', { slug: 'Bad Slug', title: { ru: 'x' }, vendor_id: 'cisco' }), 422);
   await ok(editor.c.post('/admin/r/courses', { slug: 'test-course', title: { ru: ' ' }, vendor_id: 'cisco' }), 422);
@@ -219,6 +221,7 @@ test('courses: create, validate, publish to the site, delete', async () => {
   const course = await ok(editor.c.post('/admin/r/courses', {
     slug: 'test-course', code: 'TST', title: { ru: 'Тестовый курс', en: 'Test course' }, vendor_id: 'cisco', days: 3, hours: 24, price: 450,
     program: [{ title: { ru: 'Модуль 1', en: 'Module 1' }, topics: { ru: ['Тема'], en: ['Topic'] } }],
+    subtitle: { ru: 'Русское название' }, goals: { ru: ['Понять сеть'], en: ['Understand the network'] }, outcomes: { ru: ['Настраивать VLAN'] },
     id: '00000000-0000-0000-0000-000000000001', created_at: '2001-01-01T00:00:00Z',
   }));
   assert.notEqual(course.id, '00000000-0000-0000-0000-000000000001', 'the id is not the client\'s to choose');
@@ -228,6 +231,10 @@ test('courses: create, validate, publish to the site, delete', async () => {
 
   const pub = await (await fetch(`${API}/courses/test-course?lang=en`)).json();
   assert.equal(pub.title, 'Test course'); assert.equal(pub.program[0].topics[0], 'Topic');
+  assert.deepEqual(pub.goals, ['Understand the network']);
+  assert.deepEqual(pub.outcomes, ['Настраивать VLAN'], 'a list without a translation is shown in Russian');
+  assert.equal(pub.subtitle, '', 'the Russian name of a course is not shown on the English site');
+  assert.equal((await (await fetch(`${API}/courses/test-course?lang=ru`)).json()).subtitle, 'Русское название');
   const upd = await ok(editor.c.put(`/admin/r/courses/${course.id}`, { title: { ru: 'Новое имя', en: 'New name' }, published: false }));
   assert.equal(upd.title.ru, 'Новое имя'); assert.equal(upd.code, 'TST', 'fields that were not sent are kept');
   assert.equal((await fetch(`${API}/courses/test-course`)).status, 404, 'an unpublished course is not on the site');

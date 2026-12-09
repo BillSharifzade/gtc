@@ -37,3 +37,29 @@ html.loaded .pre{visibility:hidden;pointer-events:none;transition:clip-path 1s c
 
 /* The seat counter keeps its natural width inside a form row */
 .stepper{justify-self:start}
+
+/* A programme item without sub-topics is a plain row: same number and title as a module, nothing to unfold */
+.prog__row{display:grid;grid-template-columns:33px minmax(0,1fr);gap:16px;align-items:center;padding:9px 0}
+.prog__row .prog__t{font-weight:400}
+/* A footnote of the programme («* Данные темы рассчитаны на самостоятельное изучение») */
+.prog__note{position:relative;margin:10px 0 0 49px;font-size:14px;color:var(--muted)}
+
+/* Vendor tabs: the number of columns follows the number of vendors (set by the catalog) */
+@media (min-width:1181px){
+  .vtabs{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}
+}
+
+/* A very long plain programme: the first lines, then «Показать всю программу» */
+.prog__fold>details>summary{display:block;padding:12px 0 4px 49px;cursor:pointer;list-style:none}
+.prog__fold>details>summary::-webkit-details-marker{display:none}
+.prog__fold>details>summary .btn{pointer-events:none}
+.prog__fold>details>summary .btn .i{transform:none}
+.prog__fold>details[open]>summary{display:none}
+.prog--rest{margin-top:0}
+.prog--rest::before{display:none}
+.prog__fold details[open] .prog__row .prog__n{border-color:var(--line-2);background:var(--bg);color:inherit}
+
+/* Home, vendors: the «Не нашли свой курс?» card takes the rest of the last row (three columns, then two, then one) */
+.dir--ask{grid-column:span var(--span3,1)}
+@media (max-width:1020px){.dir--ask{grid-column:span var(--span2,1)}}
+@media (max-width:640px){.dir--ask{grid-column:auto}}

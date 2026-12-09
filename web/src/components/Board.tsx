@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Icon } from './Icon';
 import { count, href, type Dict } from '@/lib/i18n';
 import { daysTo, ddmm, weekday } from '@/lib/format';
-import { inDays, seatLabel, whereOf } from '@/lib/ui';
-import type { BoardSession, Locale, Office } from '@/lib/types';
+import { codeLabel, inDays, seatLabel, whereOf } from '@/lib/ui';
+import type { BoardSession, Locale, Office, Vendor } from '@/lib/types';
 
 function Flaps({ text, small }: { text: string; small?: boolean }) {
   return (
@@ -21,11 +21,12 @@ function Flaps({ text, small }: { text: string; small?: boolean }) {
   );
 }
 
-export const codeOf = (c: { code: string }): string => c.code || 'GTC';
 
 type Props = {
   sessions: BoardSession[];
   offices: Office[];
+  /** For courses without a code: the vendor's name stands in its place. */
+  vendors: Vendor[];
   d: Dict;
   locale: Locale;
   today: string;
@@ -37,7 +38,7 @@ type Props = {
   flip?: boolean;
 };
 
-export function Board({ sessions, offices, d, locale, today, head = true, total = 0, flip = false }: Props) {
+export function Board({ sessions, offices, vendors, d, locale, today, head = true, total = 0, flip = false }: Props) {
   const b = d.board;
   return (
     <div className={head ? 'board' : 'board board--flat'} data-flip={flip ? '' : undefined}>
@@ -53,7 +54,7 @@ export function Board({ sessions, offices, d, locale, today, head = true, total 
       {sessions.length ? (
         <ol className="board__list">
           {sessions.map((s, r) => {
-            const n = daysTo(s.starts_on, today), [city, mode] = whereOf(d, offices, s), [state, label] = seatLabel(d, locale, s), code = codeOf(s.course);
+            const n = daysTo(s.starts_on, today), [city, mode] = whereOf(d, offices, s), [state, label] = seatLabel(d, locale, s), code = codeLabel(s.course.code, vendors.find(v => v.id === s.course.vendor_id));
             return (
               <li key={s.id} style={{ '--r': r } as React.CSSProperties}>
                 <Link className="brow" href={href(locale, `/courses/${s.course.slug}?s=${s.id}`)} prefetch={false}>

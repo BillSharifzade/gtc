@@ -6,13 +6,14 @@ import { Icon } from './Icon';
 import { loadCourses, loadNews, openApply } from '@/lib/client';
 import { ddmm } from '@/lib/format';
 import { fmt, href, type Dict } from '@/lib/i18n';
+import { codeLabel } from '@/lib/ui';
 import type { CourseCard, Locale, NewsCard } from '@/lib/types';
 
 type Item = { href: string; title: string; code?: string; icon?: string; note?: string };
-type Props = { locale: Locale; d: Dict['palette']; sections: { label: string; href: string; icon: string }[] };
+type Props = { locale: Locale; d: Dict['palette']; sections: { label: string; href: string; icon: string }[]; vendors: { id: string; name: string; kind: string }[] };
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
 
-export function Palette({ locale, d, sections }: Props) {
+export function Palette({ locale, d, sections, vendors }: Props) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -41,7 +42,7 @@ export function Palette({ locale, d, sections }: Props) {
 
   const groups = useMemo<[string, Item[]][]>(() => {
     const q = norm(query).trim(), out: [string, Item[]][] = [];
-    const courseItem = (c: CourseCard, note: string): Item => ({ href: href(locale, `/courses/${c.slug}`), title: c.title, code: c.code || 'GTC', note });
+    const courseItem = (c: CourseCard, note: string): Item => ({ href: href(locale, `/courses/${c.slug}`), title: c.title, code: codeLabel(c.code, vendors.find(v => v.id === c.vendor_id)), note });
     const pages = sections.map(s => ({ href: s.href, title: s.label, icon: s.icon }));
     if (!q) {
       const soon = (courses ?? []).filter(c => c.next).sort((a, b) => a.next!.starts_on.localeCompare(b.next!.starts_on)).slice(0, 4);
@@ -57,7 +58,7 @@ export function Palette({ locale, d, sections }: Props) {
     const secs = pages.filter(p => norm(p.title).includes(q));
     if (secs.length) out.push([d.sections, secs]);
     return out;
-  }, [query, courses, news, sections, d, locale]);
+  }, [query, courses, news, sections, vendors, d, locale]);
   const flat = groups.flatMap(g => g[1]);
   const current = Math.min(active, Math.max(0, flat.length - 1));
 

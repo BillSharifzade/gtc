@@ -20,6 +20,9 @@ const MAIN: [PageKey, string, string][] = [['home', 'Главная', '/'], ['co
 
 /** A text as the site shows it in that language: empty English falls back to Russian. */
 const text = (v: Loc | undefined, l: Lang): string => ((l === 'ru' ? v?.ru : v?.en || v?.ru) ?? '').trim();
+// A course's Russian name is not borrowed by the English site, and a course without a description is described by what it helps with
+const ownName = (c: Course, l: Lang): string => ((l === 'ru' ? c.subtitle?.ru : c.subtitle?.en) ?? '').trim();
+const goalsLead = (c: Course, l: Lang): string => ((l === 'en' && c.goals?.en?.length ? c.goals.en : c.goals?.ru) ?? []).slice(0, 2).map(x => x.replace(/[.;]+$/, '')).join('. ');
 const both = (fn: (l: Lang) => string): Loc => ({ ru: fn('ru'), en: fn('en') });
 const firstText = (blocks: Block[], l: Lang): string => {
   for (const b of blocks) if ('text' in b && text(b.text, l)) return text(b.text, l);
@@ -57,8 +60,8 @@ function rowsOf(l: Lang, seo: SeoSettings, auto: Record<PageKey, Auto>, pages: P
     })),
     ...courses.map(c => ({
       id: `c:${c.id}`, group: 'Курсы', name: `${c.code ? `${c.code} — ` : ''}${ru(c.title)}`, path: `/courses/${c.slug}`, href: `/admin/course/${c.id}`, hidden: c.seo?.index === false, draft: !c.published,
-      title: text(c.seo?.title, l) || clip(fmt(d.courseTitle, { name: `${c.code ? `${c.code}: ` : ''}${text(c.subtitle, l) || text(c.title, l)}` }), 70),
-      description: text(c.seo?.description, l) || clip(text(c.description, l) || text(c.subtitle, l), 160),
+      title: text(c.seo?.title, l) || clip(fmt(d.courseTitle, { name: `${c.code ? `${c.code}: ` : ''}${ownName(c, l) || text(c.title, l)}` }), 70),
+      description: text(c.seo?.description, l) || clip(text(c.description, l) || goalsLead(c, l) || ownName(c, l), 160),
     })),
   ];
 }
@@ -228,7 +231,8 @@ function AnalyticsTab({ a, saved, set, sitemap }: { a: Analytics; saved: Analyti
 }
 
 // ---------- redirects ----------
-const RESERVED = /^\/(admin|api|media|hooks|preview|_next|fonts|en)(\/|$)/;
+// The English home page is ours; deeper /en/... addresses of the old site may be redirected
+const RESERVED = /^\/(admin|api|media|hooks|preview|_next|fonts)(\/|$)|^\/en$/;
 /** The old address as the site receives it: the path only, percent-encoded, without the slash at the end. A whole link may be pasted. */
 function oldPath(raw: string): { path: string; error?: string } {
   const s = raw.trim();
@@ -303,10 +307,13 @@ function RedirectsTab({ rows, pagePaths }: { rows: Redirect[]; pagePaths: string
   const [adding, setAdding] = useState(false), [from, setFrom] = useState(''), [to, setTo] = useState('');
   const [errors, setErrors] = useState<{ from?: string; to?: string }>({}), [busy, setBusy] = useState(false);
   const sources = rows.map(r => r.from_path);
+  // The whole old site is in this list (hundreds of addresses): a filter finds one
+  const [find, setFind] = useState('');
+  const needle = find.trim().toLowerCase(), found = needle ? rows.filter(r => r.from_path.toLowerCase().includes(needle) || r.to_path.toLowerCase().includes(needle)) : rows;
   const add = async () => {
     const old = oldPath(from), target = to.trim();
     const er = {
-      from: old.error ?? (sources.includes(old.path) ? 'Для этого адреса переадресация уже есть.' : pagePaths.includes(old.path) ? 'По этому адресу открывается страница сайта — переадресация её закроет.' : undefined),
+      from: old.error ?? (sources.includes(old.path) ? 'Для этого адреса переадресация уже есть.' : pagePaths.includes(old.path) || (old.path.startsWith('/en/') && pagePaths.includes(old.path.slice(3))) ? 'По этому адресу открывается страница сайта — переадресация её закроет.' : undefined),
       to: badTarget(target, old.path, sources) || undefined,
     };
     setErrors(er);
@@ -324,8 +331,15 @@ function RedirectsTab({ rows, pagePaths }: { rows: Redirect[]; pagePaths: string
     <section className="acard">
       <div className="acard__head"><h2>Переадресации со старого сайта</h2><span className="label">301 · постоянные</span></div>
       <p className="hint" style={{ padding: '14px 20px 0' }}>Старые адреса из Google, Яндекса и закладок будут вести на новые страницы — позиции в поиске сохранятся при переезде.</p>
+      {rows.length > 10 ? (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 20px 0' }}>
+          <input className="input" type="search" value={find} placeholder="Найти адрес: ccna, fortinet, /en/…" aria-label="Найти переадресацию" spellCheck={false} style={{ maxWidth: 360 }} onChange={e => setFind(e.target.value)} />
+          <span className="hint">{needle ? `Найдено ${found.length} из ${rows.length}` : `Всего ${rows.length}`}</span>
+        </div>
+      ) : null}
       {rows.length || adding ? <div className="rrow rrow--head"><span>Старый адрес</span><span /><span>Новый адрес</span><span /></div> : <p className="hint" style={{ padding: '14px 20px 0' }}>Переадресаций пока нет.</p>}
-      {rows.map((r, i) => <RedirectRow key={r.from_path} row={r} n={i + 1} sources={sources.filter(s => s !== r.from_path)} />)}
+      {needle && !found.length ? <p className="hint" style={{ padding: '14px 20px 0' }}>Такого адреса в списке нет.</p> : null}
+      {found.map((r, i) => <RedirectRow key={r.from_path} row={r} n={i + 1} sources={sources.filter(s => s !== r.from_path)} />)}
       <form noValidate onSubmit={e => { e.preventDefault(); if (adding) void add(); else setAdding(true); }}>
         {adding ? (
           <>

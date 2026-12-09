@@ -32,7 +32,9 @@ const slugOk = (s: string) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s);
 
 export const getSite = (l: Locale) => get<Site>(`/site?lang=${l}`, ['site']);
 export const getCourses = (l: Locale) => get<CourseCard[]>(`/courses?lang=${l}`, ['courses']);
-export const getCourse = (l: Locale, slug: string) => (slugOk(slug) ? find<Course>(`/courses/${slug}?lang=${l}`, ['courses']) : Promise.resolve(null));
+// A copy cached before the two lists existed has no `goals` and `outcomes`: give the page empty ones
+const whole = (c: Course | null): Course | null => (c ? { ...c, goals: c.goals ?? [], outcomes: c.outcomes ?? [] } : c);
+export const getCourse = (l: Locale, slug: string) => (slugOk(slug) ? find<Course>(`/courses/${slug}?lang=${l}`, ['courses']).then(whole) : Promise.resolve(null));
 export const getSessions = (l: Locale, scope: 'home' | 'schedule') => get<BoardSession[]>(`/sessions?lang=${l}&scope=${scope}`, ['courses']);
 export const getNews = (l: Locale) => get<NewsCard[]>(`/news?lang=${l}`, ['news']);
 export const getNewsItem = (l: Locale, slug: string) => (slugOk(slug) ? find<NewsItem>(`/news/${slug}?lang=${l}`, ['news']) : Promise.resolve(null));

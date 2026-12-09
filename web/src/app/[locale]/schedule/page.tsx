@@ -52,8 +52,8 @@ export default async function SchedulePage({ params, searchParams }: Props) {
       </section>
       <div className="wrap sched">
         {months.length
-          ? months.map(([title, sessions]) => <section key={title}><h2>{title}</h2><Board sessions={sessions} offices={site.offices} d={d} locale={locale} today={today} head={false} /></section>)
-          : <Board sessions={[]} offices={site.offices} d={d} locale={locale} today={today} head={false} />}
+          ? months.map(([title, sessions]) => <section key={title}><h2>{title}</h2><Board sessions={sessions} offices={site.offices} vendors={site.vendors} d={d} locale={locale} today={today} head={false} /></section>)
+          : <Board sessions={[]} offices={site.offices} vendors={site.vendors} d={d} locale={locale} today={today} head={false} />}
       </div>
     </>
   );

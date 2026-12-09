@@ -9,7 +9,7 @@ import { Threads } from './Threads';
 import { toast } from '@/lib/client';
 import { ddmm, longDate, price, seatState } from '@/lib/format';
 import { count, fmt, href, word, type Dict } from '@/lib/i18n';
-import { applyAttr, cityOf, levelGroup, seatLabel, type LevelGroup } from '@/lib/ui';
+import { applyAttr, cityOf, codeLabel, levelGroup, seatLabel, type LevelGroup } from '@/lib/ui';
 import type { CourseCard, Design, Direction, FilterGroups, Locale, Office, Vendor } from '@/lib/types';
 
 export type CatalogState = { v: string; c: string; d: string; lvl: string; len: string; q: string; ex: boolean; dated: boolean; sort: string };
@@ -33,6 +33,8 @@ const norm = (s: string) => (s || '').toLowerCase().replace(/ё/g, 'е');
 const SYN: Record<string, string> = { 'сиско': 'cisco', 'циско': 'cisco', 'вмвар': 'vmware', 'вмвэр': 'vmware', 'вмваре': 'vmware', 'фортинет': 'fortinet', 'фортигейт': 'fortigate', 'хуавей': 'huawei', 'хуавэй': 'huawei', 'хуавеи': 'huawei', 'итил': 'itil', 'циссп': 'cissp', 'ссна': 'ccna', 'ццна': 'ccna', 'всфер': 'vsphere' };
 const expand = (w: string) => { for (const [k, v] of Object.entries(SYN)) if (w.startsWith(k) || (w.length >= 3 && k.startsWith(w))) return v; return w; };
 const LEVEL_BARS: Record<LevelGroup, number> = { start: 1, pro: 2, expert: 3 };
+/** «Cisco, VMware и Fortinet» */
+const listed = (names: string[], locale: Locale) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${locale === 'ru' ? 'и' : 'and'} ${names[names.length - 1]}`);
 const catIcon = (x: string) => /secur|безопас|nse|soc/i.test(x) ? 'shield' : /data ?center|цод|vsan|хранил/i.test(x) ? 'server' : /collab|horizon|рабоч/i.test(x) ? 'chat' : /облак|cloud/i.test(x) ? 'globe' : /управл|itil|manage/i.test(x) ? 'layers' : /hcip|expert/i.test(x) ? 'award' : /network|сет|nsx|hcia|vsphere/i.test(x) ? 'network' : 'tag';
 const Bars = ({ n }: { n: number }) => <span className="lvl" data-n={n} aria-hidden="true"><i /><i /><i /></span>;
 
@@ -207,7 +209,7 @@ export function Catalog({ locale, d, courses, vendors, directions, offices, filt
         <h3><Link href={href(locale, `/courses/${c.slug}`)}><Hl text={c.title} words={words} /></Link></h3>
         <p className="ccard__ru"><Hl text={c.subtitle} words={words} /></p>
         <div className="ccard__meta">
-          {cat ? <span className="mchip"><Icon name={catIcon(cat)} />{cat.replace(/^Cisco /, '')}</span> : null}
+          {cat ? <span className="mchip"><Icon name={catIcon(cat)} />{v && cat.startsWith(`${v.name} `) ? cat.slice(v.name.length + 1) : cat}</span> : null}
           <span className="mchip"><Icon name="clock" />{count(locale, c.days, d.plural.day)}</span>
           <span className="mchip"><Bars n={LEVEL_BARS[lv]} />{levelFor[lv]}</span>
           {c.exam ? <span className="mchip mchip--ex"><Icon name="award" />{t.exam}</span> : null}
@@ -228,7 +230,7 @@ export function Catalog({ locale, d, courses, vendors, directions, offices, filt
   };
   const row = (c: CourseCard) => (
     <Link key={c.slug} className="crow" href={href(locale, `/courses/${c.slug}`)}>
-      <span className="crow__code"><Hl text={c.code || 'GTC'} words={words} /></span>
+      <span className="crow__code"><Hl text={codeLabel(c.code, vendors.find(v => v.id === c.vendor_id))} words={words} /></span>
       <span className="crow__title"><b><Hl text={c.title} words={words} /></b><small>{vendorName(c.vendor_id)} · <Hl text={c.subtitle} words={words} /></small></span>
       <span className="crow__days">{count(locale, c.days, d.plural.day)}</span>
       <span className="crow__next">{c.next ? <><b>{ddmm(c.next.starts_on)}</b><small>{cityOf(d, offices, c.next.office_id)}</small></> : <small>{t.onRequest}</small>}</span>
@@ -269,7 +271,7 @@ export function Catalog({ locale, d, courses, vendors, directions, offices, filt
           <div className="chero__row">
             <div>
               <h1>{t.title}</h1>
-              <p className="chero__sub">{t.lead}</p>
+              <p className="chero__sub">{fmt(t.lead, { vendors: listed(vendors.filter(v => v.kind !== 'own').map(v => v.name), locale) })}</p>
             </div>
             <dl className="chero__stats">
               <div><dt>{t.statCourses}</dt><dd>{courses.length}</dd></div>
@@ -292,7 +294,8 @@ export function Catalog({ locale, d, courses, vendors, directions, offices, filt
         </div>
       </section>
       <div className="wrap">
-        <div className="vtabs" role="group" aria-label={t.vendorLabel}>
+        {/* More than six tiles go in two even rows instead of one full row and a leftover */}
+        <div className="vtabs" role="group" aria-label={t.vendorLabel} style={{ '--cols': vendors.length + 1 <= 6 ? 6 : Math.ceil((vendors.length + 1) / 2) } as React.CSSProperties}>
           <button type="button" className="vtab" aria-pressed={s.v === 'all'} onClick={() => set({ v: 'all' })}>
             <span className="vtab__all"><Icon name="grid" /><span>{t.allCourses}</span></span>
             <span className="vtab__n">{count(locale, filtered('v').length, d.plural.course)}</span>

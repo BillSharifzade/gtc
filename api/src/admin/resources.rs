@@ -46,6 +46,8 @@ const RESOURCES: &[Resource] = &[
             "title",
             "subtitle",
             "description",
+            "goals",
+            "outcomes",
             "audience",
             "prerequisites",
             "program",
@@ -303,8 +305,10 @@ fn clean(res: &Resource, input: Value, creating: bool) -> Result<Map<String, Val
         });
         // The site's own sections must stay reachable: a redirect from one of them would hide it
         let own = out.get("from_path").and_then(Value::as_str).is_some_and(|s| {
+            // "/courses" and "/en/courses" are ours; "/courses/an-old-long-name" and "/en/courses/an-old-long-name" may redirect
             let path = s.trim_end_matches('/');
-            path.strip_prefix('/').is_some_and(|first| RESERVED.contains(&first)) || path == "/en" || path.starts_with("/en/")
+            let section = path.strip_prefix("/en").filter(|rest| rest.is_empty() || rest.starts_with('/')).unwrap_or(path);
+            section.is_empty() || section.strip_prefix('/').is_some_and(|first| RESERVED.contains(&first))
         });
         if !from_ok || own {
             return Err(ApiError::Validation(vec![("from_path", if own { "reserved" } else { "invalid" })]));
@@ -501,7 +505,11 @@ mod tests {
         assert!(clean(redirects, json!({ "from_path": "old", "to_path": "/courses" }), true).is_err());
         assert!(clean(redirects, json!({ "from_path": "/courses", "to_path": "/news" }), true).is_err());
         assert!(clean(redirects, json!({ "from_path": "/news/", "to_path": "/courses" }), true).is_err());
-        assert!(clean(redirects, json!({ "from_path": "/en/kursy", "to_path": "/courses" }), true).is_err());
+        assert!(clean(redirects, json!({ "from_path": "/en", "to_path": "/courses" }), true).is_err());
+        assert!(clean(redirects, json!({ "from_path": "/en/courses/", "to_path": "/courses" }), true).is_err());
+        assert!(clean(redirects, json!({ "from_path": "/en/courses/an-old-course-2", "to_path": "/en/courses/ccna" }), true).is_ok());
+        assert!(clean(redirects, json!({ "from_path": "/en/our-courses", "to_path": "/en/courses" }), true).is_ok());
+        assert!(clean(redirects, json!({ "from_path": "/english-club", "to_path": "/courses" }), true).is_ok());
         assert!(clean(redirects, json!({ "from_path": "/courses/old-course", "to_path": "/courses/ccna" }), true).is_ok());
         assert!(clean(redirects, json!({ "from_path": "/old", "to_path": "//evil.example" }), true).is_err());
         assert!(clean(redirects, json!({ "from_path": "/old", "to_path": "https://evil.example/" }), true).is_err());

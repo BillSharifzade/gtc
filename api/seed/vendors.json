@@ -7,8 +7,8 @@
    "en": "Cisco"
   },
   "description": {
-   "ru": "Сети, безопасность, центры обработки данных и коллаборация. Авторизованные курсы по официальным материалам.",
-   "en": "Networking, security, data centers and collaboration. Authorized courses based on official materials."
+   "ru": "Сети, безопасность, центры обработки данных, коллаборация и автоматизация. Авторизованные курсы по официальным материалам.",
+   "en": "Networking, security, data centers, collaboration and automation. Authorized courses on official materials."
   },
   "kind": "authorized",
   "filters": {
@@ -29,7 +29,7 @@
   },
   "description": {
    "ru": "vSphere, NSX, vSAN и Horizon — виртуализация от установки до поиска неисправностей.",
-   "en": "vSphere, NSX, vSAN and Horizon — virtualization from installation to troubleshooting."
+   "en": "vSphere, NSX, vSAN and Horizon: virtualization from installation to troubleshooting."
   },
   "kind": "authorized",
   "filters": {
@@ -49,14 +49,14 @@
    "en": "Fortinet"
   },
   "description": {
-   "ru": "FortiGate и Security Fabric: настройка и эксплуатация с практическими лабораторными.",
-   "en": "FortiGate and Security Fabric: configuration and operation with hands-on labs."
+   "ru": "FortiGate и Security Fabric: сетевая безопасность с практическими лабораторными работами.",
+   "en": "FortiGate and the Security Fabric: network security with hands-on labs."
   },
   "kind": "authorized",
   "filters": {
    "cat": true,
    "dir": false,
-   "lvl": false,
+   "lvl": true,
    "len": false,
    "ex": true,
    "dated": true
@@ -70,34 +70,76 @@
    "en": "Huawei"
   },
   "description": {
-   "ru": "Маршрутизация, коммутация и безопасность на оборудовании Huawei, подготовка к HCIA и HCIP.",
-   "en": "Routing, switching and security on Huawei equipment, preparation for HCIA and HCIP."
+   "ru": "Datacom, Storage, Transmission и WLAN: подготовка к сертификациям HCIA, HCIP и HCIE.",
+   "en": "Datacom, Storage, Transmission and WLAN: preparation for the HCIA, HCIP and HCIE certifications."
   },
   "kind": "technology",
   "filters": {
    "cat": true,
-   "dir": true,
-   "lvl": false,
+   "dir": false,
+   "lvl": true,
    "len": false,
    "ex": true,
    "dated": true
   }
  },
  {
-  "id": "gtc",
+  "id": "citrix",
   "position": 4,
+  "name": {
+   "ru": "Citrix",
+   "en": "Citrix"
+  },
+  "description": {
+   "ru": "Виртуальные приложения и рабочие столы, сетевые решения Citrix ADC.",
+   "en": "Virtual apps and desktops, and Citrix ADC networking."
+  },
+  "kind": "authorized",
+  "filters": {
+   "cat": true,
+   "dir": false,
+   "lvl": true,
+   "len": false,
+   "ex": false,
+   "dated": true
+  }
+ },
+ {
+  "id": "netapp",
+  "position": 5,
+  "name": {
+   "ru": "NetApp",
+   "en": "NetApp"
+  },
+  "description": {
+   "ru": "Системы хранения ONTAP: администрирование кластера и защита данных.",
+   "en": "ONTAP storage systems: cluster administration and data protection."
+  },
+  "kind": "authorized",
+  "filters": {
+   "cat": true,
+   "dir": false,
+   "lvl": true,
+   "len": false,
+   "ex": false,
+   "dated": true
+  }
+ },
+ {
+  "id": "gtc",
+  "position": 6,
   "name": {
    "ru": "Курсы GTC",
    "en": "GTC courses"
   },
   "description": {
-   "ru": "Собственные программы центра: интенсив по кибербезопасности, ITIL и подготовка к CISSP.",
-   "en": "The center’s own programs: a cybersecurity intensive, ITIL and CISSP preparation."
+   "ru": "Собственные программы центра: кибербезопасность, беспроводные сети, ITIL и подготовка к CISSP.",
+   "en": "The center's own programs: cybersecurity, wireless networks, ITIL and CISSP preparation."
   },
   "kind": "own",
   "filters": {
-   "cat": true,
-   "dir": false,
+   "cat": false,
+   "dir": true,
    "lvl": true,
    "len": false,
    "ex": true,

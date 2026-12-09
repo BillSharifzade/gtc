@@ -1,112 +1,72 @@
 [
  {
-  "id": "307d7e55-673d-4a3f-aeba-fc18cab4b541",
-  "course_id": "8a2b8888-1b21-4f38-acb6-7b00632efa73",
-  "starts_in_days": 6,
-  "office_id": "dushanbe",
-  "mode": "hybrid",
-  "seats": 16,
-  "booked": 12,
-  "auto_seats": false
- },
- {
-  "id": "fd93050e-1995-4680-a19a-51b5b49b3840",
-  "course_id": "1dc3deed-04aa-4924-a382-c3e2cb75eb73",
-  "starts_in_days": 13,
-  "office_id": "almaty",
-  "mode": "hybrid",
-  "seats": 12,
-  "booked": 5,
-  "auto_seats": false
- },
- {
-  "id": "bfd0f2b3-6426-42ef-a3bd-8680a1d60502",
-  "course_id": "7653d93e-e26b-4b31-ab83-bff842b85b1d",
-  "starts_in_days": 20,
+  "id": "69c8749f-1fce-52af-be53-4614021a8621",
+  "course_id": "e422be9d-4425-5a6b-9fd6-ce1b46d4f552",
+  "starts_on": "2026-12-14",
   "office_id": null,
   "mode": "online",
-  "seats": 16,
-  "booked": 9,
-  "auto_seats": false
- },
- {
-  "id": "2c601c78-d7ef-4d0a-a9cb-09905464cbf2",
-  "course_id": "32afec20-607b-440a-a7dd-336ddee4eb75",
-  "starts_in_days": 48,
-  "office_id": "bishkek",
-  "mode": "offline",
-  "seats": 10,
-  "booked": 3,
-  "auto_seats": false
- },
- {
-  "id": "1bd9ac4a-7bda-4b86-a292-de95215cc499",
-  "course_id": "a8216e4c-21a8-4e9d-ad83-326158480c14",
-  "starts_in_days": 62,
-  "office_id": "tashkent",
-  "mode": "hybrid",
-  "seats": 12,
-  "booked": 2,
-  "auto_seats": false
- },
- {
-  "id": "3782e03e-4329-427d-ad17-a2648aa366ce",
-  "course_id": "b9487c1f-f3d4-4d7f-acd7-6e370410f8fe",
-  "starts_in_days": 69,
-  "office_id": "almaty",
-  "mode": "offline",
-  "seats": 10,
-  "booked": 4,
-  "auto_seats": false
- },
- {
-  "id": "86a1fe7b-d2d1-444a-ac28-59c6f8d442a9",
-  "course_id": "4c0d1ff0-59a2-402b-a570-e1cafdb606cd",
-  "starts_in_days": 76,
-  "office_id": "dushanbe",
-  "mode": "hybrid",
-  "seats": 14,
-  "booked": 6,
-  "auto_seats": false
- },
- {
-  "id": "dda8bd3d-10f1-4a93-a3cf-da95f64b8866",
-  "course_id": "8a2b8888-1b21-4f38-acb6-7b00632efa73",
-  "starts_in_days": 83,
-  "office_id": null,
-  "mode": "online",
-  "seats": 20,
-  "booked": 3,
-  "auto_seats": false
- },
- {
-  "id": "23698ac7-e67d-47e2-a209-74de79612f17",
-  "course_id": "5a151663-1ed6-4d7a-ae06-96371f441f7f",
-  "starts_in_days": 90,
-  "office_id": null,
-  "mode": "online",
-  "seats": 12,
-  "booked": 1,
-  "auto_seats": false
- },
- {
-  "id": "0257bc2d-7733-4513-a7f6-844e74bf8586",
-  "course_id": "4aca6cf6-2c35-4dbb-a887-f842d2da12c5",
-  "starts_in_days": 97,
-  "office_id": "almaty",
-  "mode": "hybrid",
-  "seats": 10,
-  "booked": 2,
-  "auto_seats": false
- },
- {
-  "id": "215da922-7786-4d2b-ad21-fec79b73f191",
-  "course_id": "1dc3deed-04aa-4924-a382-c3e2cb75eb73",
-  "starts_in_days": 97,
-  "office_id": "bishkek",
-  "mode": "offline",
   "seats": 12,
   "booked": 0,
-  "auto_seats": false
+  "auto_seats": true
+ },
+ {
+  "id": "d3938ad9-70f3-5bfc-ba1b-ea4ee5fce2c3",
+  "course_id": "84c4a6f9-fc96-58d5-a6f6-322c732eafe8",
+  "starts_on": "2027-01-11",
+  "office_id": null,
+  "mode": "online",
+  "seats": 12,
+  "booked": 0,
+  "auto_seats": true
+ },
+ {
+  "id": "bb873511-4d98-515e-8716-afd34e2d501d",
+  "course_id": "700437db-d0cc-50a6-a738-54be2f44316f",
+  "starts_on": "2027-01-25",
+  "office_id": null,
+  "mode": "online",
+  "seats": 12,
+  "booked": 0,
+  "auto_seats": true
+ },
+ {
+  "id": "b437345b-d5bd-59d8-9b8f-48f70f45c592",
+  "course_id": "dad04731-239d-5c71-b5ae-1b442fec4b33",
+  "starts_on": "2027-02-01",
+  "office_id": null,
+  "mode": "online",
+  "seats": 12,
+  "booked": 0,
+  "auto_seats": true
+ },
+ {
+  "id": "b2776248-0556-5953-b1d7-abd4edb2f39c",
+  "course_id": "ccf47bba-9910-543d-8667-2d765d50b8f5",
+  "starts_on": "2027-02-08",
+  "office_id": null,
+  "mode": "online",
+  "seats": 12,
+  "booked": 0,
+  "auto_seats": true
+ },
+ {
+  "id": "1ce9eeaf-b855-5a86-b83d-90fe8bd84d3c",
+  "course_id": "d53aa781-1b0b-57e8-aeef-1dde70173c21",
+  "starts_on": "2027-02-22",
+  "office_id": null,
+  "mode": "online",
+  "seats": 12,
+  "booked": 0,
+  "auto_seats": true
+ },
+ {
+  "id": "c9cef571-39fc-5414-b597-601a36d34517",
+  "course_id": "f0c398a3-5f3a-530e-88f7-9fe37aa73f2c",
+  "starts_on": "2027-03-01",
+  "office_id": null,
+  "mode": "online",
+  "seats": 12,
+  "booked": 0,
+  "auto_seats": true
  }
 ]

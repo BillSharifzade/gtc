@@ -77,7 +77,7 @@ export async function SiteShell({ locale, site, preview, children }: { locale: L
         {preview ? <PreviewBridge locale={locale} /> : (
           <>
             <ApplySheet locale={locale} d={d.apply} offices={site.offices.map(o => ({ id: o.id, city: o.city, cc: o.phone_cc, tz: o.tz }))} vendors={site.vendors.map(v => ({ id: v.id, name: v.name }))} telegram={site.offices[0]?.telegram ?? ''} />
-            <Palette locale={locale} d={d.palette} sections={sections} />
+            <Palette locale={locale} d={d.palette} sections={sections} vendors={site.vendors.map(v => ({ id: v.id, name: v.name, kind: v.kind }))} />
           </>
         )}
         <div className="toasts" id="toasts" aria-live="polite" />
