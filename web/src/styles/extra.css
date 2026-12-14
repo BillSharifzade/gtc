@@ -63,3 +63,9 @@ html.loaded .pre{visibility:hidden;pointer-events:none;transition:clip-path 1s c
 .dir--ask{grid-column:span var(--span3,1)}
 @media (max-width:1020px){.dir--ask{grid-column:span var(--span2,1)}}
 @media (max-width:640px){.dir--ask{grid-column:auto}}
+
+/* News kind «Статья» (articles imported from the old site's blog) */
+.nk-article{--k:#0e7490}
+[data-theme=dark] .nk-article{--k:#5ec8dc}
+/* The kind icon on a cover without a photo sits in the middle: site.css places every direct svg of .ncover in the corner, like the mark */
+.ncover>.i{position:static}

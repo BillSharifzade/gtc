@@ -25,7 +25,8 @@
 	}
 }
 
-# To send www.example.com to example.com, uncomment and set the names:
-# www.greentraincenter.com {
-# 	redir https://greentraincenter.com{uri} permanent
-# }
+# www.greentraincenter.com sends visitors to the main address (Caddy gets its certificate too).
+# On a copy served from a bare IP address, comment this block out.
+www.greentraincenter.com {
+	redir https://greentraincenter.com{uri} permanent
+}

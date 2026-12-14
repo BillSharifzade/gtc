@@ -13,7 +13,7 @@ import type { NewsKind } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
-const KINDS: NewsKind[] = ['event', 'report', 'vendor', 'announce'];
+const KINDS: NewsKind[] = ['event', 'report', 'vendor', 'announce', 'article'];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;

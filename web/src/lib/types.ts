@@ -102,7 +102,7 @@ export type Course = {
   related: { slug: string; code: string; title: string; next: { starts_on: string; office_id: string | null } | null }[];
 };
 
-export type NewsKind = 'event' | 'report' | 'vendor' | 'announce';
+export type NewsKind = 'event' | 'report' | 'vendor' | 'announce' | 'article';
 export type Block =
   | { type: 'hero'; heading: string; text: string }
   | { type: 'text'; heading: string; text: string }

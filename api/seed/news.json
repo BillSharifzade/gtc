@@ -1,169 +1,291 @@
 [
  {
-  "id": "ee48b0ee-a1af-4f8a-a867-f0d60fd608b9",
-  "slug": "bootcamp-dushanbe-graduation",
-  "kind": "report",
-  "date_in_days": -6,
+  "id": "d57ed183-8c9b-5de2-947d-67eff2718a14",
+  "slug": "osnovy-itil-itilf-chto-eto-i-zachem-nuzhno",
+  "kind": "article",
+  "date": "2025-02-21",
   "title": {
-   "ru": "Выпуск Cybersecurity BootCamp в Душанбе",
-   "en": "Cybersecurity BootCamp graduation in Dushanbe"
+   "ru": "Основы ITIL (ITILF): Что это и зачем нужно?",
+   "en": "ITIL Foundation (ITILF): what it is and why it matters"
   },
   "excerpt": {
-   "ru": "Группа прошла интенсив по кибербезопасности: пять дней теории, лабораторные работы и итоговый разбор атаки на учебную сеть.",
-   "en": "The group completed the cybersecurity intensive: five days of theory, labs and a final walkthrough of an attack on a training network."
+   "ru": "ITIL (Information Technology Infrastructure Library) — это международный стандарт управления ИТ-услугами, разработанный для повышения качества обслуживания, оптимизации бизнес-процессов и снижения затрат.",
+   "en": "ITIL (Information Technology Infrastructure Library) is an international standard for IT service management, designed to improve service quality, streamline business processes and reduce costs."
   },
-  "cover": "/media/photo-class.webp",
-  "pinned": false,
-  "registration": false,
-  "status": "published",
   "blocks": [
    {
     "type": "text",
     "heading": {
-     "ru": ""
+     "ru": "Что такое ITIL?",
+     "en": "What is ITIL?"
     },
     "text": {
-     "ru": "Интенсив прошёл в офисе GTC в Hyatt Regency Dushanbe. Среди слушателей — сетевые инженеры и специалисты по ИБ из банков и операторов связи.",
-     "en": "The intensive took place at the GTC office in Hyatt Regency Dushanbe. The students included network engineers and information security specialists from banks and telecom operators."
+     "ru": "ITIL (Information Technology Infrastructure Library) — это международный стандарт управления ИТ-услугами, разработанный для повышения качества обслуживания, оптимизации бизнес-процессов и снижения затрат. Методология ITIL помогает организациям эффективно управлять ИТ-инфраструктурой, предоставляя набор лучших практик для взаимодействия между технологиями, процессами и людьми.\n\nСертификация ITIL Foundation (ITILF) — базовый уровень обучения, который знакомит с основными концепциями, терминами и подходами управления ИТ-услугами.",
+     "en": "ITIL (Information Technology Infrastructure Library) is an international standard for IT service management, designed to improve service quality, streamline business processes and reduce costs. The ITIL methodology helps organizations manage their IT infrastructure effectively by providing a set of best practices for how technology, processes and people work together.\n\nThe ITIL Foundation (ITILF) certification is the entry level of training: it introduces the core concepts, terms and approaches of IT service management."
     }
-   },
-   {
-    "type": "gallery",
-    "items": [
-     "/media/photo-lab.webp",
-     "/media/photo-students.webp",
-     "/media/photo-trainer.webp"
-    ]
    },
    {
     "type": "text",
     "heading": {
-     "ru": "Что дальше",
-     "en": "What’s next"
+     "ru": "Основные компоненты ITIL",
+     "en": "The main components of ITIL"
     },
     "text": {
-     "ru": "Следующая группа учится онлайн. Записаться можно на странице курса — менеджер ответит на вопросы о программе и оплате.",
-     "en": "The next group will study online. You can sign up on the course page — a manager will answer your questions about the program and payment."
+     "ru": "Методология ITIL разделена на несколько ключевых компонентов, которые составляют жизненный цикл управления ИТ-услугами:\n\n1. Стратегия услуг (Service Strategy) — определяет, какие ИТ-услуги необходимы для достижения бизнес-целей.\n\n2. Проектирование услуг (Service Design) — сосредоточено на создании и обновлении ИТ-услуг с учетом требований бизнеса.\n\n3. Переход услуг (Service Transition) — позволяет организациям вводить новые или измененные услуги в эксплуатацию.\n\n4. Эксплуатация услуг (Service Operation) — включает процессы поддержки пользователей и обеспечение бесперебойной работы ИТ-сервисов.\n\n5. Постоянное улучшение услуг (Continual Service Improvement) — сфокусировано на анализе и совершенствовании предоставляемых ИТ-услуг.",
+     "en": "The ITIL methodology is divided into several key components that make up the IT service management lifecycle:\n\n1. Service Strategy — defines which IT services are needed to achieve business goals.\n\n2. Service Design — focuses on creating and updating IT services in line with business requirements.\n\n3. Service Transition — lets organizations put new or changed services into operation.\n\n4. Service Operation — covers user support and keeps IT services running smoothly.\n\n5. Continual Service Improvement — focuses on analysing and improving the IT services delivered."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Зачем нужна сертификация ITIL Foundation?",
+     "en": "Why get ITIL Foundation certified?"
+    },
+    "text": {
+     "ru": "Получение сертификации ITILF открывает новые карьерные возможности для специалистов в области ИТ, а также помогает организациям достигать следующих целей:\n\n— Повышение качества обслуживания.\n\n— Снижение расходов на ИТ.\n\n— Улучшение взаимодействия между бизнесом и ИТ-отделом.\n\n— Быстрое реагирование на изменения бизнес-потребностей.\n\nПройдите курс по подготовке к ITIL Foundation и получите необходимый уровень знаний для успешного внедрения практик ITIL.",
+     "en": "An ITILF certification opens up new career opportunities for IT professionals and helps organizations achieve the following goals:\n\n— Higher service quality.\n\n— Lower IT costs.\n\n— Better cooperation between the business and the IT department.\n\n— Faster response to changing business needs.\n\nTake an ITIL Foundation preparation course and gain the knowledge you need to put ITIL practices into action."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Кому подойдет ITIL Foundation?",
+     "en": "Who is ITIL Foundation for?"
+    },
+    "text": {
+     "ru": "ITIL Foundation рекомендуется:\n\n— Менеджерам и руководителям ИТ-проектов.\n\n— Специалистам по ИТ-поддержке и инфраструктуре.\n\n— Бизнес-аналитикам и консультантам.\n\n— Любому, кто хочет улучшить навыки управления ИТ-услугами.",
+     "en": "ITIL Foundation is recommended for:\n\n— Managers and leaders of IT projects.\n\n— IT support and infrastructure specialists.\n\n— Business analysts and consultants.\n\n— Anyone who wants to improve their IT service management skills."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Преимущества внедрения ITIL",
+     "en": "The benefits of adopting ITIL"
+    },
+    "text": {
+     "ru": "1. Улучшение качества услуг — ITIL позволяет минимизировать ошибки и улучшить надежность.\n\n2. Эффективное управление ресурсами — помогает снизить затраты и повысить производительность.\n\n3. Гибкость и масштабируемость — легко адаптируется к разным типам организаций.\n\n4. Соответствие стандартам — использование ITIL упрощает соответствие требованиям ISO/IEC 20000.\n\nITIL Foundation — это ваш первый шаг к созданию успешной карьеры в сфере управления ИТ-услугами. Методология ITIL помогает организациям повысить качество работы и достичь устойчивого роста. Пройдите обучение и получите сертификацию, чтобы стать востребованным специалистом в мире ИТ.",
+     "en": "1. Better service quality — ITIL helps minimise errors and improve reliability.\n\n2. Efficient use of resources — it helps cut costs and raise productivity.\n\n3. Flexibility and scalability — it adapts easily to different types of organizations.\n\n4. Compliance with standards — using ITIL makes it easier to meet the requirements of ISO/IEC 20000.\n\nITIL Foundation is your first step towards a successful career in IT service management. The ITIL methodology helps organizations improve the quality of their work and achieve sustainable growth. Take the training and get certified to become an in-demand IT professional."
     }
    }
   ],
-  "seo": {}
- },
- {
-  "id": "d5dbc939-ce7e-474e-a999-486adfb206d3",
-  "slug": "fortinet-new-certification-program",
-  "kind": "vendor",
-  "date_in_days": -13,
-  "title": {
-   "ru": "Fortinet заменила уровни NSE новой системой сертификации",
-   "en": "Fortinet replaces NSE levels with a new certification system"
-  },
-  "excerpt": {
-   "ru": "Вместо восьми уровней NSE — пять ступеней: от Fundamentals до Expert. Рассказываем, к какой ступени готовят наши курсы Fortinet.",
-   "en": "Five tiers instead of eight NSE levels, from Fundamentals to Expert. We explain which tier our Fortinet courses prepare you for."
-  },
   "cover": "",
   "pinned": false,
   "registration": false,
-  "status": "published",
+  "status": "published"
+ },
+ {
+  "id": "a63c7c30-070b-5346-9477-6efeb8384365",
+  "slug": "cisco-secure-firewall-zashhita-vashej-seti-na-novom-urovne",
+  "kind": "article",
+  "date": "2025-02-07",
+  "title": {
+   "ru": "Cisco Secure Firewall: Защита вашей сети на новом уровне",
+   "en": "Cisco Secure Firewall: network protection at a new level"
+  },
+  "excerpt": {
+   "ru": "Cisco Secure Firewall — это комплексное решение для кибербезопасности, которое помогает компаниям эффективно защитить свою сетевую инфраструктуру от растущих угроз.",
+   "en": "Cisco Secure Firewall is a comprehensive cybersecurity solution that helps companies effectively protect their network infrastructure against growing threats."
+  },
   "blocks": [
    {
     "type": "text",
     "heading": {
-     "ru": "Новые ступени",
-     "en": "The new tiers"
+     "ru": "Что представляет собой Cisco Secure Firewall?",
+     "en": "What is Cisco Secure Firewall?"
     },
     "text": {
-     "ru": "FCF — Fortinet Certified Fundamentals, FCA — Associate, FCP — Professional, FCSS — Solution Specialist и FCX — Expert.",
-     "en": "FCF — Fortinet Certified Fundamentals, FCA — Associate, FCP — Professional, FCSS — Solution Specialist and FCX — Expert."
+     "ru": "Cisco Secure Firewall — это комплексное решение для кибербезопасности, которое помогает компаниям эффективно защитить свою сетевую инфраструктуру от растущих угроз. Благодаря интеллектуальной аналитике и гибким настройкам это решение гарантирует высокий уровень защиты как для небольших организаций, так и для крупных корпораций. Решение подходит для компаний любого размера и отрасли, обеспечивая защиту на уровне сети и приложений.",
+     "en": "Cisco Secure Firewall is a comprehensive cybersecurity solution that helps companies effectively protect their network infrastructure against growing threats. With intelligent analytics and flexible configuration, it provides a high level of protection for small organizations and large corporations alike. The solution suits companies of any size and industry, protecting both the network and applications."
     }
    },
    {
     "type": "text",
     "heading": {
-     "ru": "Какой курс выбрать",
-     "en": "Which course to choose"
+     "ru": "Преимущества использования Cisco Secure Firewall",
+     "en": "Benefits of Cisco Secure Firewall"
     },
     "text": {
-     "ru": "FortiGate Administrator готовит к FCP, Enterprise Firewall Administrator — к FCSS. Если вы только знакомитесь с Fortinet, менеджер подскажет, с чего начать.",
-     "en": "FortiGate Administrator prepares you for FCP, and Enterprise Firewall Administrator for FCSS. If you are just getting to know Fortinet, a manager will suggest where to start."
-    }
-   }
-  ],
-  "seo": {}
- },
- {
-  "id": "5c285c69-15f0-46e3-a958-d386242f653a",
-  "slug": "open-day-almaty",
-  "kind": "announce",
-  "date_in_days": 9,
-  "title": {
-   "ru": "День открытых дверей в Алматы",
-   "en": "Open house in Almaty"
-  },
-  "excerpt": {
-   "ru": "Покажем учебные классы и лабораторию, расскажем о курсах на следующий год и ответим на вопросы о сертификации.",
-   "en": "We’ll show you the classrooms and the lab, talk about next year’s courses and answer questions about certification."
-  },
-  "cover": "/media/photo-stage.webp",
-  "pinned": false,
-  "registration": true,
-  "status": "published",
-  "blocks": [
-   {
-    "type": "text",
-    "heading": {
-     "ru": ""
-    },
-    "text": {
-     "ru": "Начало в 16:00, офис на ул. Амангельды, 59А. Вход свободный, но нужна регистрация — места ограничены.",
-     "en": "It starts at 16:00 at our office at 59A Amangeldy St. Admission is free, but registration is required — seats are limited."
-    }
-   }
-  ],
-  "seo": {}
- },
- {
-  "id": "8c529a30-7c1c-4210-ac5d-8f643405df76",
-  "slug": "webinar-ccna-in-two-months",
-  "kind": "event",
-  "date_in_days": 16,
-  "title": {
-   "ru": "Вебинар: как подготовиться к CCNA за два месяца",
-   "en": "Webinar: how to prepare for CCNA in two months"
-  },
-  "excerpt": {
-   "ru": "Тренер GTC разберёт структуру экзамена 200-301, типичные ошибки и план подготовки. Онлайн и бесплатно.",
-   "en": "A GTC instructor will go through the structure of the 200-301 exam, common mistakes and a study plan. Online and free."
-  },
-  "cover": "/media/photo-trainer.webp",
-  "pinned": false,
-  "registration": true,
-  "status": "published",
-  "blocks": [
-   {
-    "type": "text",
-    "heading": {
-     "ru": "О чём поговорим",
-     "en": "What we’ll cover"
-    },
-    "text": {
-     "ru": "Как устроен экзамен 200-301 и какой вес у каждой темы.\n\nКакие темы чаще всего вызывают трудности и как их закрыть лабораторными.\n\nПлан подготовки на восемь недель для тех, кто совмещает учёбу с работой.",
-     "en": "How the 200-301 exam is structured and how much weight each topic carries.\n\nWhich topics cause the most difficulty and how to close the gaps with labs.\n\nAn eight-week study plan for those who combine study with work."
+     "ru": "1. Интеграция с экосистемой Cisco — легкая интеграция с существующими продуктами компании, такими как маршрутизаторы, системы мониторинга и защиты.\n\n2. Гибкость настройки — возможность адаптации под конкретные потребности компании, независимо от ее масштаба.\n\n3. Мониторинг в реальном времени — использование аналитики для отслеживания трафика и выявления подозрительной активности.\n\n4. Защита данных — превентивные механизмы предотвращают утечки и минимизируют ущерб от возможных атак.\n\nЕсли вы хотите глубже разобраться в настройке и управлении системами безопасности, то рекомендуем пройти специализированный курс по безопасности Cisco.",
+     "en": "1. Integration with the Cisco ecosystem — easy integration with existing Cisco products such as routers and monitoring and security systems.\n\n2. Flexible configuration — it can be tailored to a company's specific needs, whatever its size.\n\n3. Real-time monitoring — analytics track traffic and detect suspicious activity.\n\n4. Data protection — preventive mechanisms stop leaks and minimise the damage from possible attacks.\n\nIf you want to understand in depth how to configure and manage security systems, we recommend a dedicated Cisco security course."
     }
    },
    {
     "type": "text",
     "heading": {
-     "ru": "Для кого",
-     "en": "Who it’s for"
+     "ru": "Основные этапы внедрения",
+     "en": "Main implementation stages"
     },
     "text": {
-     "ru": "Для начинающих сетевых инженеров и тех, кто планирует курс CCNA. Ссылку на трансляцию пришлём после регистрации.",
-     "en": "For entry-level network engineers and those planning to take the CCNA course. We’ll send the stream link after you register."
+     "ru": "Этап 1. Исследование сети: проведение анализа текущей инфраструктуры для выявления уязвимостей и определения целей внедрения.\n\nЭтап 2. Разработка стратегии: создание подробного плана установки и конфигурации решения с учетом специфики бизнеса.\n\nЭтап 3. Развертывание системы: установка аппаратных и программных компонентов Cisco Secure Firewall, интеграция с существующими сервисами.\n\nЭтап 4. Настройка политик безопасности: определение правил фильтрации, управление доступом и контроль трафика.\n\nЭтап 5. Проверка и поддержка: тестирование работы системы и ее дальнейшая оптимизация для повышения эффективности защиты.",
+     "en": "Stage 1. Network assessment: analysing the current infrastructure to find vulnerabilities and set the goals of the deployment.\n\nStage 2. Strategy: a detailed installation and configuration plan that takes the specifics of the business into account.\n\nStage 3. Deployment: installing the Cisco Secure Firewall hardware and software components and integrating them with existing services.\n\nStage 4. Security policies: defining filtering rules, access control and traffic control.\n\nStage 5. Testing and support: testing the system and optimising it further to make protection more effective."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Области применения",
+     "en": "Where it is used"
+    },
+    "text": {
+     "ru": "— Малый бизнес: защита клиентских данных.\n\n— Корпорации: предотвращение сложных кибератак.\n\n— Образовательные учреждения: безопасность онлайн-платформ.\n\n— Здравоохранение: защита медицинских данных.",
+     "en": "— Small businesses: protecting customer data.\n\n— Corporations: preventing sophisticated cyberattacks.\n\n— Educational institutions: securing online platforms.\n\n— Healthcare: protecting medical data."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Почему стоит выбрать Cisco Secure Firewall?",
+     "en": "Why choose Cisco Secure Firewall?"
+    },
+    "text": {
+     "ru": "Cisco Secure Firewall — это универсальное решение для компаний, которые стремятся защитить свои активы, минимизировать риски и адаптироваться к современным требованиям безопасности. Оно помогает блокировать угрозы до их проникновения в сеть, оптимизируя управление и упрощая мониторинг.\n\nИнтеграция Cisco Secure Firewall в инфраструктуру компании — это ключевой шаг к построению надежной защиты. Благодаря комплексному подходу и интеллектуальным функциям, это решение позволяет эффективно защищать бизнес от внешних и внутренних угроз, повышая его устойчивость и конкурентоспособность.",
+     "en": "Cisco Secure Firewall is a versatile solution for companies that want to protect their assets, minimise risks and keep up with modern security requirements. It helps block threats before they get into the network, while making management and monitoring simpler.\n\nIntegrating Cisco Secure Firewall into a company's infrastructure is a key step towards reliable protection. Thanks to its comprehensive approach and intelligent features, the solution protects the business effectively against external and internal threats, making it more resilient and competitive."
     }
    }
   ],
-  "seo": {}
+  "cover": "",
+  "pinned": false,
+  "registration": false,
+  "status": "published"
+ },
+ {
+  "id": "b89d1ae0-75cc-5c27-9e16-5e3dfe970791",
+  "slug": "chto-takoe-cissp",
+  "kind": "article",
+  "date": "2024-11-22",
+  "title": {
+   "ru": "Что такое CISSP?",
+   "en": "What is CISSP?"
+  },
+  "excerpt": {
+   "ru": "CISSP (Certified Information Systems Security Professional) — одна из самых престижных сертификаций в сфере кибербезопасности, разработанная организацией (ISC)².",
+   "en": "CISSP (Certified Information Systems Security Professional) is one of the most prestigious cybersecurity certifications, developed by (ISC)²."
+  },
+  "blocks": [
+   {
+    "type": "text",
+    "heading": {
+     "ru": "",
+     "en": ""
+    },
+    "text": {
+     "ru": "CISSP (Certified Information Systems Security Professional) — одна из самых престижных сертификаций в сфере кибербезопасности, разработанная организацией (ISC)². Сертификация охватывает все ключевые аспекты информационной безопасности и подтверждает высокий уровень компетенции специалиста в защите данных и управлении рисками. CISSP демонстрирует знания и практический опыт в области информационной безопасности, необходимых для защиты информационных систем.",
+     "en": "CISSP (Certified Information Systems Security Professional) is one of the most prestigious cybersecurity certifications, developed by (ISC)². It covers every key area of information security and confirms a high level of competence in data protection and risk management. CISSP demonstrates the knowledge and hands-on experience in information security needed to protect information systems."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Преимущества сертификации CISSP",
+     "en": "Benefits of CISSP certification"
+    },
+    "text": {
+     "ru": "CISSP обеспечивает множество преимуществ для специалистов и их работодателей:\n\n— Увеличение карьерных перспектив — CISSP открывает доступ к высокооплачиваемым должностям в кибербезопасности.\n\n— Повышение доверия работодателей — наличие сертификации подтверждает глубокие знания и опыт.\n\n— Международное признание — CISSP соответствует глобальным стандартам безопасности.",
+     "en": "CISSP brings many benefits to professionals and their employers:\n\n— Better career prospects — CISSP opens the door to well-paid cybersecurity positions.\n\n— More trust from employers — the certification confirms in-depth knowledge and experience.\n\n— International recognition — CISSP meets global security standards."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Основные домены CISSP",
+     "en": "The CISSP domains"
+    },
+    "text": {
+     "ru": "Для успешного прохождения сертификации нужно обладать знаниями в восьми ключевых доменах:\n\n1. Управление безопасностью и рисками — оценка рисков и разработка стратегий безопасности.\n\n2. Защита активов — управление доступом и защита данных.\n\n3. Архитектура и инженерия безопасности — проектирование и защита систем и сетей.\n\n4. Коммуникации и защита сети — методы шифрования и управление сетевой безопасностью.\n\n5. Управление идентификацией и доступом (IAM) — предотвращение несанкционированного доступа.\n\n6. Оценка и тестирование безопасности — аудит, мониторинг и проверка систем.\n\n7. Операционная безопасность — управление инцидентами и мониторинг систем.\n\n8. Безопасность разработки программного обеспечения — безопасная разработка ПО.",
+     "en": "To get certified, you need knowledge of eight key domains:\n\n1. Security and Risk Management — assessing risks and developing security strategies.\n\n2. Asset Security — access management and data protection.\n\n3. Security Architecture and Engineering — designing and protecting systems and networks.\n\n4. Communication and Network Security — encryption methods and network security management.\n\n5. Identity and Access Management (IAM) — preventing unauthorised access.\n\n6. Security Assessment and Testing — audits, monitoring and system checks.\n\n7. Security Operations — incident management and system monitoring.\n\n8. Software Development Security — secure software development."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Процесс сертификации CISSP",
+     "en": "The CISSP certification process"
+    },
+    "text": {
+     "ru": "Для прохождения сертификации CISSP кандидаты должны соответствовать следующим требованиям:\n\n— Опыт работы — минимум 5 лет в информационной безопасности.\n\n— Экзамен — экзамен CISSP состоит из 125–175 вопросов, которые нужно пройти за 3 часа. Чтобы сдать экзамен, кандидат должен набрать как минимум 700 баллов из 1000 возможных.\n\n— Поддержка сертификации — успешный кандидат подписывает кодекс этики (ISC)² и регулярно обновляет свои знания для поддержания статуса CISSP.",
+     "en": "To get CISSP certified, candidates must meet the following requirements:\n\n— Work experience — at least 5 years in information security.\n\n— The exam — the CISSP exam has 125–175 questions to be answered within 3 hours. To pass, a candidate needs at least 700 points out of 1000.\n\n— Maintaining the certification — a successful candidate signs the (ISC)² Code of Ethics and keeps their knowledge up to date to maintain CISSP status."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Кому подходит сертификация CISSP?",
+     "en": "Who is CISSP for?"
+    },
+    "text": {
+     "ru": "CISSP рекомендована следующим специалистам:\n\n— Специалистам по кибербезопасности;\n\n— Менеджерам по информационной безопасности;\n\n— Архитекторам информационных систем;\n\n— Консультантам по безопасности.",
+     "en": "CISSP is recommended for:\n\n— Cybersecurity specialists;\n\n— Information security managers;\n\n— Information systems architects;\n\n— Security consultants."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Преимущества для работодателей",
+     "en": "Benefits for employers"
+    },
+    "text": {
+     "ru": "Сертификация CISSP также выгодна для работодателей:\n\n— Она повышает доверие к навыкам сотрудников;\n\n— Снижает риски безопасности благодаря квалифицированным специалистам;\n\n— Улучшает защиту данных за счет внедрения передовых практик.\n\nCISSP — это подтверждение знаний и опыта, которое открывает перед профессионалами в информационной безопасности новые карьерные возможности. Детально подготовиться к экзамену поможет наш курс по подготовке к CISSP, который включает вопросы для тренировки, разбор всех доменов и советы по успешной сдаче экзамена.",
+     "en": "CISSP certification also benefits employers:\n\n— It increases confidence in employees' skills;\n\n— It reduces security risks thanks to qualified specialists;\n\n— It improves data protection by introducing best practices.\n\nCISSP is proof of knowledge and experience that opens new career opportunities for information security professionals. Our CISSP exam preparation course will help you prepare thoroughly: it includes practice questions, a review of every domain and tips for passing the exam."
+    }
+   }
+  ],
+  "cover": "",
+  "pinned": false,
+  "registration": false,
+  "status": "published"
+ },
+ {
+  "id": "fddf0df4-f723-5ebd-acce-001dfedeef32",
+  "slug": "bezopasnost-besprovodnyh-setej-wi-fi-osnovnye-ugrozy-i-sposoby-zashhity",
+  "kind": "article",
+  "date": "2024-11-01",
+  "title": {
+   "ru": "Безопасность беспроводных сетей Wi-Fi: основные угрозы и способы защиты",
+   "en": "Wi-Fi security: the main threats and how to protect against them"
+  },
+  "excerpt": {
+   "ru": "Беспроводные сети Wi-Fi широко используются для доступа в интернет, но они также уязвимы к кибератакам, что ставит под угрозу ваши личные данные. Важно понимать потенциальные риски и способы их минимизации.",
+   "en": "Wi-Fi networks are widely used to access the internet, but they are also vulnerable to cyberattacks that put your personal data at risk. It is important to understand the potential risks and how to minimise them."
+  },
+  "blocks": [
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Почему важна безопасность Wi-Fi?",
+     "en": "Why does Wi-Fi security matter?"
+    },
+    "text": {
+     "ru": "Беспроводные сети Wi-Fi широко используются для доступа в интернет, но они также уязвимы к кибератакам, что ставит под угрозу ваши личные данные. Важно понимать потенциальные риски и способы их минимизации.",
+     "en": "Wi-Fi networks are widely used to access the internet, but they are also vulnerable to cyberattacks that put your personal data at risk. It is important to understand the potential risks and how to minimise them."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Основные угрозы безопасности беспроводных сетей",
+     "en": "The main threats to wireless networks"
+    },
+    "text": {
+     "ru": "Wi-Fi сети подвергаются множеству угроз, каждая из которых может серьезно нарушить конфиденциальность и целостность ваших данных. Среди основных угроз безопасности Wi-Fi выделяются следующие:\n\n— Атаки «человек посередине» (MITM) — злоумышленник может перехватить данные, получив доступ к конфиденциальной информации.\n\n— Фишинговые сети — поддельные точки доступа вводят пользователя в заблуждение, вынуждая подключаться.\n\n— Сниффинг и перехват данных — хакеры используют ПО для прослушивания трафика и извлечения данных.\n\n— Слабые пароли и устаревшие протоколы — легкодоступные пароли и старые стандарты, такие как WEP, недостаточно защищены.\n\nОсвоить тонкости проектирования и безопасности Wi-Fi поможет специализированный курс по проектированию Wi-Fi сетей, включающий стандарты и передовые решения для настройки безопасной сети.",
+     "en": "Wi-Fi networks face many threats, each of which can seriously compromise the confidentiality and integrity of your data. The main Wi-Fi security threats are:\n\n— Man-in-the-middle (MITM) attacks — an attacker can intercept data and gain access to confidential information.\n\n— Phishing networks — fake access points mislead users into connecting to them.\n\n— Sniffing and data interception — hackers use software to eavesdrop on traffic and extract data.\n\n— Weak passwords and outdated protocols — easy-to-guess passwords and old standards such as WEP do not offer enough protection.\n\nA dedicated Wi-Fi network design course, covering the standards and advanced solutions for setting up a secure network, will help you master the finer points of Wi-Fi design and security."
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Защита сети Wi-Fi: основные рекомендации",
+     "en": "Protecting a Wi-Fi network: key recommendations"
+    },
+    "text": {
+     "ru": "— Использование современных протоколов шифрования: важно применять современные методы шифрования, такие как WPA3, которые обеспечивают надежную защиту данных.\n\n— Сложный пароль и регулярная смена: сложный пароль, содержащий цифры, буквы и символы, затрудняет взлом сети. Его регулярная смена также способствует безопасности.\n\n— Скрытие SSID: скрытый SSID делает сеть менее доступной для несанкционированного подключения.\n\n— Фильтрация MAC-адресов: настройка фильтрации позволяет ограничить доступ только для доверенных устройств, повышая безопасность сети.\n\n— Регулярное обновление прошивки роутера: производители выпускают обновления для защиты от новых уязвимостей. Установка актуальных версий прошивки поддерживает высокий уровень безопасности.\n\n— Отключение WPS: протокол WPS упрощает подключение, но также облегчает взлом, поэтому его лучше отключить.\n\nБезопасность беспроводных сетей — это основа защиты данных, ведь через беспроводные сети ежедневно передаются гигабайты информации. Использование современных протоколов шифрования, настройка сложных паролей, скрытие SSID, отключение WPS и подключение через VPN — это лишь часть мер, которые помогут повысить безопасность. Для того, чтобы защитить устройства и конфиденциальные данные вашей компании необходимо иметь специалиста, который может внедрить все необходимые меры для защиты. А подготовить такого специалиста поможет курс по безопасности беспроводных сетей, охватывающий все методы защиты и предотвращения угроз.",
+     "en": "— Use modern encryption protocols: it is important to use modern encryption methods such as WPA3, which protect data reliably.\n\n— A strong password, changed regularly: a complex password containing numbers, letters and symbols makes the network harder to break into. Changing it regularly also improves security.\n\n— Hide the SSID: a hidden SSID makes the network less accessible to unauthorised connections.\n\n— Filter MAC addresses: filtering limits access to trusted devices only, making the network more secure.\n\n— Update the router firmware regularly: manufacturers release updates that protect against new vulnerabilities. Installing current firmware keeps security at a high level.\n\n— Disable WPS: WPS makes connecting easier but also makes breaking in easier, so it is better switched off.\n\nWireless security is the foundation of data protection, since gigabytes of information travel over wireless networks every day. Modern encryption protocols, strong passwords, a hidden SSID, disabled WPS and connecting through a VPN are just some of the measures that improve security. To protect your company's devices and confidential data, you need a specialist who can put all the necessary measures in place, and a wireless network security course that covers every method of protection and threat prevention will help prepare one."
+    }
+   }
+  ],
+  "cover": "",
+  "pinned": false,
+  "registration": false,
+  "status": "published"
  }
 ]

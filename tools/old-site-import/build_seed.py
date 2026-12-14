@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 2 of the import: turns the saved old site (see fetch.py) into the starting content in api/seed/.
 
-    python3 tools/old-site-import/build_seed.py           # writes vendors, categories, courses, dates and redirects
+    python3 tools/old-site-import/build_seed.py           # writes vendors, categories, courses, dates and redirects (blog posts included)
     python3 tools/old-site-import/build_seed.py --check   # only prints what it would write and what looks odd
 
 What comes from the old site: course names in both languages, codes, durations, prices, upcoming dates,
@@ -341,6 +341,11 @@ def main():
         '/en/citrix-authorized-courses': '/en/courses?v=citrix', '/en/netapp-authorized-courses': '/en/courses?v=netapp',
         '/en/about_us': '/en/about', '/en/contacts': '/en#contacts',
     })
+    # Blog posts keep their slug as news items (build_news.py): /2025/02/21/<slug>/ becomes /news/<slug>
+    posts_file = os.path.join(CACHE, 'content', 'posts.json')
+    if os.path.exists(posts_file):
+        for p in json.load(open(posts_file, encoding='utf-8')):
+            redirects[re.sub(r'^https?://[^/]+', '', p['link']).rstrip('/')] = f"/news/{p['slug']}"
     # A redirect must not start at an address the new site serves itself, nor point at itself
     shown = {c['slug'] for c in out_courses if c['published']}
     live = {f'/courses/{s}' for s in shown} | {f'/en/courses/{s}' for s in shown} | {'/courses', '/en/courses', '/about', '/en/about', '/schedule', '/news'}

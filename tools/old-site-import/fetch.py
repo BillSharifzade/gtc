@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Step 1 of the import: saves what the old site (greentraincenter.com, WordPress) knows about its courses.
+"""Step 1 of the import: saves what the old site (greentraincenter.com, WordPress) knows about its courses and its blog.
 
     python3 tools/old-site-import/fetch.py            # into .tmp/old-site/ (resumable; about an hour, the old server is slow)
+    python3 tools/old-site-import/fetch.py --posts    # only the blog posts (a few seconds), for build_news.py
 
 It reads the course and category lists from the WordPress content API and then every course page,
-one request at a time. Nothing is written to the old site.
+one request at a time, plus the blog posts. Nothing is written to the old site.
 
-The old site's HTTPS certificate expired on 2026-12-08. Until it is renewed, run with OLD_SITE_INSECURE=1
-to read the site without checking the certificate.
+The old site's HTTPS certificate expired on 2026-12-08 and was renewed by 2026-12-14. If it lapses again,
+OLD_SITE_INSECURE=1 reads the site without checking the certificate.
 """
 import json, os, subprocess, sys, time
 
@@ -31,6 +32,13 @@ def all_of(base, lang, fields):
         time.sleep(0.4)
     return out
 
+def fetch_posts():
+    """The blog (Russian only): build_news.py turns its posts into news items of the kind «Статья»."""
+    posts = get_json(f'{SITE}/wp-json/wp/v2/posts?per_page=100&_fields=id,slug,link,date,title,excerpt,content')
+    os.makedirs(os.path.join(OUT, 'content'), exist_ok=True)
+    json.dump(posts, open(os.path.join(OUT, 'content', 'posts.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f'blog: {len(posts)} posts', flush=True)
+
 def main():
     os.makedirs(os.path.join(OUT, 'pages'), exist_ok=True)
     fields = 'id,slug,link,title,lang,translations,course_category,featured_media,date,modified,status,menu_order'
@@ -39,6 +47,7 @@ def main():
     cats = {c['id']: c for lang in ('ru', 'en') for c in all_of('course_category', lang, 'id,slug,name,parent,count,link')}
     json.dump(list(cats.values()), open(os.path.join(OUT, 'categories.json'), 'w'), ensure_ascii=False, indent=1)
     print(f'lists: {len(courses)} courses, {len(cats)} categories', flush=True)
+    fetch_posts()
     ok = had = bad = 0
     for c in courses:
         fn = os.path.join(OUT, 'pages', f"{c['id']}.html")
@@ -55,4 +64,4 @@ def main():
     if bad: sys.exit(1)
 
 if __name__ == '__main__':
-    main()
+    fetch_posts() if '--posts' in sys.argv[1:] else main()

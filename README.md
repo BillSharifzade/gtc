@@ -76,16 +76,18 @@ docker compose -f compose.prod.yaml run --rm api gtc-api user add owner@example.
 
 ## Content from the old site
 
-The starting content in `api/seed/` (vendors, categories, courses, upcoming dates, redirects from old addresses) is built from the old WordPress site, greentraincenter.com:
+The starting content in `api/seed/` (vendors, categories, courses, upcoming dates, redirects from old addresses, and the blog's articles in `news.json`) is built from the old WordPress site, greentraincenter.com:
 
 ```bash
-OLD_SITE_INSECURE=1 python3 tools/old-site-import/fetch.py   # saves the old site's course data into .tmp/old-site/ (about an hour; resumable)
+python3 tools/old-site-import/fetch.py                       # saves the old site's courses and blog into .tmp/old-site/ (about an hour; resumable)
 python3 tools/old-site-import/build_seed.py --check          # shows what would be written and what looks odd
-python3 tools/old-site-import/build_seed.py                  # writes api/seed/*.json
+python3 tools/old-site-import/build_seed.py                  # writes vendors, categories, courses, dates and redirects
+python3 tools/old-site-import/build_news.py                  # writes news.json: the blog posts as articles («Статья»)
 cd api && cargo run -- seed --reset                          # loads it (keeps applications and accounts)
 ```
 
-- `OLD_SITE_INSECURE=1` skips the certificate check: the old site's certificate expired on 2026-12-08. Drop it once the certificate is renewed.
+- The old site's certificate expired on 2026-12-08 and was renewed by 2026-12-14. If it lapses again, `OLD_SITE_INSECURE=1` in front of `fetch.py` skips the check. `fetch.py --posts` saves only the blog, in seconds.
+- The blog is in Russian only. Its English is written by hand in `tools/old-site-import/news_en.json`, block for block; `build_news.py` stops if a post and its translation stop matching. List items become paragraphs («— …», «1. …») and links inside the text are dropped, because a text block holds a heading and paragraphs only.
 - Taken from the old site as is: names in both languages, codes, duration, price, dates, «Этот курс поможет», the programme, «Вы научитесь», prerequisites, vendor and category. English courses whose Russian version is unpublished there are imported hidden.
 - Not on the old site and set by rule in `build_seed.py`: the level, the subject area, and the exam number (only where the text names it). Course pictures: the old site shows one shared classroom photo for every course, so courses keep the drawn cover.
 - Every old course and category address, in both languages, becomes a redirect to its new page.

@@ -106,7 +106,7 @@ export const en: Dict = {
     title: 'News and events',
     lead: 'Events and photo reports, vendor and certification news, and announcements of what is coming up.',
     all: 'All',
-    kinds: { event: 'Event', report: 'Photo report', vendor: 'Vendor news', announce: 'Announcement' },
+    kinds: { event: 'Event', report: 'Photo report', vendor: 'Vendor news', announce: 'Announcement', article: 'Article' },
     photos: 'photo report',
     registration: 'registration',
     emptyTitle: 'Nothing here yet',

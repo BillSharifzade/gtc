@@ -38,8 +38,8 @@ const CFG = {
 } as const;
 const AFTER_SAVE = ['/dashboard', '/feed', '/media'];
 
-const NKIND: Record<NewsKind, string> = { event: 'Мероприятие', report: 'Фотоотчёт', vendor: 'Вендоры', announce: 'Анонс' };
-const NKIND_ICON: Record<NewsKind, string> = { event: 'calendar', report: 'image', vendor: 'award', announce: 'megaphone' };
+const NKIND: Record<NewsKind, string> = { event: 'Мероприятие', report: 'Фотоотчёт', vendor: 'Вендоры', announce: 'Анонс', article: 'Статья' };
+const NKIND_ICON: Record<NewsKind, string> = { event: 'calendar', report: 'image', vendor: 'award', announce: 'megaphone', article: 'book' };
 // A page lives at /<address>, where the site's own sections already are
 const RESERVED = ['courses', 'schedule', 'news', 'admin', 'preview', 'api', 'media', 'hooks', 'fonts', 'ru', 'en', 'sitemap', 'robots'];
 const TAKEN = 'Такой адрес уже занят.';

@@ -6,7 +6,7 @@ import { longDate } from '@/lib/format';
 import { inDays } from '@/lib/ui';
 import type { Locale, NewsCard as NewsCardT, NewsKind } from '@/lib/types';
 
-const KIND_ICON: Record<NewsKind, string> = { event: 'calendar', report: 'image', vendor: 'award', announce: 'megaphone' };
+const KIND_ICON: Record<NewsKind, string> = { event: 'calendar', report: 'image', vendor: 'award', announce: 'megaphone', article: 'book' };
 const VENDOR_WORDS = ['cisco', 'vmware', 'fortinet', 'huawei', 'pearson', 'comptia'];
 const vendorIn = (n: { title: string; excerpt: string }) => VENDOR_WORDS.find(v => hasLogo(v) && `${n.title} ${n.excerpt}`.toLowerCase().includes(v));
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

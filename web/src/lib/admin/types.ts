@@ -45,7 +45,7 @@ export type Block =
   | { type: 'stats' };
 export type BlockType = Block['type'];
 export type DocStatus = 'draft' | 'published';
-export type NewsKind = 'event' | 'report' | 'vendor' | 'announce';
+export type NewsKind = 'event' | 'report' | 'vendor' | 'announce' | 'article';
 export type NewsDoc = {
   id: string; slug: string; kind: NewsKind; date: string; title: Loc; excerpt: Loc; cover: string;
   pinned: boolean; registration: boolean; status: DocStatus; blocks: Block[]; seo: Seo; created_at: string; updated_at: string;

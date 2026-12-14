@@ -12,12 +12,12 @@
    {
     "type": "hero",
     "heading": {
-     "ru": "О Green Train Center",
-     "en": "About Green Train Center"
+     "ru": "Добро пожаловать в Green Train Center",
+     "en": "Welcome to Green Train Center"
     },
     "text": {
-     "ru": "Сеть тренинга и консалтинга для IT-специалистов: четыре офиса в Центральной Азии, авторизованные курсы вендоров и центр тестирования Pearson VUE.",
-     "en": "A training and consulting network for IT professionals: four offices in Central Asia, authorized vendor courses and a Pearson VUE test center."
+     "ru": "Профессиональная сеть тренинга и консалтинга. Учебный центр GTC завоевал репутацию лидирующей обучающей компании за сложные сетевые проекты как в области консалтинга, так и в области IT-обучения.",
+     "en": "A professional training and consulting network. The GTC Training Center has earned a reputation as a leading training company for complex network projects, in both consulting and IT training."
     }
    },
    {
@@ -27,8 +27,8 @@
      "en": "What we do"
     },
     "text": {
-     "ru": "Учим сетевых инженеров, системных администраторов и специалистов по информационной безопасности — по официальным программам Cisco, VMware и Fortinet и по собственным курсам центра.\n\nЗанятия ведут сертифицированные тренеры. Слушатели работают с реальным оборудованием и в виртуальных лабораториях, а сертификационный экзамен можно сдать здесь же.",
-     "en": "We train network engineers, system administrators and information security specialists — using the official Cisco, VMware and Fortinet programs and the center’s own courses.\n\nClasses are taught by certified instructors. Students work with real equipment and in virtual labs, and the certification exam can be taken right here."
+     "ru": "Наряду с курсами собственной разработки Green Train Center предлагает курсы Cisco, VMware, Fortinet, Huawei, Citrix и NetApp: маршрутизация и коммутация, проектирование сетей, курсы для операторов связи. Специальные тренинги по голосовым технологиям, IT-безопасности, беспроводным и оптическим технологиям, а также по системам хранения данных дополняют предложение центра.\n\nСпектр консалтинговых услуг, независимых от вендоров, включает широкий диапазон задач — от предварительного анализа и оценки проекта до дизайна самых современных сетевых решений.",
+     "en": "Along with its own courses, Green Train Center offers Cisco, VMware, Fortinet, Huawei, Citrix and NetApp training: routing and switching, network design, and courses for telecom operators. Special training in voice technologies, IT security, wireless and optical technologies, and data storage systems completes the offer.\n\nOur vendor-independent consulting covers a wide range of tasks, from preliminary analysis and project assessment to the design of state-of-the-art network solutions."
     }
    },
    {
@@ -45,12 +45,23 @@
    {
     "type": "text",
     "heading": {
-     "ru": "Как проходят занятия",
-     "en": "How classes are held"
+     "ru": "Наша миссия",
+     "en": "Our mission"
     },
     "text": {
-     "ru": "Очно в наших офисах в Алматы, Бишкеке, Ташкенте и Душанбе или онлайн с тренером в прямом эфире. Для компаний собираем закрытые группы под их задачи и оборудование.",
-     "en": "In person at our offices in Almaty, Bishkek, Tashkent and Dushanbe, or online with a live instructor. For companies, we put together private groups tailored to their goals and equipment."
+     "ru": "«Помогать организациям и предприятиям по всему миру удовлетворять растущие требования бизнеса путём улучшения профессиональной компетенции и эффективности сотрудников. Именно поэтому приоритетом учебного центра является качество оказываемых услуг: от квалификации инструктора и обучающей программы до максимально комфортных учебных классов и гибкого подхода к расписанию».\n\nДаниил Кириллов, руководитель Учебного центра GTC",
+     "en": "“Helping organizations and enterprises around the world meet growing business demands by improving the professional competence and efficiency of their employees. That is why the training center’s priority is the quality of its services: from the qualifications of the instructor and the training program to the most comfortable classrooms and a flexible approach to the schedule.”\n\nDaniil Kirillov, head of the GTC Training Center"
+    }
+   },
+   {
+    "type": "text",
+    "heading": {
+     "ru": "Как мы работаем",
+     "en": "How we work"
+    },
+    "text": {
+     "ru": "У нас значительный опыт в управлении и реализации высокотехнологичных проектов для партнёров и заказчиков. Объединяя тренинг и консалтинг, мы проводим курсы без отрыва от работы и консультируем специалистов заказчика на рабочем месте.\n\nРегулярные вебинары по самым разным технологиям помогают нашим заказчикам быть в курсе современных решений и точнее выбирать нужные тренинги.\n\nЗанятия проходят очно в наших офисах в Алматы, Бишкеке, Ташкенте и Душанбе или онлайн.",
+     "en": "We have significant experience in managing and delivering high-tech projects for partners and customers. Combining training and consulting, we run courses alongside work and advise the customer’s specialists at their workplace.\n\nRegular webinars on a wide range of technologies help our customers keep up with the latest solutions and choose the right training more accurately.\n\nClasses are held in person at our offices in Almaty, Bishkek, Tashkent and Dushanbe, or online."
     }
    },
    {
