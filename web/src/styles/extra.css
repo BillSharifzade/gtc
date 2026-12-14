@@ -18,7 +18,7 @@ html.loaded .pre{visibility:hidden;pointer-events:none;transition:clip-path 1s c
 .btn[aria-busy=true]{opacity:.7;pointer-events:none}
 
 /* The departures board row and cards are links: keep them free of underline and inherit colour */
-.board__list a,.dir,.ncard a,.nmini{color:inherit}
+.board__list a,a.dir,.ncard a,.nmini{color:inherit}
 
 /* Catalog list rows are links inside a bordered box */
 .clist>a:last-child{border-bottom:0}
@@ -69,3 +69,11 @@ html.loaded .pre{visibility:hidden;pointer-events:none;transition:clip-path 1s c
 [data-theme=dark] .nk-article{--k:#5ec8dc}
 /* The kind icon on a cover without a photo sits in the middle: site.css places every direct svg of .ncover in the corner, like the mark */
 .ncover>.i{position:static}
+
+/* Frosted glass falls back to a nearly solid surface where the browser cannot blur, or the visitor asks for less transparency */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  :root,[data-theme=dark]{--glass:color-mix(in srgb,var(--bg) 95%,transparent);--glass-solid:var(--bg)}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root,[data-theme=dark]{--glass:color-mix(in srgb,var(--bg) 95%,transparent);--glass-solid:var(--bg)}
+}
