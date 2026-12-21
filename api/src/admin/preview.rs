@@ -19,7 +19,7 @@ pub struct Draft {
 }
 
 pub async fn put(State(st): State<AppState>, user: User, Json(input): Json<Draft>) -> Result<Json<Value>, ApiError> {
-    if !["design", "texts", "page", "news", "course"].contains(&input.kind.as_str()) || !input.data.is_object() {
+    if !["design", "texts", "footer", "dict", "page", "news", "course"].contains(&input.kind.as_str()) || !input.data.is_object() {
         return Err(ApiError::Invalid("draft".into()));
     }
     let key: Uuid = sqlx::query_scalar(

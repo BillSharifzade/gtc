@@ -24,7 +24,7 @@ const kindLabel = (d: Dict, c: Course) => (c.vendor.kind === 'own' ? d.course.ki
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const c = await getCourse(locale, slug), d = getDict(locale);
+  const [site, c] = await Promise.all([getSite(locale), getCourse(locale, slug)]), d = getDict(locale, site);
   if (!c) return { title: d.meta.notFoundTitle };
   return pageMeta(locale, `/courses/${c.slug}`, {
     title: c.seo.title || clip(fmt(d.meta.courseTitle, { name: `${c.code ? `${c.code}: ` : ''}${c.subtitle || c.title}` }), 70),
@@ -105,7 +105,7 @@ export default async function CoursePage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const [site, c] = await Promise.all([getSite(locale), getCourse(locale, slug)]);
   if (!c) notFound();
-  const d = getDict(locale), t = d.course, offices = site.offices;
+  const d = getDict(locale, site), t = d.course, offices = site.offices;
   const open = c.sessions.filter(s => seatState(s) !== 'full'), first = open[0];
   const topics = c.program.reduce((n, m) => n + m.topics.length, 0), pr = price(locale, c.price, c.currency);
   // A programme given as a plain list of topics has nothing to unfold

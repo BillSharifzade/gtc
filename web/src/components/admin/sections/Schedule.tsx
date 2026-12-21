@@ -5,6 +5,7 @@ import { del, post, put } from '@/lib/admin/api';
 import { MODES, WD, addDays, cap, count, ddmmyyyy, longDay, monthOf, rangeOf, ru, today, weekdayOf } from '@/lib/admin/fmt';
 import { refresh, useLoad } from '@/lib/admin/store';
 import type { Course, Mode, Office, Session, Vendor } from '@/lib/admin/types';
+import { Shown, useShown } from '../Shown';
 import { Empty, Field, Icon, LoadState, Modal, NumField, PageHead, Pill, Seg, SelectField, SureButton, SwitchRow, TextField, fail, toast, type Option } from '../ui';
 
 type Row = Session & { taken: number };
@@ -58,7 +59,7 @@ function SessionForm({ row, courses, offices, vendors, onClose }: { row: Row | n
         <Field label="Последний день"><p className="ro">{end ? ddmmyyyy(end) : '—'}</p></Field>
       </div>
       {course && end ? <p className="hint">Курс идёт {count(course.days, ['день', 'дня', 'дней'])}: {WD[weekdayOf(f.starts_on)]} {longDay(f.starts_on)} – {WD[weekdayOf(end)]} {longDay(end)}.{weekend ? ' Обратите внимание: первый день выпадает на выходной.' : ''}</p> : null}
-      <SelectField label="Где проходит" value={f.where} onChange={v => set({ where: v })} options={[...offices.map(o => [o.id, ru(o.city)] as Option), ['online', 'Онлайн']]} />
+      <SelectField label="Где проходит" value={f.where} onChange={v => set({ where: v })} options={[...offices.map(o => [o.id, o.hidden ? `${ru(o.city)} — офис скрыт, дата не будет видна` : ru(o.city)] as Option), ['online', 'Онлайн']]} />
       {f.where !== 'online' ? <Field label="Формат"><Seg value={f.mode} onChange={mode => set({ mode })} options={(Object.keys(MODES) as Mode[]).map(m => [m, cap(MODES[m])])} label="Формат" /></Field> : null}
       <SwitchRow title="Считать места автоматически" hint="Каждая заявка на эту дату со статусом «Записан» занимает место — вручную ничего менять не нужно." checked={f.auto_seats} onChange={auto_seats => set({ auto_seats })} />
       <div className="grid2">
@@ -73,6 +74,7 @@ export function Schedule() {
   const sessions = useLoad<Row[]>('/r/sessions'), courses = useLoad<Course[]>('/r/courses'), offices = useLoad<Office[]>('/r/offices'), vendors = useLoad<Vendor[]>('/r/vendors');
   // undefined: closed; null: a new date; a row: editing it
   const [form, setForm] = useState<Row | null | undefined>(undefined);
+  const shown = useShown();
   if (!sessions.data || !courses.data || !offices.data || !vendors.data) {
     const failed = [sessions, courses, offices, vendors].find(x => x.error);
     return <div className="apage"><LoadState error={failed?.error} retry={failed?.reload} /></div>;
@@ -86,6 +88,7 @@ export function Schedule() {
     if (last?.[0] === m) last[1].push(s); else groups.push([m, [s]]);
   }
   const add = <button type="button" className="btn btn-primary" onClick={() => setForm(null)} disabled={!courses.data.length}><Icon name="plus" /> Добавить дату</button>;
+  const toggle = (s: Row, on: boolean) => shown.run(s.id, on, async () => { await put(`/r/sessions/${s.id}`, { hidden: !on }); await sessions.reload(); refresh('/dashboard', '/feed'); }, on ? 'Дата снова на сайте' : 'Дата скрыта с сайта — заявки на неё больше не принимаются');
   return (
     <div className="apage">
       <PageHead title="Расписание" sub="Эти даты посетители видят на сайте — в табло на главной, в расписании и на страницах курсов. Места можно считать вручную или автоматически по заявкам.">{add}</PageHead>
@@ -93,20 +96,22 @@ export function Schedule() {
         <section className="acard agroup" key={month}>
           <div className="acard__head"><h2>{month}</h2><span className="label">{count(list.length, ['курс', 'курса', 'курсов'])}</span></div>
           <table className="atable atable--fixed">
-            <colgroup><col style={{ width: 150 }} /><col /><col className="hm" style={{ width: 190 }} /><col className="hm" style={{ width: 160 }} /><col style={{ width: 170 }} /></colgroup>
+            <colgroup><col style={{ width: 150 }} /><col /><col className="hm" style={{ width: 170 }} /><col className="hm" style={{ width: 230 }} /><col style={{ width: 170 }} /></colgroup>
             <thead><tr><th>Даты</th><th>Курс</th><th className="hm">Где</th><th className="hm">Места</th><th className="r">На сайте</th></tr></thead>
             <tbody>
               {list.map(s => {
                 const c = byId.get(s.course_id)!, end = addDays(s.starts_on, c.days - 1), office = offices.data!.find(o => o.id === s.office_id);
                 const hidden = !c.published ? 'курс скрыт с сайта' : !c.show_schedule ? 'не показан в расписании' : '';
-                const [tone, label] = statusOf(s);
+                const [tone, label] = statusOf(s), on = shown.on(s.id, !s.hidden);
+                // Shown but still not seen: the course or the office is hidden
+                const why = !c.published ? 'курс скрыт' : office?.hidden ? 'офис скрыт' : '';
                 return (
-                  <tr key={s.id} className="click" onClick={() => setForm(s)}>
+                  <tr key={s.id} className={on && !why ? 'click' : 'click is-off'} onClick={() => setForm(s)}>
                     <td className="num">{rangeOf(s.starts_on, end)}<small>{WD[weekdayOf(s.starts_on)]} – {WD[weekdayOf(end)]}</small></td>
                     <td><button type="button" className="linkbtn" onClick={e => { e.stopPropagation(); setForm(s); }}>{ru(c.title)}</button><small>{c.code || ru(vendors.data!.find(v => v.id === c.vendor_id)?.name)}{hidden ? ` · ${hidden}` : ''}</small></td>
                     <td className="hm">{office ? ru(office.city) : 'Онлайн'}<small>{office ? MODES[s.mode] : 'с тренером в прямом эфире'}</small></td>
-                    <td className="hm"><div className="seats"><span>{s.taken} из {s.seats}{s.auto_seats ? ' · авто' : ''}</span><span className="progress" style={{ '--v': Math.min(1, s.taken / s.seats) } as React.CSSProperties}><i /></span></div></td>
-                    <td className="r"><Pill tone={tone}>{label}</Pill></td>
+                    <td className="hm"><div className="seats"><span>{s.taken} из {s.seats}{s.auto_seats ? ' · авто' : ''} · <Pill tone={tone}>{label}</Pill></span><span className="progress" style={{ '--v': Math.min(1, s.taken / s.seats) } as React.CSSProperties}><i /></span></div></td>
+                    <td className="r"><Shown on={on} busy={shown.busy(s.id)} onChange={v => void toggle(s, v)} label={`Показывать дату ${rangeOf(s.starts_on, end)} курса ${ru(c.title)} на сайте`} off="Скрыта" note={on && why ? `но ${why}` : ''} /></td>
                   </tr>
                 );
               })}

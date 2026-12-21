@@ -15,10 +15,10 @@ export default async function PreviewPage({ params }: Props) {
   if (!isLocale(locale)) notFound();
   const found = await draftSite(locale, key);
   if (!found) notFound();
-  const { site, draft } = found, d = getDict(locale), today = todayISO();
+  const { site, draft } = found, d = getDict(locale, site), today = todayISO();
 
-  // Design and home-page texts are previewed on the home page
-  if (draft.kind === 'design' || draft.kind === 'texts') return <HomeBody data={await loadHome(locale, site)} />;
+  // Design, home-page texts, the footer and interface texts are previewed on the home page
+  if (draft.kind === 'design' || draft.kind === 'texts' || draft.kind === 'footer' || draft.kind === 'dict') return <HomeBody data={await loadHome(locale, site)} />;
   if (draft.kind === 'page') return <PageArticle p={{ title: draft.data.title ?? '', blocks: draft.data.blocks ?? [] }} site={site} d={d} locale={locale} />;
   if (draft.kind === 'news') {
     const n = draft.data, date = n.date || today;

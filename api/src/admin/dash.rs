@@ -24,14 +24,14 @@ pub async fn dashboard(State(st): State<AppState>, user: User) -> Result<Json<Va
               from leads l order by l.created_at desc limit 5) r) else '[]'::jsonb end,
           'next', (select jsonb_build_object('id', s.id, 'starts_on', s.starts_on, 'ends_on', s.starts_on + (c.days - 1), 'seats', s.seats, 'booked', session_booked(s),
                      'title', c.title->>'ru', 'office', (select o.city->>'ru' from offices o where o.id = s.office_id))
-                   from course_sessions s join courses c on c.id = s.course_id, today where s.starts_on >= today.d and c.published order by s.starts_on limit 1),
+                   from course_sessions s join courses c on c.id = s.course_id, today where s.starts_on >= today.d and course_public(c) and session_public(s) order by s.starts_on limit 1),
           'few', (select coalesce(jsonb_agg(jsonb_build_object('name', coalesce(nullif(c.code, ''), c.title->>'ru'), 'starts_on', s.starts_on, 'left', s.seats - session_booked(s)) order by s.starts_on), '[]'::jsonb)
                   from course_sessions s join courses c on c.id = s.course_id, today
-                  where s.starts_on >= today.d and c.published and s.seats - session_booked(s) between 1 and 4),
-          'no_price', (select count(*) from courses where published and price is null),
-          'no_program', (select count(*) from courses where published and jsonb_array_length(program) = 0),
+                  where s.starts_on >= today.d and course_public(c) and session_public(s) and s.seats - session_booked(s) between 1 and 4),
+          'no_price', (select count(*) from courses c where course_public(c) and c.price is null),
+          'no_program', (select count(*) from courses c where course_public(c) and jsonb_array_length(c.program) = 0),
           'drafts', (select count(*) from pages where status <> 'published') + (select count(*) from news where status <> 'published'),
-          'courses', (select count(*) from courses where published)
+          'courses', (select count(*) from courses c where course_public(c))
         )
         "#,
     )

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const site = await getSite(locale), seo = site.settings.seo.pages.home;
-  return pageMeta(locale, '/', { title: seo?.title || getDict(locale).meta.siteName, description: seo?.description || clip(site.settings.texts.lead, 160), index: seo?.index !== false });
+  return pageMeta(locale, '/', { title: seo?.title || getDict(locale, site).meta.siteName, description: seo?.description || clip(site.settings.texts.lead, 160), index: seo?.index !== false });
 }
 
 export default async function HomePage({ params }: Props) {

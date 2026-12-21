@@ -5,7 +5,9 @@ import { useState, type ReactNode } from 'react';
 import { put } from '@/lib/admin/api';
 import { ru, same } from '@/lib/admin/fmt';
 import { remember, refresh, useLoad } from '@/lib/admin/store';
-import type { Lang, Loc, Office, Settings, Texts as TextsT } from '@/lib/admin/types';
+import type { HeroBadges, Lang, Loc, Office, Settings, Texts as TextsT } from '@/lib/admin/types';
+import { en as dictEn } from '@/dict/en';
+import { ru as dictRu } from '@/dict/ru';
 import type { SectionProps } from '../Admin';
 import { A, useDirty } from '../nav';
 import { usePicker } from '../Picker';
@@ -99,6 +101,44 @@ function Team({ t, set, offices }: BlockProps) {
     </Field>
   );
 }
+/** The three badges beside the first screen's heading. An empty field shows the standard text, given as the placeholder. */
+function Badges({ value, onChange }: { value: HeroBadges | undefined; onChange: (v: HeroBadges) => void }) {
+  const { lang } = useLang(), std = (lang === 'ru' ? dictRu : dictEn).hero, b = value ?? {};
+  const part = <K extends keyof HeroBadges>(k: K, p: Partial<NonNullable<HeroBadges[K]>>) => onChange({ ...b, [k]: { ...b[k], ...p } });
+  const n = b.trained?.value;
+  return (
+    <Field label="Плашки справа от заголовка" hint={<>Пустое поле — стандартный текст (он виден серым). Все плашки разом выключаются во <A className="link" href="/admin/design">Внешнем виде</A>.</>}>
+      <div className="mods">
+        <div className="mod">
+          <SwitchRow kind="drow" title="Авторизованные курсы" checked={b.auth?.on !== false} onChange={on => part('auth', { on })} />
+          {b.auth?.on === false ? null : <>
+            <LocInput value={b.auth?.title} onChange={title => part('auth', { title })} label="Заголовок плашки об авторизации" maxLength={40} placeholder={std.badgeAuth} />
+            <LocInput value={b.auth?.sub} onChange={sub => part('auth', { sub })} label="Подпись плашки об авторизации" maxLength={60} placeholder={std.badgeAuthSub} />
+          </>}
+        </div>
+        <div className="mod">
+          <SwitchRow kind="drow" title="Число обученных" checked={b.trained?.on !== false} onChange={on => part('trained', { on })} />
+          {b.trained?.on === false ? null : <>
+            <div className="statrow statrow--2">
+              <input className="input" type="number" min={0} max={10000000} value={n ?? ''} placeholder="10000" aria-label="Число обученных"
+                onChange={e => part('trained', { value: e.target.value === '' ? undefined : Math.min(10000000, Math.max(0, Math.round(Number(e.target.value) || 0))) })} />
+              <input className="input" value={b.trained?.suffix ?? '+'} maxLength={3} aria-label="Знак после числа" onChange={e => part('trained', { suffix: e.target.value })} />
+            </div>
+            <LocInput value={b.trained?.label} onChange={label => part('trained', { label })} label="Подпись под числом" maxLength={40} placeholder={std.badgeTrained} />
+          </>}
+        </div>
+        <div className="mod">
+          <SwitchRow kind="drow" title="Pearson VUE" checked={b.vue?.on !== false} onChange={on => part('vue', { on })} />
+          {b.vue?.on === false ? null : <>
+            <LocInput value={b.vue?.title} onChange={title => part('vue', { title })} label="Заголовок плашки Pearson VUE" maxLength={40} placeholder={std.badgeVue} />
+            <LocInput value={b.vue?.sub} onChange={sub => part('vue', { sub })} label="Подпись плашки Pearson VUE" maxLength={60} placeholder={std.badgeVueSub} />
+          </>}
+        </div>
+      </div>
+    </Field>
+  );
+}
+
 const telegramOk = (s: string) => !s || /^https:\/\/t\.me\/[\w+/-]+$/i.test(s);
 const emailOk = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
 
@@ -110,6 +150,7 @@ const BLOCKS: Record<string, [string, string, string, (p: BlockProps) => ReactNo
       <LocField label="Заголовок" value={t.h1} onChange={h1 => set({ h1 })} maxLength={60} hint="Коротко, до 4–5 слов." />
       <LocField label={<>Продолжение заголовка {opt('зелёным')}</>} value={t.h1b} onChange={h1b => set({ h1b })} maxLength={80} />
       <LocField area rows={4} label="Текст под заголовком" value={t.lead} onChange={lead => set({ lead })} maxLength={320} />
+      <Badges value={t.badges} onChange={badges => set({ badges })} />
     </>
   )],
   dirs: ['Направления', 'directions', 'dirs', ({ t, set }) => (

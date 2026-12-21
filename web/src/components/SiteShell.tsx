@@ -18,7 +18,7 @@ import type { Locale, Site } from '@/lib/types';
  * no forms, so the page can be redrawn in place after every edit.
  */
 export async function SiteShell({ locale, site, preview, children }: { locale: Locale; site: Site; preview?: boolean; children: React.ReactNode }) {
-  const d = getDict(locale), D = site.settings.design, seo = site.settings.seo;
+  const d = getDict(locale, site), D = site.settings.design, seo = site.settings.seo;
   const bar = D.bar, ga = /^G-[A-Z0-9]{6,12}$/i.test(seo.ga) ? seo.ga : '', ym = /^\d{5,10}$/.test(seo.ym) ? seo.ym : '';
   // Goals reported to the counters (see `goal` in lib/client.ts)
   const goals = Object.entries(seo.goals ?? {}).filter(([, on]) => on).map(([k]) => k).join(' ');

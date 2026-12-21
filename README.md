@@ -73,6 +73,18 @@ docker compose -f compose.prod.yaml run --rm api gtc-api user add owner@example.
 
   Accounts, sign-in sessions, applications, content and uploaded photos all come back.
 - Logs: `docker compose -f compose.prod.yaml logs -f api web caddy`.
+- E-mail through Microsoft 365. The API sends through Microsoft Graph over HTTPS, so the server needs no open mail port (many hosts block them) and the domain's DNS stays as it is. An administrator of the organisation's Microsoft 365:
+  1. In the Microsoft Entra admin center, «App registrations» → «New registration» (e.g. "GTC website", this organisation only). The overview shows the Application (client) ID and the Directory (tenant) ID.
+  2. «Certificates & secrets» → «New client secret». Its value is shown once. A secret expires (at most after 24 months); after that the API log says "Microsoft refused the sign-in" and e-mail stops until a new secret is put in `.env`.
+  3. Allow it to send, in one of two ways:
+     - for one mailbox only (recommended): grant nothing in Entra, and in Exchange Online PowerShell run
+       ```powershell
+       New-ServicePrincipal -AppId <client id> -ObjectId <object id of the app in «Enterprise applications»> -DisplayName "GTC website"
+       New-ManagementScope -Name "GTC website sender" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'info@greentraincenter.com'"
+       New-ManagementRoleAssignment -App <client id> -Role "Application Mail.Send" -CustomResourceScope "GTC website sender"
+       ```
+     - or for any mailbox of the organisation: «API permissions» → «Add a permission» → Microsoft Graph → Application permissions → `Mail.Send`, then «Grant admin consent».
+  4. In `.env`: `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` and `MS_SENDER` (the sending mailbox: a user's or a shared one), then `docker compose -f compose.prod.yaml up -d api` and «Отправить тестовое уведомление» in «Уведомления».
 
 ## Content from the old site
 
@@ -115,7 +127,7 @@ visitor ──► Caddy (HTTPS) ──┬─► web  (Next.js)  ──► api (s
 - **Sections.** Сводка, Заявки (statuses with history, notes, Excel export), Расписание (dates, seats counted by hand or from «Записан» applications), Курсы, Новости, Страницы (built from blocks, drafts, copies), Тексты сайта, Медиатека (photo places, uploads, video links), Отзывы, Внешний вид, Фильтры каталога (vendors, categories, filters, subject areas), SEO и аналитика (snippets, counters, goals, redirects from old addresses), Офисы и контакты, Уведомления, Пользователи.
 - **Two languages.** Every translatable field has a Russian and an English value; the switch at the top of a screen chooses which one is being edited. Empty English falls back to Russian on the site.
 - **Live preview.** Внешний вид, Тексты сайта, Новости and Страницы show the real site with the unsaved draft next to the form. The draft is stored in the `previews` table for a day and rendered at `/preview/<lang>/<key>`; visitors see nothing until it is saved.
-- **Notifications.** Events (new application, status change, few seats left, group full, site changes) go to the bell in the admin panel, to Telegram chats and to e-mail addresses, as set in «Уведомления». A Telegram chat is connected by opening a link the panel gives; e-mail needs `SMTP_URL`.
+- **Notifications.** Events (new application, status change, few seats left, group full, site changes) go to the bell in the admin panel, to Telegram chats and to e-mail addresses, as set in «Уведомления». A Telegram chat is connected by opening a link the panel gives; e-mail needs either Microsoft 365 (`MS_*`) or a mail server (`SMTP_URL`).
 - **Checked on the server.** What the panel refuses, the API refuses too: links and photos that go into the pages, counter ids, time zones, redirects away from the site or from its own sections.
 - **Uploads.** Photos are resized to at most 1920 px, get a 480 px thumbnail and are stored in the media folder. A photo that is shown on the site cannot be deleted.
 
@@ -162,6 +174,9 @@ The admin panel's endpoints are under `/api/v1/admin` and need a signed-in sessi
 | `TELEGRAM_BOT_TOKEN` | api | the bot that sends notifications; chats are connected in the admin panel |
 | `TELEGRAM_CHAT_IDS` | api | optional fixed chats that always get notifications (comma-separated ids) |
 | `SMTP_URL`, `SMTP_FROM` | api | mail server and sender for e-mail notifications, e.g. `smtps://user:password@mail.example.com` |
+| `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` | api | Microsoft 365 app registration for e-mail through Microsoft Graph; when set (with `MS_SENDER`), `SMTP_URL` is not used |
+| `MS_SENDER` | api | the Microsoft 365 mailbox the e-mail is sent from |
+| `MS_LOGIN_URL`, `MS_GRAPH_URL` | api | Microsoft's addresses; changed only in tests |
 | `WEB_URL` | api | the site as the API reaches it, for the cache refresh; defaults to `SITE_URL` |
 | `API_URL` | web | address of the API as the site's server sees it |
 | `SITE_URL` | web, api | public address of the site |

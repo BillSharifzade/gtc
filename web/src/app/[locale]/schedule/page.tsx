@@ -17,7 +17,7 @@ type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const site = await getSite(locale), d = getDict(locale), seo = site.settings.seo.pages.schedule;
+  const site = await getSite(locale), d = getDict(locale, site), seo = site.settings.seo.pages.schedule;
   return pageMeta(locale, '/schedule', { title: seo?.title || `${d.schedule.title} — ${d.meta.siteName}`, description: seo?.description, index: seo?.index !== false });
 }
 
@@ -25,7 +25,7 @@ export default async function SchedulePage({ params, searchParams }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const [site, all, q] = await Promise.all([getSite(locale), getSessions(locale, 'schedule'), searchParams]);
-  const d = getDict(locale), t = d.schedule, today = todayISO();
+  const d = getDict(locale, site), t = d.schedule, today = todayISO();
   // ?city=almaty or ?city=online
   const pick = Array.isArray(q.city) ? q.city[0] : q.city;
   const city = pick === 'online' || site.offices.some(o => o.id === pick) ? pick : undefined;

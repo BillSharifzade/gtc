@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { put } from '@/lib/admin/api';
 import { Icon, useLang } from './ui';
 
-export type PreviewKind = 'design' | 'texts' | 'page' | 'news' | 'course';
+export type PreviewKind = 'design' | 'texts' | 'footer' | 'dict' | 'page' | 'news' | 'course';
 const WIDTH = { desktop: 1280, tablet: 820, phone: 390 } as const;
 type Device = keyof typeof WIDTH;
 const DEVICES: [Device, string, string][] = [['desktop', 'Компьютер', 'monitor'], ['tablet', 'Планшет', 'tablet'], ['phone', 'Телефон', 'mobile']];

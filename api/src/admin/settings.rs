@@ -1,4 +1,4 @@
-//! Site-wide settings: design, home-page texts, catalog filters, photo slots, SEO, notifications.
+//! Site-wide settings: design, home-page texts, the footer, interface texts, catalog filters, photo slots, SEO, notifications.
 
 use axum::{
     Json,
@@ -17,6 +17,8 @@ fn rule(key: &str) -> Option<(Area, &'static str)> {
     match key {
         "design" => Some((Area::Content, "Изменён внешний вид сайта")),
         "texts" => Some((Area::Content, "Опубликованы тексты главной страницы")),
+        "footer" => Some((Area::Content, "Изменён подвал сайта")),
+        "dict" => Some((Area::Content, "Изменены тексты интерфейса")),
         "catalog" => Some((Area::Content, "Изменены фильтры каталога")),
         "slots" => Some((Area::Content, "Заменено фото на главной странице")),
         "seo" => Some((Area::Content, "Изменены настройки SEO и аналитики")),
@@ -82,6 +84,11 @@ fn check_texts(t: &Value) -> Result<(), ApiError> {
             return Err(ApiError::Invalid("email".into()));
         }
     }
+    // The hero badges: the number is counted up by a script, so it must be a number
+    let trained = &t["badges"]["trained"]["value"];
+    if !(trained.is_null() || trained.as_u64().is_some_and(|n| n <= 10_000_000)) {
+        return Err(ApiError::Invalid("badges".into()));
+    }
     for m in t["team"].as_array().into_iter().flatten() {
         let link = m["telegram"].as_str().unwrap_or("");
         if !(link.is_empty() || link.starts_with("https://")) {
@@ -92,6 +99,91 @@ fn check_texts(t: &Value) -> Result<(), ApiError> {
         }
     }
     Ok(())
+}
+
+/// A translatable text: a string, or `{"ru": "...", "en": "..."}` with string values.
+fn is_loc(v: &Value) -> bool {
+    v.is_string() || v.as_object().is_some_and(|o| o.iter().all(|(k, x)| (k == "ru" || k == "en") && x.is_string()))
+}
+
+/// A link the site may print in `href`: our own page, an https address, mail or phone.
+fn link_ok(url: &str) -> bool {
+    let shape = (url.starts_with("https://") && url.len() > 8)
+        || (url.starts_with('/') && !url.starts_with("//"))
+        || (url.starts_with("mailto:") && url.contains('@'))
+        || (url.starts_with("tel:") && url.len() > 5);
+    shape && url.len() <= 300 && !url.chars().any(|c| c.is_whitespace() || c.is_control() || matches!(c, '<' | '>' | '"' | '\'' | '`' | '\\'))
+}
+
+/// Standard footer links that can be hidden.
+const FOOTER_STANDARD: &[&str] = &["catalog", "schedule", "exams", "corporate", "about", "news", "reviews", "offices", "email", "phones"];
+
+/// The footer: the line under the logo, extra links by column, hidden standard links, the copyright line.
+/// Brought to a known shape: the site trusts it.
+fn normalize_footer(f: Value) -> Result<Value, ApiError> {
+    if !f.is_object() {
+        return Err(ApiError::Invalid("footer".into()));
+    }
+    let text = |key: &str| -> Result<Value, ApiError> {
+        match &f[key] {
+            Value::Null => Ok(json!({ "ru": "" })),
+            v if is_loc(v) => Ok(v.clone()),
+            _ => Err(ApiError::Invalid(key.into())),
+        }
+    };
+    let mut links = Vec::new();
+    for l in f["links"].as_array().into_iter().flatten() {
+        let url = l["url"].as_str().unwrap_or("").trim();
+        if !link_ok(url) {
+            return Err(ApiError::Invalid("link".into()));
+        }
+        let label = &l["label"];
+        let named = match label {
+            Value::String(s) => !s.trim().is_empty(),
+            Value::Object(o) => o.get("ru").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty()),
+            _ => false,
+        };
+        if !is_loc(label) || !named {
+            return Err(ApiError::Invalid("label".into()));
+        }
+        let col = l["col"].as_str().filter(|c| ["learn", "center", "contact"].contains(c)).unwrap_or("center");
+        links.push(json!({ "label": label, "url": url, "col": col }));
+    }
+    if links.len() > 30 {
+        return Err(ApiError::Invalid("links".into()));
+    }
+    let mut hide: Vec<&str> = f["hide"].as_array().into_iter().flatten().filter_map(Value::as_str).filter(|h| FOOTER_STANDARD.contains(h)).collect();
+    hide.dedup();
+    Ok(json!({ "blurb": text("blurb")?, "copyright": text("copyright")?, "links": links, "hide": hide }))
+}
+
+/// Interface texts the site writes itself (buttons, menu, headings), replaced in the admin panel:
+/// `{"v": 1, "ru": {"nav.apply": "..."}, "en": {...}}`. The `v` keeps the API from treating it as one translatable
+/// text, so each site gets both maps and picks its own. The site uses an entry only for a text it has and only if
+/// the {placeholders} are kept, so here the shape is checked; blank entries mean "the standard text".
+fn normalize_dict(d: Value) -> Result<Value, ApiError> {
+    if !d.is_object() {
+        return Err(ApiError::Invalid("dict".into()));
+    }
+    let mut out = json!({ "v": 1, "ru": {}, "en": {} });
+    for lang in ["ru", "en"] {
+        let map = match &d[lang] {
+            Value::Null => continue,
+            Value::Object(m) if m.len() <= 1000 => m,
+            _ => return Err(ApiError::Invalid("dict".into())),
+        };
+        for (key, v) in map {
+            let key_ok = key.len() <= 80 && key.split('.').all(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_alphanumeric()));
+            let Some(text) = v.as_str() else { return Err(ApiError::Invalid("dict".into())) };
+            if !key_ok || text.chars().count() > 1000 || text.chars().any(|c| c.is_control() && c != '\n') {
+                return Err(ApiError::Invalid("dict".into()));
+            }
+            if !text.trim().is_empty() {
+                out[lang][key] = json!(text);
+            }
+        }
+    }
+    Ok(out)
 }
 
 /// Photo places on the home page hold library photos only.
@@ -153,6 +245,8 @@ pub async fn put(
     let value = match key.as_str() {
         "design" => normalize_design(input)?,
         "texts" => check_texts(&input).map(|()| input)?,
+        "footer" => normalize_footer(input)?,
+        "dict" => normalize_dict(input)?,
         "slots" => check_slots(&input).map(|()| input)?,
         "seo" => check_seo(&input).map(|()| input)?,
         _ => input,
@@ -205,6 +299,55 @@ mod tests {
         assert_eq!(d["sections"].as_array().unwrap().iter().find(|s| s["id"] == "cta").unwrap()["on"], false);
         assert_eq!(d["bar"]["link"], "next");
         assert!(normalize_design(json!([])).is_err());
+    }
+
+    #[test]
+    fn the_footer_takes_known_columns_and_safe_links() {
+        let f = normalize_footer(json!({
+            "blurb": { "ru": "Учебный центр", "en": "Training centre" },
+            "links": [
+                { "label": { "ru": "Telegram" }, "url": "https://t.me/gtc", "col": "contact" },
+                { "label": "Политика", "url": "/privacy", "col": "nowhere" },
+                { "label": { "ru": "Почта" }, "url": "mailto:info@gtc.example" }
+            ],
+            "hide": ["exams", "exams", "unknown"]
+        }))
+        .unwrap();
+        assert_eq!(f["links"][0]["col"], "contact");
+        assert_eq!(f["links"][1]["col"], "center", "an unknown column becomes «Центр»");
+        assert_eq!(f["hide"], json!(["exams"]));
+        assert_eq!(f["copyright"], json!({ "ru": "" }));
+        for bad in [
+            json!({ "links": [{ "label": "x", "url": "javascript:alert(1)" }] }),
+            json!({ "links": [{ "label": "x", "url": "//evil.example" }] }),
+            json!({ "links": [{ "label": "x", "url": "http://plain.example" }] }),
+            json!({ "links": [{ "label": "x", "url": "https://a.example/\"onmouseover=\"x" }] }),
+            json!({ "links": [{ "label": { "ru": " " }, "url": "https://a.example" }] }),
+            json!({ "links": [{ "label": { "ru": "x", "de": "y" }, "url": "https://a.example" }] }),
+            json!({ "blurb": 5 }),
+            json!([]),
+        ] {
+            assert!(normalize_footer(bad.clone()).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn interface_texts_keep_their_shape() {
+        let d = normalize_dict(json!({ "ru": { "nav.apply": "Записаться", "footer.learn": "  ", "catalog.found.0": "Найден" }, "en": { "nav.apply": "Enroll" } })).unwrap();
+        assert_eq!(d, json!({ "v": 1, "ru": { "nav.apply": "Записаться", "catalog.found.0": "Найден" }, "en": { "nav.apply": "Enroll" } }));
+        assert_eq!(normalize_dict(json!({})).unwrap(), json!({ "v": 1, "ru": {}, "en": {} }), "both languages are always there");
+        for bad in [
+            json!({ "ru": { "nav.apply": 5 } }),
+            json!({ "ru": { "../x": "y" } }),
+            json!({ "ru": { "nav..apply": "y" } }),
+            json!({ "ru": { "nav.apply": "a\u{0000}b" } }),
+            json!({ "ru": "text" }),
+            json!([]),
+        ] {
+            assert!(normalize_dict(bad.clone()).is_err(), "{bad}");
+        }
+        assert!(check_texts(&json!({ "badges": { "trained": { "value": 12000 } } })).is_ok());
+        assert!(check_texts(&json!({ "badges": { "trained": { "value": "lots" } } })).is_err());
     }
 
     #[test]

@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const site = await getSite(locale), d = getDict(locale), seo = site.settings.seo;
+  const site = await getSite(locale), d = getDict(locale, site), seo = site.settings.seo;
   return {
     metadataBase: new URL(SITE_URL),
     title: seo.pages.home?.title || d.meta.siteName,

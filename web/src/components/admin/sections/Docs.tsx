@@ -10,8 +10,9 @@ import type { SectionProps } from '../Admin';
 import { ImageField } from '../Picker';
 import { PreviewFrame } from '../Preview';
 import { SeoCard } from '../SeoCard';
+import { Shown, useShown } from '../Shown';
 import { A, go, useDirty } from '../nav';
-import { Empty, Field, Icon, LangSwitch, LoadState, LocField, PageHead, Pill, SaveBar, Seg, SureButton, SwitchRow, TextField, fail, toast, useLang } from '../ui';
+import { Empty, Field, Icon, LangSwitch, LoadState, LocField, PageHead, SaveBar, Seg, SureButton, SwitchRow, TextField, fail, toast, useLang } from '../ui';
 import { BLOCKS, BlockList, badVideo, firstText, newBlock } from './Blocks';
 
 type Kind = 'news' | 'page';
@@ -101,7 +102,16 @@ function check(kind: Kind, d: Draft, taken: string[]): Errors {
 }
 
 // ---------- lists ----------
-const statusPill = (s: DocStatus) => (s === 'published' ? <Pill tone="on">Опубликована</Pill> : <Pill tone="few">Черновик</Pill>);
+/** «На сайте» / «Черновик» in a list row: hiding keeps the text as a draft, showing publishes it again. */
+function PublishSwitch({ kind, row, reload }: { kind: Kind; row: Row; reload: () => Promise<void> }) {
+  const shown = useShown(), on = shown.on(row.id, row.status === 'published');
+  const toggle = (v: boolean) => shown.run(row.id, v, async () => {
+    await put(`${CFG[kind].path}/${row.id}`, { status: v ? 'published' : 'draft' });
+    await reload();
+    refresh(...AFTER_SAVE);
+  }, v ? 'Опубликовано — уже на сайте' : 'Скрыто с сайта — сохранено черновиком');
+  return <Shown on={on} busy={shown.busy(row.id)} onChange={v => void toggle(v)} label={`Показывать «${ru(row.title) || 'без названия'}» на сайте`} off="Черновик" />;
+}
 const newsDate = (iso: string) => `${longDay(iso)}${iso.slice(0, 4) === today().slice(0, 4) ? '' : ` ${iso.slice(0, 4)}`}`;
 
 /** «Копия» and «Удалить» at the end of a row. */
@@ -140,13 +150,13 @@ export const NewsList: (props: SectionProps) => ReactNode = () => {
       <div className="acard">
         {!data ? <LoadState error={error} retry={reload} /> : data.length ? (
           <table className="atable doclist">
-            <thead><tr><th>Публикация</th><th className="hm">Раздел</th><th className="hm">Дата</th><th className="r">Статус</th></tr></thead>
+            <thead><tr><th>Публикация</th><th className="hm">Раздел</th><th className="hm">Дата</th><th className="r">На сайте</th></tr></thead>
             <tbody>
               {data.map(n => {
                 const href = `/admin/news/${n.id}`;
                 const notes = [n.pinned ? 'Закреплена' : '', n.registration ? 'С регистрацией' : '', clip(ru(n.excerpt), 90)].filter(Boolean).join(' · ');
                 return (
-                  <tr key={n.id} className="click" onClick={() => go(href)}>
+                  <tr key={n.id} className={n.status === 'published' ? 'click' : 'click is-off'} onClick={() => go(href)}>
                     <td>
                       <span className="rowmain">
                         <span className="rowimg">{n.cover ? <img src={n.cover} alt="" loading="lazy" /> : <Icon name={NKIND_ICON[n.kind]} />}</span>
@@ -155,7 +165,7 @@ export const NewsList: (props: SectionProps) => ReactNode = () => {
                     </td>
                     <td className="hm"><span className={`nkind nk-${n.kind}`}>{NKIND[n.kind]}</span></td>
                     <td className="hm nw">{newsDate(n.date)}{n.date >= now ? <small>{inDays(daysTo(n.date))}</small> : null}</td>
-                    <td className="r nw">{statusPill(n.status)}<RowActs kind="news" row={n} list={data} /></td>
+                    <td className="r nw"><PublishSwitch kind="news" row={n} reload={reload} /><RowActs kind="news" row={n} list={data} /></td>
                   </tr>
                 );
               })}
@@ -187,19 +197,19 @@ export const PagesList: (props: SectionProps) => ReactNode = () => {
         <div className="acard__head"><h2>Свои страницы</h2>{data ? <span className="label">{data.length}</span> : null}</div>
         {!data ? <LoadState error={error} retry={reload} /> : data.length ? (
           <table className="atable">
-            <thead><tr><th>Страница</th><th className="hm">Адрес</th><th className="hm">Изменена</th><th className="r">Статус</th></tr></thead>
+            <thead><tr><th>Страница</th><th className="hm">Адрес</th><th className="hm">Изменена</th><th className="r">На сайте</th></tr></thead>
             <tbody>
               {data.map(p => {
                 const href = `/admin/page/${p.id}`;
                 return (
-                  <tr key={p.id} className="click" onClick={() => go(href)}>
+                  <tr key={p.id} className={p.status === 'published' ? 'click' : 'click is-off'} onClick={() => go(href)}>
                     <td>
                       <A className="linkbtn" href={href} onClick={e => e.stopPropagation()}>{ru(p.title) || 'Без названия'}</A>
                       <small>{count(p.blocks.length, ['блок', 'блока', 'блоков'])}{p.in_menu ? ' · в меню сайта' : ''}</small>
                     </td>
                     <td className="hm num">/{p.slug}</td>
                     <td className="hm nw">{ago(p.updated_at)}</td>
-                    <td className="r nw">{statusPill(p.status)}<RowActs kind="page" row={p} list={data} /></td>
+                    <td className="r nw"><PublishSwitch kind="page" row={p} reload={reload} /><RowActs kind="page" row={p} list={data} /></td>
                   </tr>
                 );
               })}

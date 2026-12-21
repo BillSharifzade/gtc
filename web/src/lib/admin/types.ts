@@ -11,12 +11,14 @@ export type User = { id: string; email: string; name: string; role: Role };
 export type UserRow = User & { active: boolean; created_at: string; last_login_at: string | null };
 
 export type VendorFilters = { cat: boolean; dir: boolean; lvl: boolean; len: boolean; ex: boolean; dated: boolean };
-export type Vendor = { id: string; position: number; name: Loc; description: Loc; kind: 'authorized' | 'technology' | 'own'; filters: VendorFilters };
-export type Category = { id: string; vendor_id: string; position: number; name: Loc };
-export type Direction = { id: string; position: number; name: Loc; icon: string };
+export type Vendor = { id: string; position: number; name: Loc; description: Loc; kind: 'authorized' | 'technology' | 'own'; filters: VendorFilters; hidden: boolean };
+export type Category = { id: string; vendor_id: string; position: number; name: Loc; hidden: boolean };
+export type Direction = { id: string; position: number; name: Loc; icon: string; hidden: boolean };
 export type Office = {
   id: string; position: number; city: Loc; country: Loc; address: Loc; tz: string;
-  phone: string; phone_cc: string; telegram: string; whatsapp: string;
+  phone: string; phone2: string; phone_cc: string; telegram: string; whatsapp: string; note: Loc;
+  /** Not on the site; its course dates are hidden with it. */
+  hidden: boolean;
 };
 
 export type Seo = { title?: Loc; description?: Loc; index?: boolean; image?: string };
@@ -32,7 +34,7 @@ export type Course = {
 export type Mode = 'offline' | 'online' | 'hybrid';
 export type Session = {
   id: string; course_id: string; starts_on: string; office_id: string | null; mode: Mode;
-  seats: number; booked: number; auto_seats: boolean; created_at: string;
+  seats: number; booked: number; auto_seats: boolean; hidden: boolean; created_at: string;
 };
 
 export type Block =
@@ -106,7 +108,20 @@ export type Texts = {
   aboutK: Loc; aboutH: Loc; aboutP1: Loc; aboutP2: Loc; statsOn: boolean; stats: { value: number; suffix: string; label: Loc }[]; caps: Loc[];
   ctaK: Loc; ctaH: Loc; ctaSub: Loc; ctaNote: Loc; team: { name: string; role: Loc; office_id: string; photo: string; telegram: string }[];
   contactsK: Loc; contactsH: Loc; email: string;
+  /** The badges beside the first screen's heading; a missing part shows the standard text. */
+  badges?: HeroBadges;
 };
+export type HeroBadges = {
+  auth?: { on?: boolean; title?: Loc; sub?: Loc };
+  trained?: { on?: boolean; value?: number; suffix?: string; label?: Loc };
+  vue?: { on?: boolean; title?: Loc; sub?: Loc };
+};
+export type FooterColumn = 'learn' | 'center' | 'contact';
+export type FooterStandard = 'catalog' | 'schedule' | 'exams' | 'corporate' | 'about' | 'news' | 'reviews' | 'offices' | 'email' | 'phones';
+export type FooterLink = { label: Loc; url: string; col: FooterColumn };
+export type FooterSettings = { blurb: Loc; copyright: Loc; links: FooterLink[]; hide: FooterStandard[] };
+/** Replaced interface texts: «nav.apply» → text, per language. */
+export type DictOverrides = { v?: number; ru: Record<string, string>; en: Record<string, string> };
 export type SeoPage = { title: Loc; description: Loc; index: boolean };
 export type SeoSettings = {
   pages: Record<'home' | 'courses' | 'schedule' | 'news', SeoPage>;
@@ -121,6 +136,9 @@ export type NotifySettings = {
 };
 export type Settings = {
   design: Design; texts: Texts; catalog: { filters: Omit<VendorFilters, 'cat'> }; slots: Record<string, string>; seo: SeoSettings;
+  /** Missing until first saved. */
+  footer?: FooterSettings;
+  dict?: DictOverrides;
   /** Present for owners only. */
   notify?: NotifySettings;
 };

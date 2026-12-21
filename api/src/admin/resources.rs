@@ -75,7 +75,7 @@ const RESOURCES: &[Resource] = &[
         table: "course_sessions",
         key: "id",
         client_key: false,
-        columns: &["course_id", "starts_on", "office_id", "mode", "seats", "booked", "auto_seats"],
+        columns: &["course_id", "starts_on", "office_id", "mode", "seats", "booked", "auto_seats", "hidden"],
         order: "t.starts_on, t.created_at",
         area: Area::Schedule,
         tags: &["courses"],
@@ -123,7 +123,7 @@ const RESOURCES: &[Resource] = &[
         table: "vendors",
         key: "id",
         client_key: true,
-        columns: &["position", "name", "description", "kind", "filters"],
+        columns: &["position", "name", "description", "kind", "filters", "hidden"],
         order: "t.position, t.id",
         area: Area::Content,
         tags: &["site", "courses"],
@@ -135,7 +135,7 @@ const RESOURCES: &[Resource] = &[
         table: "vendor_categories",
         key: "id",
         client_key: true,
-        columns: &["vendor_id", "position", "name"],
+        columns: &["vendor_id", "position", "name", "hidden"],
         order: "t.vendor_id, t.position, t.id",
         area: Area::Content,
         tags: &["site", "courses"],
@@ -147,7 +147,7 @@ const RESOURCES: &[Resource] = &[
         table: "directions",
         key: "id",
         client_key: true,
-        columns: &["position", "name", "icon"],
+        columns: &["position", "name", "icon", "hidden"],
         order: "t.position, t.id",
         area: Area::Content,
         tags: &["site", "courses"],
@@ -159,7 +159,7 @@ const RESOURCES: &[Resource] = &[
         table: "offices",
         key: "id",
         client_key: true,
-        columns: &["position", "city", "country", "address", "tz", "phone", "phone_cc", "telegram", "whatsapp"],
+        columns: &["position", "city", "country", "address", "tz", "phone", "phone2", "phone_cc", "telegram", "whatsapp", "note", "hidden"],
         order: "t.position, t.id",
         area: Area::Content,
         tags: &["site", "courses"],
@@ -186,6 +186,10 @@ fn find(name: &str) -> Result<&'static Resource, ApiError> {
 
 /// Localized fields that must have a Russian value.
 const REQUIRED_RU: &[&str] = &["title", "name", "city", "body"];
+
+/// Columns that are on/off switches.
+const SWITCHES: &[&str] =
+    &["hidden", "published", "visible", "show_catalog", "show_home", "show_schedule", "pinned", "registration", "in_menu", "auto_seats"];
 
 /// Page addresses that belong to the site itself.
 const RESERVED: &[&str] =
@@ -241,6 +245,12 @@ fn clean(res: &Resource, input: Value, creating: bool) -> Result<Map<String, Val
         };
         if !filled {
             return Err(ApiError::Validation(vec![(field, "required")]));
+        }
+    }
+    // Switches are true or false: PostgreSQL would also take "yes", "on" or "1" and quietly flip one
+    for field in SWITCHES {
+        if out.get(*field).is_some_and(|v| !v.is_boolean()) {
+            return Err(ApiError::Validation(vec![(field, "invalid")]));
         }
     }
     for field in ["cover", "photo"] {
@@ -358,6 +368,22 @@ async fn changed(st: &AppState, res: &Resource, user: &User, verb: &str, row: &V
     }
 }
 
+/// The activity feed says «Скрыто с сайта» or «Показано на сайте» when only the switch of a row was pressed.
+fn verb_of(keys: &[String], row: &Value) -> &'static str {
+    let [key] = keys else { return "Изменено" };
+    let shown = match key.as_str() {
+        "hidden" => row["hidden"].as_bool().map(|h| !h),
+        "published" | "visible" => row[key.as_str()].as_bool(),
+        "status" => row["status"].as_str().map(|s| s == "published"),
+        _ => None,
+    };
+    match shown {
+        Some(true) => "Показано на сайте",
+        Some(false) => "Скрыто с сайта",
+        None => "Изменено",
+    }
+}
+
 /// Free seats of a session, for the "few seats left" and "group is full" warnings.
 async fn seats_left(st: &AppState, id: &str) -> Option<i32> {
     sqlx::query_scalar("select s.seats - session_booked(s) from course_sessions s where s.id::text = $1")
@@ -452,6 +478,7 @@ pub async fn update(
     let res = find(&name)?;
     user.require(res.area)?;
     let data = clean(res, input, false)?;
+    let data_keys: Vec<String> = data.keys().cloned().collect();
     let before = if res.name == "sessions" { seats_left(&st, &id).await } else { None };
     let cols = data.keys().map(String::as_str).collect::<Vec<_>>().join(", ");
     let sql = format!(
@@ -461,7 +488,7 @@ pub async fn update(
     );
     let row: Option<Value> = sqlx::query_scalar(&sql).bind(Value::Object(data)).bind(&id).fetch_optional(&st.db).await?;
     let row = row.ok_or(ApiError::NotFound)?;
-    changed(&st, res, &user, "Изменено", &row).await;
+    changed(&st, res, &user, verb_of(&data_keys, &row), &row).await;
     if res.name == "sessions" {
         seat_warnings(&st, &id, before, Some(user.id)).await;
     }
@@ -492,6 +519,24 @@ mod tests {
         assert!(clean(vendors, json!({ "id": "juniper", "name": { "ru": "Juniper" } }), true).unwrap().contains_key("id"));
         assert!(!clean(vendors, json!({ "id": "juniper", "position": 3 }), false).unwrap().contains_key("id"));
         assert!(clean(vendors, json!({ "name": { "ru": "Juniper" } }), true).is_err());
+    }
+
+    #[test]
+    fn a_lone_switch_is_named_in_the_feed() {
+        let keys = |k: &str| vec![k.to_string()];
+        assert_eq!(verb_of(&keys("hidden"), &json!({ "hidden": true })), "Скрыто с сайта");
+        assert_eq!(verb_of(&keys("hidden"), &json!({ "hidden": false })), "Показано на сайте");
+        assert_eq!(verb_of(&keys("published"), &json!({ "published": false })), "Скрыто с сайта");
+        assert_eq!(verb_of(&keys("status"), &json!({ "status": "published" })), "Показано на сайте");
+        assert_eq!(verb_of(&keys("title"), &json!({})), "Изменено");
+        assert_eq!(verb_of(&["hidden".into(), "name".into()], &json!({ "hidden": true })), "Изменено");
+        assert!(clean(find("sessions").unwrap(), json!({ "hidden": "yes" }), false).is_err());
+        assert!(clean(find("courses").unwrap(), json!({ "published": 1 }), false).is_err());
+        assert!(clean(find("offices").unwrap(), json!({ "hidden": true }), false).is_ok());
+        // every resource with a place on the site can be hidden
+        for name in ["vendors", "categories", "directions", "offices", "sessions"] {
+            assert!(find(name).unwrap().columns.contains(&"hidden"), "{name}");
+        }
     }
 
     #[test]

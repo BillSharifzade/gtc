@@ -5,7 +5,7 @@ use lettre::{AsyncSmtpTransport, AsyncTransport, Message, Tokio1Executor, messag
 use serde_json::{Value, json};
 use uuid::Uuid;
 
-use crate::{AppState, telegram};
+use crate::{AppState, graph, telegram};
 
 pub struct Event {
     /// new | status | seats | full | site
@@ -52,7 +52,23 @@ fn recipients(cfg: &Value, st: &AppState) -> (Vec<i64>, Vec<String>) {
     (chats, emails)
 }
 
+/// Whether e-mail can be sent at all: through Microsoft 365 or a mail server.
+pub fn mail_ready(st: &AppState) -> bool {
+    st.cfg.graph.is_some() || st.cfg.smtp_url.is_some()
+}
+
+/// Sends the e-mail to each address separately. Microsoft 365 is used when it is set up, else the mail server.
 async fn send_mail(st: &AppState, to: &[String], subject: &str, body: &str) -> usize {
+    if let Some(g) = &st.cfg.graph {
+        let mut sent = 0;
+        for addr in to {
+            match graph::send(&st.http, g, &st.graph_token, addr, subject, body).await {
+                Ok(()) => sent += 1,
+                Err(e) => tracing::warn!(error = %e, "e-mail was not sent"),
+            }
+        }
+        return sent;
+    }
     let Some(url) = st.cfg.smtp_url.as_deref() else { return 0 };
     let mailer = match AsyncSmtpTransport::<Tokio1Executor>::from_url(url) {
         Ok(b) => b.build(),
@@ -88,7 +104,7 @@ pub async fn emit(st: &AppState, ev: Event) -> Vec<String> {
     let rule = &cfg["events"][ev.kind];
     let (chats, emails) = recipients(&cfg, st);
     let to_tg = rule["tg"] != false && st.cfg.telegram_token.is_some() && !chats.is_empty();
-    let to_mail = rule["email"] == true && st.cfg.smtp_url.is_some() && !emails.is_empty();
+    let to_mail = rule["email"] == true && mail_ready(st) && !emails.is_empty();
     let mut channels = Vec::new();
     if to_tg {
         channels.push("telegram".to_string());

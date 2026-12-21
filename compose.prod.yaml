@@ -52,6 +52,11 @@ services:
       TELEGRAM_CHAT_IDS: ${TELEGRAM_CHAT_IDS:-}
       SMTP_URL: ${SMTP_URL:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      # E-mail through Microsoft 365 instead of a mail server (over HTTPS; see the README)
+      MS_TENANT_ID: ${MS_TENANT_ID:-}
+      MS_CLIENT_ID: ${MS_CLIENT_ID:-}
+      MS_CLIENT_SECRET: ${MS_CLIENT_SECRET:-}
+      MS_SENDER: ${MS_SENDER:-}
     volumes:
       - media:/data/media
     depends_on:

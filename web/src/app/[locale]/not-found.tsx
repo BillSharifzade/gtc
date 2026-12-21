@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import { locale as rootLocale } from 'next/root-params';
 import { Icon } from '@/components/Icon';
+import { getSite } from '@/lib/api';
 import { getDict, href, isLocale } from '@/lib/i18n';
 
 export default async function NotFound() {
-  const raw = await rootLocale(), locale = isLocale(raw) ? raw : 'ru', d = getDict(locale);
+  const raw = await rootLocale(), locale = isLocale(raw) ? raw : 'ru';
+  // The interface texts as the admin panel set them; the standard ones if the API cannot be reached
+  const d = getDict(locale, await getSite(locale).catch(() => null));
   return (
     <section className="phead">
       {/* A not-found page gets the layout's metadata; React moves this title into <head>, where it takes over */}

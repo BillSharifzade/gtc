@@ -36,7 +36,7 @@ async fn telegram_link(State(st): State<AppState>, user: User) -> Result<Json<Va
 /// What can be sent at all, so the panel can explain why a channel is switched off.
 async fn notify_status(State(st): State<AppState>, user: User) -> Result<Json<Value>, ApiError> {
     user.require(Area::Owner)?;
-    Ok(Json(json!({ "telegram": st.cfg.telegram_token.is_some(), "bot": *st.bot_name.read().await, "email": st.cfg.smtp_url.is_some() })))
+    Ok(Json(json!({ "telegram": st.cfg.telegram_token.is_some(), "bot": *st.bot_name.read().await, "email": notify::mail_ready(&st) })))
 }
 
 async fn notify_test(State(st): State<AppState>, user: User) -> Result<Json<Value>, ApiError> {

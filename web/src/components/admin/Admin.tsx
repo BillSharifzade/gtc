@@ -12,6 +12,7 @@ import { A, bindAsk, go, type Question } from './nav';
 import { CatalogFilters } from './sections/Catalog';
 import { CourseEdit, Courses } from './sections/Courses';
 import { Dash } from './sections/Dash';
+import { FooterEdit } from './sections/FooterEdit';
 import { DesignSection } from './sections/Design';
 import { DocEdit, NewsList, PagesList } from './sections/Docs';
 import { Leads } from './sections/Leads';
@@ -22,6 +23,7 @@ import { Reviews } from './sections/Reviews';
 import { Schedule } from './sections/Schedule';
 import { SeoSection } from './sections/Seo';
 import { Texts } from './sections/Texts';
+import { UiTexts } from './sections/UiTexts';
 import { Users } from './sections/Users';
 import { Drawer, Empty, Icon, LangProvider, Modal, TextField, fail, toast } from './ui';
 
@@ -37,7 +39,8 @@ type NavRow = [group: string] | [key: string, title: string, icon: string, area:
 const NAV: NavRow[] = [
   ['Работа'], ['', 'Сводка', 'grid', 'any'], ['leads', 'Заявки', 'inbox', 'leads'], ['schedule', 'Расписание', 'calendar', 'any'],
   ['Содержимое'], ['courses', 'Курсы', 'book', 'content'], ['news', 'Новости', 'news', 'content'], ['pages', 'Страницы', 'file', 'content'],
-  ['texts', 'Тексты сайта', 'type', 'content'], ['media', 'Медиатека', 'image', 'content'], ['reviews', 'Отзывы', 'quote', 'content'],
+  ['texts', 'Тексты сайта', 'type', 'content'], ['ui', 'Тексты интерфейса', 'text', 'content'], ['footer', 'Подвал сайта', 'layers', 'content'],
+  ['media', 'Медиатека', 'image', 'content'], ['reviews', 'Отзывы', 'quote', 'content'],
   ['Настройки'], ['design', 'Внешний вид', 'palette', 'content'], ['filters', 'Фильтры каталога', 'sliders', 'content'], ['seo', 'SEO и аналитика', 'chart', 'content'],
   ['offices', 'Офисы и контакты', 'pin', 'content'], ['notify', 'Уведомления', 'bell', 'owner'], ['users', 'Пользователи', 'users', 'owner'],
 ];
@@ -56,6 +59,8 @@ function screen(p: SectionProps): [area: Area, node: ReactNode] {
     case 'pages': return ['content', <PagesList key="pages" {...p} />];
     case 'page': return ['content', <DocEdit key={`page-${p.parts[1]}`} kind="page" {...p} />];
     case 'texts': return ['content', <Texts key="texts" {...p} />];
+    case 'ui': return ['content', <UiTexts key="ui" {...p} />];
+    case 'footer': return ['content', <FooterEdit key="footer" />];
     case 'media': return ['content', <MediaLib key="media" {...p} />];
     case 'reviews': return ['content', <Reviews key="reviews" {...p} />];
     case 'design': return ['content', <DesignSection key="design" />];

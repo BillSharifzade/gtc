@@ -70,6 +70,21 @@ html.loaded .pre{visibility:hidden;pointer-events:none;transition:clip-path 1s c
 /* The kind icon on a cover without a photo sits in the middle: site.css places every direct svg of .ncover in the corner, like the mark */
 .ncover>.i{position:static}
 
+/* ============ Frosted glass ============
+   One material for what floats over the page: the header (its mobile menu is inside it), the courses filter bar,
+   the hero badges, the search panel and the dim behind dialogs. A translucent tint, blur, a hairline and a light top edge. */
+:root{--glass:color-mix(in srgb,var(--bg) 70%,transparent);--glass-solid:color-mix(in srgb,var(--bg) 82%,transparent);
+  --glass-blur:saturate(180%) blur(18px);--glass-line:rgba(0,0,0,.08);--glass-edge:inset 0 1px 0 rgba(255,255,255,.6)}
+[data-theme=dark]{--glass:color-mix(in srgb,var(--bg) 62%,transparent);--glass-solid:color-mix(in srgb,var(--bg-2) 76%,transparent);
+  --glass-line:rgba(255,255,255,.09);--glass-edge:inset 0 1px 0 rgba(255,255,255,.06)}
+.hdr{border-bottom-color:var(--glass-line);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.mnav{border-top-color:var(--glass-line);background:none}
+.fbadge{border-color:var(--glass-line);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge),var(--shadow-lg)}
+.rbar{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.pal{border-color:var(--glass-line);background:var(--glass-solid);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px);box-shadow:var(--glass-edge),var(--shadow-lg)}
+.pal__item.on{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.pal__foot{border-top-color:var(--glass-line);background:none}
+dialog::backdrop{background:rgba(4,12,2,.34);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 /* Frosted glass falls back to a nearly solid surface where the browser cannot blur, or the visitor asks for less transparency */
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
   :root,[data-theme=dark]{--glass:color-mix(in srgb,var(--bg) 95%,transparent);--glass-solid:var(--bg)}
@@ -77,3 +92,20 @@ html.loaded .pre{visibility:hidden;pointer-events:none;transition:clip-path 1s c
 @media (prefers-reduced-transparency:reduce){
   :root,[data-theme=dark]{--glass:color-mix(in srgb,var(--bg) 95%,transparent);--glass-solid:var(--bg)}
 }
+
+/* ============ Buttons ============ */
+/* Primary button: a solid, tactile surface (a soft top highlight, a tight shadow) that deepens on hover and sinks
+   when pressed, in place of the concept's sweeping glare and glow */
+.btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(6,40,2,.2);transition:background .15s,box-shadow .15s,transform .1s}
+.btn-primary::after{content:none}
+.btn-primary:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 3px 8px -2px rgba(6,40,2,.35)}
+.btn-primary:active{box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+/* Arrows and the send icon point the way: on hover they move in their direction */
+.btn .i:has(use[href="#i-arrow-right"]),.btn .i:has(use[href="#i-arrow-up-right"]),.btn .i:has(use[href="#i-send"]){transition:transform .2s var(--ease)}
+.btn:hover .i:has(use[href="#i-arrow-right"]){transform:translateX(3px)}
+.btn:hover .i:has(use[href="#i-arrow-up-right"]),.btn:hover .i:has(use[href="#i-send"]){transform:translate(2px,-2px)}
+@media (prefers-reduced-motion:reduce){.btn .i{transition:none}}
+
+/* Office card: a short note under the address, a second phone right under the first */
+.office__note{margin:-4px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.office__phone+.office__phone{margin-top:-8px}

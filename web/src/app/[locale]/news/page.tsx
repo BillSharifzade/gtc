@@ -18,15 +18,15 @@ const KINDS: NewsKind[] = ['event', 'report', 'vendor', 'announce', 'article'];
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const site = await getSite(locale), d = getDict(locale), seo = site.settings.seo.pages.news;
+  const site = await getSite(locale), d = getDict(locale, site), seo = site.settings.seo.pages.news;
   return pageMeta(locale, '/news', { title: seo?.title || `${d.news.title} — ${d.meta.siteName}`, description: seo?.description || d.news.lead, index: seo?.index !== false });
 }
 
 export default async function NewsPage({ params, searchParams }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const [all, q] = await Promise.all([getNews(locale), searchParams]);
-  const d = getDict(locale), t = d.news, today = todayISO();
+  const [site, all, q] = await Promise.all([getSite(locale), getNews(locale), searchParams]);
+  const d = getDict(locale, site), t = d.news, today = todayISO();
   const raw = Array.isArray(q.k) ? q.k[0] : q.k, kind = KINDS.find(k => k === raw);
   const list = kind ? all.filter(n => n.kind === kind) : all;
   return (

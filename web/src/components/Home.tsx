@@ -31,6 +31,8 @@ const initials = (name: string) => name.split(/\s+/).filter(Boolean).map(w => w[
 export function Hero({ data }: P) {
   const { site, d, locale, today, sessions, news } = data, D = site.settings.design, t = site.settings.texts;
   const next = sessions[0], latest = news.slice(0, 3);
+  // The badges beside the heading: texts and the number from «Тексты сайта», else the standard ones
+  const B = t.badges ?? {}, trained = B.trained?.value ?? 10000, plus = B.trained?.suffix ?? '+';
   const board = <Board sessions={sessions.slice(0, D.boardRows)} offices={site.offices} vendors={site.vendors} d={d} locale={locale} today={today} total={data.scheduleTotal} flip />;
   const city = next ? site.offices.find(o => o.id === next.office_id)?.city ?? d.board.online : '';
   return (
@@ -38,11 +40,11 @@ export function Hero({ data }: P) {
       <div className="hero__glow" aria-hidden="true" />
       {D.threads ? <Threads name="hero" level={D.threadsLevel} className="hero__fx" /> : null}
       <div className="wrap">
-        {D.badges ? (
+        {D.badges && (B.auth?.on !== false || B.trained?.on !== false || B.vue?.on !== false) ? (
           <div className="hero__badges" data-h style={css({ '--i': 5 })} aria-hidden="true">
-            <div className="fbadge" style={{ top: 6, right: 84 }}><span className="fbadge__ic"><VendorLogo id="cisco" bare /></span><span><b>{d.hero.badgeAuth}</b><small>{d.hero.badgeAuthSub}</small></span></div>
-            <div className="fbadge" style={{ top: 128, right: 0 }}><span className="fbadge__ic"><Icon name="users" /></span><span><b data-count="10000" data-suffix="+">{nf(locale, 10000)}+</b><small>{d.hero.badgeTrained}</small></span></div>
-            <div className="fbadge" style={{ top: 250, right: 112 }}><span className="fbadge__ic"><VendorLogo id="pearson" bare /></span><span><b>{d.hero.badgeVue}</b><small>{d.hero.badgeVueSub}</small></span></div>
+            {B.auth?.on === false ? null : <div className="fbadge" style={{ top: 6, right: 84 }}><span className="fbadge__ic"><VendorLogo id="cisco" bare /></span><span><b>{B.auth?.title || d.hero.badgeAuth}</b><small>{B.auth?.sub || d.hero.badgeAuthSub}</small></span></div>}
+            {B.trained?.on === false ? null : <div className="fbadge" style={{ top: 128, right: 0 }}><span className="fbadge__ic"><Icon name="users" /></span><span><b data-count={trained} data-suffix={plus}>{nf(locale, trained)}{plus}</b><small>{B.trained?.label || d.hero.badgeTrained}</small></span></div>}
+            {B.vue?.on === false ? null : <div className="fbadge" style={{ top: 250, right: 112 }}><span className="fbadge__ic"><VendorLogo id="pearson" bare /></span><span><b>{B.vue?.title || d.hero.badgeVue}</b><small>{B.vue?.sub || d.hero.badgeVueSub}</small></span></div>}
           </div>
         ) : null}
         {D.announce && next ? (
@@ -301,7 +303,9 @@ function Contacts({ data }: P) {
               </div>
               <p className="label">{o.country}</p>
               <address>{o.address}</address>
-              <a className="office__phone" href={`tel:+${digits(o.phone)}`}>{o.phone}</a>
+              {o.note ? <p className="office__note">{o.note}</p> : null}
+              {o.phone ? <a className="office__phone" href={`tel:+${digits(o.phone)}`}>{o.phone}</a> : null}
+              {o.phone2 ? <a className="office__phone" href={`tel:+${digits(o.phone2)}`}>{o.phone2}</a> : null}
               <div className="office__acts">
                 {o.telegram ? <a className="btn btn-secondary btn-sm" href={o.telegram} target="_blank" rel="noopener"><Icon name="send" /> Telegram</a> : null}
                 {o.whatsapp ? <a className="btn btn-secondary btn-sm" href={`https://wa.me/${o.whatsapp}`} target="_blank" rel="noopener"><Icon name="chat" /> WhatsApp</a> : null}

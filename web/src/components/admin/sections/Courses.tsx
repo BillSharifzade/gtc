@@ -9,9 +9,10 @@ import type { Category, Course, Direction, Lang, Level, Loc, LocList, Module, Of
 import type { SectionProps } from '../Admin';
 import { ImageField } from '../Picker';
 import { SeoCard } from '../SeoCard';
+import { Shown, useShown } from '../Shown';
 import { A, ask, go, useDirty } from '../nav';
 import {
-  Empty, Icon, LangSwitch, LoadState, LocField, LocListField, NumField, PageHead, Pill, SaveBar, SelectField, SureButton, SwitchRow, Tabs, TextField,
+  Empty, Icon, LangSwitch, LoadState, LocField, LocListField, NumField, PageHead, SaveBar, SelectField, SureButton, SwitchRow, Tabs, TextField,
   fail, toast, useLang, type Option,
 } from '../ui';
 
@@ -34,12 +35,13 @@ const priceOf = (c: { price: number | null; currency: string }): string => (c.pr
 const after = () => refresh('/r/courses', '/dashboard', '/feed');
 
 // ---------- the list ----------
+// `off` says why a published course is still not on the site: its vendor or category is hidden
 const FILTERS = {
   all: ['Все', () => true],
   noprice: ['Без цены', c => !c.price],
   noprog: ['Без программы', c => !c.program.length],
-  hidden: ['Скрытые', c => !c.published],
-} satisfies Record<string, [title: string, test: (c: Course) => boolean]>;
+  hidden: ['Скрытые', (c, off) => !c.published || !!off],
+} satisfies Record<string, [title: string, test: (c: Course, off: string) => boolean]>;
 type FilterKey = keyof typeof FILTERS;
 const FILTER_KEYS = Object.keys(FILTERS) as FilterKey[];
 const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
@@ -53,6 +55,7 @@ const listHref = (f: FilterKey, v: string) => {
 export function Courses({ q }: SectionProps) {
   const courses = useLoad<Course[]>('/r/courses'), vendors = useLoad<Vendor[]>('/r/vendors'), categories = useLoad<Category[]>('/r/categories');
   const [search, setSearch] = useState('');
+  const shown = useShown();
   const head = (
     <PageHead title="Курсы" sub="Названия, цены, описания, программы и где показывать курс. После сохранения изменения сразу видны на сайте.">
       <A className="btn btn-primary" href="/admin/course/new"><Icon name="plus" /> Новый курс</A>
@@ -63,11 +66,15 @@ export function Courses({ q }: SectionProps) {
     return <div className="apage">{head}<LoadState error={failed?.error} retry={failed?.reload} /></div>;
   }
   const all = courses.data, vendorName = new Map(vendors.data.map(v => [v.id, ru(v.name)])), catName = new Map(categories.data.map(c => [c.id, ru(c.name)]));
+  const hiddenVendors = new Set(vendors.data.filter(x => x.hidden).map(x => x.id)), hiddenCats = new Set(categories.data.filter(x => x.hidden).map(x => x.id));
+  const offOf = (c: Course) => (hiddenVendors.has(c.vendor_id) ? 'скрыт вендор' : c.category_id && hiddenCats.has(c.category_id) ? 'скрыта категория' : '');
+  const test = (k: FilterKey) => (c: Course) => FILTERS[k][1](c, offOf(c));
+  const toggle = (c: Course, on: boolean) => shown.run(c.id, on, async () => { await put(`/r/courses/${c.id}`, { published: on }); await courses.reload(); refresh('/dashboard', '/feed'); }, on ? 'Курс снова на сайте' : 'Курс скрыт с сайта — его можно вернуть тем же переключателем');
   const f = FILTER_KEYS.find(k => k === q.get('f')) ?? 'all';
   const v = vendorName.has(q.get('v') ?? '') ? q.get('v')! : '';
   const ofVendor = v ? all.filter(c => c.vendor_id === v) : all;
   const needle = norm(search).trim();
-  const list = ofVendor.filter(c => FILTERS[f][1](c) && (!needle || norm([c.code, c.short_name, ru(c.title), c.title.en, ru(c.subtitle), c.slug].join(' ')).includes(needle)));
+  const list = ofVendor.filter(c => test(f)(c) && (!needle || norm([c.code, c.short_name, ru(c.title), c.title.en, ru(c.subtitle), c.slug].join(' ')).includes(needle)));
   const tabs = vendors.data.map(x => [x.id, ru(x.name), listHref(f, x.id), all.filter(c => c.vendor_id === x.id).length] as [string, string, string, number]).filter(t => t[3] || t[0] === v);
   return (
     <div className="apage">
@@ -78,7 +85,7 @@ export function Courses({ q }: SectionProps) {
           <label className="search"><Icon name="search" /><input className="input" type="search" placeholder="Название или код курса" value={search} onChange={e => setSearch(e.target.value)} aria-label="Поиск курсов" /></label>
           <div className="chips">
             {FILTER_KEYS.map(k => (
-              <button key={k} type="button" className="chip" aria-pressed={f === k} onClick={() => go(listHref(k, v))}>{FILTERS[k][0]} <span className="mono">{ofVendor.filter(FILTERS[k][1]).length}</span></button>
+              <button key={k} type="button" className="chip" aria-pressed={f === k} onClick={() => go(listHref(k, v))}>{FILTERS[k][0]} <span className="mono">{ofVendor.filter(test(k)).length}</span></button>
             ))}
           </div>
         </div>
@@ -87,14 +94,14 @@ export function Courses({ q }: SectionProps) {
             <thead><tr><th>Курс</th><th className="hm">Вендор и категория</th><th className="hm">Длительность</th><th className="hm">Цена</th><th className="r">На сайте</th></tr></thead>
             <tbody>
               {list.map(c => {
-                const to = `/admin/course/${c.id}`, partly = placeText(c);
+                const to = `/admin/course/${c.id}`, on = shown.on(c.id, c.published), off = offOf(c), partly = placeText({ ...c, published: on });
                 return (
-                  <tr key={c.id} className="click" onClick={() => go(to)}>
+                  <tr key={c.id} className={on && !off ? 'click' : 'click is-off'} onClick={() => go(to)}>
                     <td><A className="linkbtn" href={to} onClick={e => e.stopPropagation()}>{ru(c.title)}</A><small>{c.code ? `${c.code} · ` : ''}{ru(c.subtitle)}</small></td>
                     <td className="hm">{vendorName.get(c.vendor_id) ?? c.vendor_id}<small>{(c.category_id && catName.get(c.category_id)) || 'без категории'}</small></td>
                     <td className="hm">{count(c.days, DAYS)}</td>
                     <td className="hm num">{priceOf(c) || <span className="pill pill--few pill--plain">Не указана</span>}</td>
-                    <td className="r">{!c.published ? <span className="pill">Скрыт</span> : partly ? <><span className="pill pill--few" title={partly}>Частично</span><small>{partly}</small></> : <Pill tone="on">Показан</Pill>}</td>
+                    <td className="r"><Shown on={on} busy={shown.busy(c.id)} onChange={v => void toggle(c, v)} label={`Показывать курс ${ru(c.title)} на сайте`} off="Скрыт" note={on ? (off ? `но ${off}` : partly) : ''} /></td>
                   </tr>
                 );
               })}
@@ -424,7 +431,13 @@ function CourseForm({ row, all, vendors, categories, directions, next, dates, on
           </section>
           <section className="acard fcard">
             <h2>Где показывать курс<small>Например, курс можно оставить в расписании, но убрать с главной.</small></h2>
-            <SwitchRow title="Курс опубликован" hint="Выключите, чтобы скрыть курс со всего сайта." checked={d.published} onChange={published => set({ published })} />
+            <SwitchRow title="Курс опубликован" hint="Выключите, чтобы скрыть курс со всего сайта. Курс не удаляется: включите снова — и он вернётся." checked={d.published} onChange={published => set({ published })} />
+            {/* A published course is still off the site while its vendor or category is hidden */}
+            {(() => {
+              const v = vendors.find(x => x.id === d.vendor_id), k = categories.find(x => x.id === d.category_id);
+              const why = v?.hidden ? `вендор «${ru(v.name)}» скрыт — это меняется в «Фильтрах каталога»` : k?.hidden ? `категория «${ru(k.name)}» скрыта — это меняется в «Фильтрах каталога»` : '';
+              return d.published && why ? <p className="hint">Сейчас курса на сайте нет: {why}.</p> : null;
+            })()}
             <div className="fcards" style={{ gap: 12, opacity: d.published ? undefined : 0.5 }}>
               {PLACES.map(([k, title, hint]) => <SwitchRow key={k} title={title} hint={hint} checked={d.published && d[k]} disabled={!d.published} onChange={on => set({ [k]: on } as Partial<Draft>)} />)}
             </div>

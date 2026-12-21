@@ -78,3 +78,31 @@ button.me:hover{background:var(--bg-3)}
 
 /* A round photo preview (people: managers, review authors), as in the concept */
 .imgf__pv.round{width:60px;height:60px;border-radius:50%}
+.statrow--2{grid-template-columns:140px 56px}
+/* Подвал сайта: a link's address, then the column it goes to */
+.flink{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+
+/* Тексты интерфейса: the search row, and one row per text with its path, marks and «Вернуть» */
+.uibar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.uibar .search{min-width:min(100%,280px)}
+.uilist{display:grid;gap:10px}
+.uirow{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
+.uirow.is-changed{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.uirow__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:28px}
+.uirow__head .pill{margin-top:0}
+.uirow__head .btn{margin-left:auto}
+.uirow__key{font-size:12px;color:var(--muted)}
+.uirow__grp{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg-3);color:var(--fg-2)}
+.uirow .hint,.uirow .err{margin:0}
+/* Тексты интерфейса: the list of texts needs as much room as the preview */
+@media (min-width:1201px){.dlay--wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* «На сайте» / «Скрыто» in list rows: the switch with its state in words; a hidden row is dimmed */
+.shown{display:inline-flex;align-items:center;gap:10px;justify-content:flex-end;text-align:right}
+.shown__t{display:grid;gap:1px;line-height:1.25}
+.shown__t b{font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap}
+.shown__t b.on{color:var(--fg)}
+.shown__t small{font-size:12px;color:var(--muted);max-width:180px}
+.atable tr.is-off>td:not(:last-child),.chrow.is-off>:not(.shown):not(.btn),.catrow.is-off>input{opacity:.5}
+.vtab.is-off{opacity:.55}
+.vtab.is-off .vtab__n::after{content:" · скрыт"}

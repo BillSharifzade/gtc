@@ -7,6 +7,7 @@ import { refresh, useLoad } from '@/lib/admin/store';
 import type { Loc, Office } from '@/lib/admin/types';
 import { PHONE } from '@/lib/format';
 import { Empty, Icon, LangSwitch, LoadState, LocField, Modal, PageHead, Pill, SelectField, SureButton, TextField, toast, useLang, type Option } from '../ui';
+import { Shown, useShown } from '../Shown';
 import { LangRow, placeOptions, placed, saveOrder, tidyLoc } from './Catalog';
 
 // The time zones of the cities the centre works in; any other is typed by its IANA name
@@ -33,15 +34,15 @@ const telegramLink = (s: string): string => {
   return t.replace(/^http:\/\//i, 'https://');
 };
 
-type Draft = { city: Loc; country: Loc; address: Loc; phone: string; cc: string; zone: string; tz: string; telegram: string; whatsapp: string; place: number };
-type Errors = Partial<Record<'city' | 'id' | 'phone' | 'cc' | 'tz' | 'telegram' | 'whatsapp' | 'form', string>>;
+type Draft = { city: Loc; country: Loc; address: Loc; note: Loc; phone: string; phone2: string; cc: string; zone: string; tz: string; telegram: string; whatsapp: string; place: number };
+type Errors = Partial<Record<'city' | 'id' | 'phone' | 'phone2' | 'cc' | 'tz' | 'telegram' | 'whatsapp' | 'form', string>>;
 const BAD_ID = 'Только латинские буквы, цифры и дефис, например astana.';
 
 function OfficeForm({ row, offices, onClose }: { row: Office | null; offices: Office[]; onClose: () => void }) {
   const ids = offices.map(o => o.id);
   const [f, setF] = useState<Draft>(() => (row
-    ? { city: row.city, country: row.country, address: row.address, phone: row.phone, cc: row.phone_cc, zone: ZONES.some(z => z[0] === row.tz) ? row.tz : 'other', tz: row.tz, telegram: row.telegram, whatsapp: row.whatsapp, place: ids.indexOf(row.id) }
-    : { city: { ru: '' }, country: { ru: '' }, address: { ru: '' }, phone: '', cc: '', zone: ZONES[0][0], tz: '', telegram: '', whatsapp: '', place: ids.length }));
+    ? { city: row.city, country: row.country, address: row.address, note: row.note ?? { ru: '' }, phone: row.phone, phone2: row.phone2 ?? '', cc: row.phone_cc, zone: ZONES.some(z => z[0] === row.tz) ? row.tz : 'other', tz: row.tz, telegram: row.telegram, whatsapp: row.whatsapp, place: ids.indexOf(row.id) }
+    : { city: { ru: '' }, country: { ru: '' }, address: { ru: '' }, note: { ru: '' }, phone: '', phone2: '', cc: '', zone: ZONES[0][0], tz: '', telegram: '', whatsapp: '', place: ids.length }));
   // Until the code is typed by hand it follows the city; the country code follows the phone until it is chosen
   const [typedId, setTypedId] = useState<string | null>(null), [ccChosen, setCcChosen] = useState(!!row);
   const [errors, setErrors] = useState<Errors>({}), [busy, setBusy] = useState(false);
@@ -52,13 +53,14 @@ function OfficeForm({ row, offices, onClose }: { row: Office | null; offices: Of
   const setPhone = (phone: string) => set(ccChosen ? { phone } : { phone, cc: CODES.find(c => digits(phone).startsWith(c)) ?? '' });
 
   const save = async () => {
-    const er: Errors = {}, phone = f.phone.trim(), telegram = telegramLink(f.telegram), whatsapp = digits(f.whatsapp);
+    const er: Errors = {}, phone = f.phone.trim(), phone2 = f.phone2.trim(), telegram = telegramLink(f.telegram), whatsapp = digits(f.whatsapp);
     if (!f.city.ru.trim()) er.city = 'Укажите город.';
     if (!row) {
       if (!isSlug(id) || id.length > 40) er.id = BAD_ID;
       else if (id === 'online' || ids.includes(id)) er.id = 'Такой код уже занят — укажите другой.'; // "online" means «Онлайн» in the schedule
     }
     if (digits(phone).length < 9) er.phone = 'Укажите телефон с кодом страны, например +992 999 60 60 60.';
+    if (phone2 && digits(phone2).length < 9) er.phone2 = 'Номер целиком, с кодом страны — или оставьте пустым.';
     if (f.cc && !PHONE[f.cc]) er.cc = 'Форма заявки не знает этот код — выберите из списка.';
     if (!tz || !tzOk(tz)) er.tz = 'Такого часового пояса нет. Пример: Europe/Moscow.';
     if (telegram && !/^https:\/\/(t|telegram)\.me\/\S+$/i.test(telegram)) er.telegram = 'Ссылка должна начинаться с https://t.me/';
@@ -66,7 +68,7 @@ function OfficeForm({ row, offices, onClose }: { row: Office | null; offices: Of
     setErrors(er);
     if (er.city) setLang('ru');
     if (Object.keys(er).length) return;
-    const body = { city: tidyLoc(f.city), country: tidyLoc(f.country), address: tidyLoc(f.address), phone, phone_cc: f.cc, tz, telegram, whatsapp };
+    const body = { city: tidyLoc(f.city), country: tidyLoc(f.country), address: tidyLoc(f.address), note: tidyLoc(f.note), phone, phone2, phone_cc: f.cc, tz, telegram, whatsapp };
     const order = placed(ids, id, f.place);
     setBusy(true);
     try {
@@ -119,8 +121,12 @@ function OfficeForm({ row, offices, onClose }: { row: Office | null; offices: Of
       </div>
       {row ? null : <TextField label="Код офиса в ссылках" mono value={id} onChange={v => setTypedId(v.trim().toLowerCase())} error={errors.id} maxLength={40} hint={`Латиницей: получится ссылка /schedule?city=${id || 'astana'}. Потом изменить нельзя.`} />}
       <LocField label="Адрес" area rows={2} value={f.address} onChange={address => set({ address })} maxLength={200} placeholder="Улица, дом, бизнес-центр, этаж, офис" />
+      <LocField label={<>Примечание <span className="opt">необязательно</span></>} value={f.note} onChange={note => set({ note })} maxLength={120} placeholder="Например: совместно с Human Growth Kazakhstan" hint="Короткая строка под адресом в карточке офиса." />
       <div className="grid2">
         <TextField label="Телефон" type="tel" inputMode="tel" mono value={f.phone} onChange={setPhone} error={errors.phone} maxLength={24} placeholder="+992 999 60 60 60" hint="Пишите так, как его нужно показать на сайте." />
+        <TextField label={<>Второй телефон <span className="opt">необязательно</span></>} type="tel" inputMode="tel" mono value={f.phone2} onChange={phone2 => set({ phone2 })} error={errors.phone2} maxLength={24} placeholder="+998 95 025 00 54" hint="Показывается под первым в карточке офиса." />
+      </div>
+      <div className="grid2">
         <SelectField label="Код страны в форме заявки" value={f.cc} onChange={cc => { setCcChosen(true); set({ cc }); }} options={ccOptions} error={errors.cc} hint="Когда посетитель выбирает этот офис, форма подставляет код и подсказывает формат номера. «Другая страна» — номер вводят без подсказки." />
       </div>
       <div className="grid2">
@@ -141,8 +147,12 @@ export function Offices() {
   const { data, error, reload } = useLoad<Office[]>('/r/offices');
   // undefined: closed; null: a new office; a row: editing it
   const [form, setForm] = useState<Office | null | undefined>(undefined);
+  const shown = useShown();
   if (!data) return <div className="apage"><LoadState error={error} retry={reload} /></div>;
   const add = <button type="button" className="btn btn-primary" onClick={() => setForm(null)}><Icon name="plus" /> Добавить офис</button>;
+  // The first office the site shows is the main one: its Telegram is behind the consultation button
+  const main = data.find(o => !o.hidden);
+  const toggle = (o: Office, on: boolean) => shown.run(o.id, on, async () => { await put(`/r/offices/${o.id}`, { hidden: !on }); await reload(); refresh('/r/sessions', '/dashboard', '/feed'); }, on ? 'Офис снова на сайте' : 'Офис скрыт с сайта вместе с его датами курсов');
   return (
     <div className="apage">
       <PageHead title="Офисы и контакты" sub="Города, адреса и телефоны центра. Офисы видны на сайте в блоке «Контакты» на главной — с местным временем и кнопками мессенджеров, в подвале, в расписании (выбор города) и в форме записи на экзамен.">
@@ -151,18 +161,22 @@ export function Offices() {
       {data.length ? (
         <section className="acard">
           <table className="atable atable--fixed">
-            <colgroup><col style={{ width: '19%' }} /><col className="hm" /><col style={{ width: 190 }} /><col className="hm" style={{ width: 170 }} /><col style={{ width: 200 }} /></colgroup>
-            <thead><tr><th>Офис</th><th className="hm">Адрес</th><th>Телефон</th><th className="hm">Время сейчас</th><th className="r">Мессенджеры</th></tr></thead>
+            <colgroup><col style={{ width: '17%' }} /><col className="hm" /><col style={{ width: 180 }} /><col className="hm" style={{ width: 160 }} /><col className="hm" style={{ width: 170 }} /><col style={{ width: 190 }} /></colgroup>
+            <thead><tr><th>Офис</th><th className="hm">Адрес</th><th>Телефон</th><th className="hm">Время сейчас</th><th className="hm">Мессенджеры</th><th className="r">На сайте</th></tr></thead>
             <tbody>
-              {data.map((o, i) => (
-                <tr key={o.id} className="click" onClick={() => setForm(o)}>
-                  <td><button type="button" className="linkbtn" onClick={e => { e.stopPropagation(); setForm(o); }}>{ru(o.city)}</button><small>{ru(o.country)}{i ? '' : ' · основной'}</small></td>
+              {data.map(o => {
+                const on = shown.on(o.id, !o.hidden);
+                return (
+                <tr key={o.id} className={on ? 'click' : 'click is-off'} onClick={() => setForm(o)}>
+                  <td><button type="button" className="linkbtn" onClick={e => { e.stopPropagation(); setForm(o); }}>{ru(o.city)}</button><small>{ru(o.country)}{o.id === main?.id ? ' · основной' : ''}</small></td>
                   <td className="hm">{ru(o.address) || '—'}</td>
-                  <td className="num">{o.phone || '—'}<small>{o.phone_cc ? `код +${o.phone_cc}` : 'код не задан'}</small></td>
+                  <td className="num">{o.phone || '—'}{o.phone2 ? <><br />{o.phone2}</> : null}<small>{o.phone_cc ? `код +${o.phone_cc}` : 'код не задан'}</small></td>
                   <td className="hm">{clockOf(o.tz) ? `${clockOf(o.tz)} · ${offsetOf(o.tz)}` : 'Пояс не найден'}<small>{o.tz}</small></td>
-                  <td className="r">{o.telegram || o.whatsapp ? <>{o.telegram ? <Pill tone="plain">Telegram</Pill> : null} {o.whatsapp ? <Pill tone="plain">WhatsApp</Pill> : null}</> : <span className="hint">нет</span>}</td>
+                  <td className="hm">{o.telegram || o.whatsapp ? <>{o.telegram ? <Pill tone="plain">Telegram</Pill> : null} {o.whatsapp ? <Pill tone="plain">WhatsApp</Pill> : null}</> : <span className="hint">нет</span>}</td>
+                  <td className="r"><Shown on={on} busy={shown.busy(o.id)} onChange={v => void toggle(o, v)} label={`Показывать офис ${ru(o.city)} на сайте`} note={on ? '' : 'и его даты курсов'} /></td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </section>

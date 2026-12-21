@@ -1,4 +1,4 @@
-use std::{env, net::SocketAddr, path::PathBuf};
+use std::{env, fmt, net::SocketAddr, path::PathBuf};
 
 use anyhow::{Context, Result};
 
@@ -27,6 +27,54 @@ pub struct Config {
     /// Mail server for e-mail notifications, e.g. `smtps://user:password@mail.example.com`.
     pub smtp_url: Option<String>,
     pub smtp_from: String,
+    /// E-mail through Microsoft 365 instead of a mail server. When set, `smtp_url` is not used.
+    pub graph: Option<Graph>,
+}
+
+/// A Microsoft 365 app registration that may send mail (Microsoft Graph, permission Mail.Send).
+/// Everything goes over HTTPS, so the server needs no open mail port and no change to the domain's DNS.
+#[derive(Clone)]
+pub struct Graph {
+    pub tenant: String,
+    pub client_id: String,
+    pub secret: String,
+    /// The mailbox the e-mail is sent from, e.g. `info@greentraincenter.com`.
+    pub sender: String,
+    /// Microsoft's sign-in and Graph addresses (changed only in tests).
+    pub login_url: String,
+    pub api_url: String,
+}
+
+impl fmt::Debug for Graph {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Graph").field("tenant", &self.tenant).field("client_id", &self.client_id).field("sender", &self.sender).finish_non_exhaustive()
+    }
+}
+
+impl Graph {
+    /// All four `MS_*` settings, or none. A partial or invalid set is reported and left off.
+    fn from_env() -> Option<Self> {
+        let [tenant, client_id, secret, sender] = ["MS_TENANT_ID", "MS_CLIENT_ID", "MS_CLIENT_SECRET", "MS_SENDER"].map(var);
+        let (Some(tenant), Some(client_id), Some(secret), Some(sender)) = (tenant, client_id, secret, sender) else {
+            if ["MS_TENANT_ID", "MS_CLIENT_ID", "MS_CLIENT_SECRET", "MS_SENDER"].iter().any(|k| var(k).is_some()) {
+                tracing::warn!("Microsoft 365 e-mail needs all four: MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, MS_SENDER; it stays off");
+            }
+            return None;
+        };
+        if !sender.contains('@') || sender.contains(['/', '?', '#', ' ']) {
+            tracing::warn!("MS_SENDER must be the sending mailbox's address; Microsoft 365 e-mail stays off");
+            return None;
+        }
+        let url = |name, default: &str| var(name).unwrap_or_else(|| default.into()).trim_end_matches('/').to_string();
+        Some(Self {
+            tenant,
+            client_id,
+            secret,
+            sender,
+            login_url: url("MS_LOGIN_URL", "https://login.microsoftonline.com"),
+            api_url: url("MS_GRAPH_URL", "https://graph.microsoft.com"),
+        })
+    }
 }
 
 fn var(name: &str) -> Option<String> {
@@ -50,6 +98,7 @@ impl Config {
             revalidate_secret: var("REVALIDATE_SECRET"),
             smtp_url: var("SMTP_URL"),
             smtp_from: var("SMTP_FROM").unwrap_or_else(|| "Green Train Center <no-reply@localhost>".into()),
+            graph: Graph::from_env(),
             site_url,
         })
     }

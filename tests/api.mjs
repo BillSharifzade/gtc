@@ -1,8 +1,10 @@
 // Integration test of the API. It needs the dev database container (docker compose up -d) and a
 // built API (cd api && cargo build). Everything else it starts itself and removes afterwards:
 // a separate database, a fake Telegram, a mail catcher, a stand-in for the site's cache hook.
+// With MAIL=graph, e-mail goes through a fake Microsoft 365 (Graph) instead of the mail server.
 //
 //   node tests/api.mjs
+//   MAIL=graph node tests/api.mjs
 //
 import assert from 'node:assert/strict';
 import { spawn, execFileSync } from 'node:child_process';
@@ -23,6 +25,7 @@ const PORT = 18000 + (process.pid % 1000);
 const API = `http://127.0.0.1:${PORT}/api/v1`;
 const ORIGIN = 'http://site.test';
 const SECRET = randomBytes(12).toString('hex');
+const GRAPH = process.env.MAIL === 'graph';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (what, fn, ms = 5000) => {
   for (const end = Date.now() + ms; Date.now() < end; await sleep(50)) {
@@ -38,8 +41,15 @@ const hooks = [];
 const fake = http.createServer(async (req, res) => {
   let body = '';
   for await (const chunk of req) body += chunk;
-  const json = body ? JSON.parse(body) : {};
+  const json = body && req.headers['content-type']?.includes('json') ? JSON.parse(body) : {};
   const reply = (v) => res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(v));
+  // Microsoft 365: the sign-in, then sendMail from the mailbox
+  if (req.url === '/tenant-1/oauth2/v2.0/token') return graphLogins.push(Object.fromEntries(new URLSearchParams(body))), reply({ token_type: 'Bearer', expires_in: 3599, access_token: 'graph-token' });
+  const graphSend = req.url.match(/^\/v1\.0\/users\/([^/]+)\/sendMail$/);
+  if (graphSend) {
+    mails.push({ via: 'graph', from: decodeURIComponent(graphSend[1]), auth: req.headers.authorization, to: json.message.toRecipients.map((r) => r.emailAddress.address), subject: json.message.subject, body: json.message.body.content });
+    return res.writeHead(202).end();
+  }
   if (req.url.endsWith('/getMe')) return reply({ ok: true, result: { username: 'gtc_test_bot' } });
   if (req.url.endsWith('/sendMessage')) return tg.sent.push(json), reply({ ok: true, result: {} });
   if (req.url.endsWith('/getUpdates')) {
@@ -50,9 +60,9 @@ const fake = http.createServer(async (req, res) => {
   if (req.url === '/hooks/revalidate') return hooks.push({ secret: req.headers['x-revalidate-secret'], tags: json.tags }), reply({ ok: true });
   res.writeHead(404).end();
 });
-const mails = [];
+const mails = [], graphLogins = [];
 const smtp = net.createServer((sock) => {
-  let data = '', inData = false, mail = { to: [] };
+  let data = '', inData = false, mail = { via: 'smtp', to: [] };
   sock.write('220 test ESMTP\r\n');
   sock.on('data', (chunk) => {
     data += chunk.toString('utf8');
@@ -61,7 +71,7 @@ const smtp = net.createServer((sock) => {
         const end = data.indexOf('\r\n.\r\n');
         if (end < 0) return;
         mail.body = data.slice(0, end); data = data.slice(end + 5); inData = false;
-        mails.push(mail); mail = { to: [] };
+        mails.push(mail); mail = { via: 'smtp', to: [] };
         sock.write('250 OK\r\n');
         continue;
       }
@@ -261,6 +271,65 @@ test('schedule: dates, seat warnings', async () => {
   await ok(manager.c.put(`/admin/r/sessions/${s.id}`, { booked: 0, auto_seats: true }));
 });
 
+test('hiding: vendors, categories, subject areas, offices and dates leave the site and come back', async () => {
+  const { editor, manager, owner, course, session } = ctx;
+  const get = async (u) => (await fetch(API + u)).json();
+  const site = () => get('/site?lang=ru');
+  const inCatalog = async () => (await get('/courses?lang=ru')).some((c) => c.slug === 'test-course');
+  const onBoard = async () => JSON.stringify(await get('/sessions?lang=ru&scope=schedule')).includes(session.id);
+  assert.ok(await inCatalog()); assert.ok(await onBoard());
+
+  // a date
+  assert.equal((await ok(manager.c.put(`/admin/r/sessions/${session.id}`, { hidden: true }))).hidden, true);
+  assert.equal(await onBoard(), false, 'a hidden date is off the board');
+  assert.ok(!JSON.stringify(await get('/courses/test-course?lang=ru')).includes(session.id), 'and off the course page');
+  await ok(manager.c.put(`/admin/r/sessions/${session.id}`, { hidden: 'yes' }), 422);
+  await ok(manager.c.put(`/admin/r/sessions/${session.id}`, { hidden: false }));
+  assert.ok(await onBoard());
+
+  // an office takes its dates with it
+  await ok(editor.c.put('/admin/r/offices/almaty', { hidden: true }));
+  assert.ok(!(await site()).offices.some((o) => o.id === 'almaty'));
+  assert.equal(await onBoard(), false, 'dates in a hidden office are hidden too');
+  await ok(editor.c.put('/admin/r/offices/almaty', { hidden: false }));
+  assert.ok(await onBoard());
+
+  // a subject area: the filter goes, its courses stay without it
+  const dir = (await site()).directions[0].id;
+  await ok(editor.c.put(`/admin/r/courses/${course.id}`, { direction_id: dir }));
+  await ok(editor.c.put(`/admin/r/directions/${dir}`, { hidden: true }));
+  assert.ok(!(await site()).directions.some((d) => d.id === dir));
+  assert.equal((await get('/courses?lang=ru')).find((c) => c.slug === 'test-course').direction_id, null, 'a course in a hidden subject area shows without it');
+  assert.equal((await get('/courses/test-course?lang=ru')).direction, null);
+  await ok(editor.c.put(`/admin/r/directions/${dir}`, { hidden: false }));
+  assert.equal((await get('/courses/test-course?lang=ru')).direction.id, dir);
+
+  // a category takes its courses with it
+  const cat = (await ok(editor.c.get('/admin/r/categories'))).find((c) => c.vendor_id === 'cisco');
+  await ok(editor.c.put(`/admin/r/courses/${course.id}`, { category_id: cat.id }));
+  await ok(editor.c.put(`/admin/r/categories/${cat.id}`, { hidden: true }));
+  assert.equal(await inCatalog(), false);
+  assert.equal((await fetch(`${API}/courses/test-course`)).status, 404);
+  assert.ok(!(await site()).vendors.find((v) => v.id === 'cisco').categories.some((c) => c.id === cat.id));
+  await ok(editor.c.put(`/admin/r/categories/${cat.id}`, { hidden: false }));
+  assert.ok(await inCatalog());
+
+  // a vendor takes its tab, its courses and their dates
+  await ok(editor.c.put('/admin/r/vendors/cisco', { hidden: true }));
+  assert.ok(!(await site()).vendors.some((v) => v.id === 'cisco'));
+  assert.equal(await inCatalog(), false);
+  assert.equal((await fetch(`${API}/courses/test-course`)).status, 404);
+  assert.equal(await onBoard(), false);
+  assert.ok(!JSON.stringify(await get('/sitemap')).includes('"test-course"'));
+  assert.ok((await ok(editor.c.get('/admin/r/courses'))).some((c) => c.id === course.id), 'nothing is deleted: the panel still has it');
+  const feed = await ok(owner.get('/admin/feed'));
+  assert.ok(feed.items.some((i) => i.kind === 'site' && i.body.startsWith('Скрыто с сайта: вендор')), 'the feed names the switch');
+  await ok(editor.c.put('/admin/r/vendors/cisco', { hidden: false }));
+  assert.ok(await inCatalog()); assert.ok(await onBoard());
+  assert.ok((await ok(owner.get('/admin/feed'))).items.some((i) => i.body.startsWith('Показано на сайте: вендор')));
+  await ok(editor.c.put(`/admin/r/courses/${course.id}`, { category_id: null, direction_id: null }));
+});
+
 test('news and pages: drafts stay private, addresses are checked', async () => {
   const { editor } = ctx;
   const news = await ok(editor.c.post('/admin/r/news', {
@@ -311,8 +380,11 @@ test('catalog structure, offices, reviews, redirects', async () => {
   await ok(editor.c.put('/admin/r/offices/almaty', { telegram: 'javascript:alert(1)' }), 422);
   await ok(editor.c.put('/admin/r/offices/almaty', { phone_cc: '+7' }), 422);
   await ok(editor.c.put('/admin/r/offices/almaty', { tz: 'Nowhere' }), 422);
-  const office = await ok(editor.c.put('/admin/r/offices/almaty', { phone: '+7 727 000 00 00' }));
-  assert.equal(office.phone, '+7 727 000 00 00');
+  const office = await ok(editor.c.put('/admin/r/offices/almaty', { phone: '+7 727 000 00 00', phone2: '+7 701 000 00 00', note: { ru: 'Совместно с партнёром', en: 'With a partner' } }));
+  assert.equal(office.phone, '+7 727 000 00 00'); assert.equal(office.phone2, '+7 701 000 00 00');
+  const pubOffice = (await (await fetch(`${API}/site?lang=en`)).json()).offices.find((o) => o.id === 'almaty');
+  assert.equal(pubOffice.note, 'With a partner'); assert.equal(pubOffice.phone2, '+7 701 000 00 00');
+  await ok(editor.c.put('/admin/r/offices/almaty', { phone2: '', note: { ru: '' } }));
 
   await ok(editor.c.post('/admin/r/reviews', { name: 'Алишер', body: { ru: 'Отлично' }, photo: 'http://x/y.jpg' }), 422);
   const review = await ok(editor.c.post('/admin/r/reviews', { name: 'Алишер', body: { ru: 'Отлично', en: 'Great' }, position: 99 }));
@@ -359,6 +431,41 @@ test('settings: design is normalised, texts are merged, the site shows them', as
   await ok(editor.c.put('/admin/settings/design', { accent: 'green', sections: [] }));
 });
 
+test('settings: the footer, interface texts and hero badges', async () => {
+  const { editor, manager } = ctx;
+  await ok(manager.c.put('/admin/settings/footer', { links: [] }), 403);
+  // only safe links: https, our own pages, mail and phone
+  for (const url of ['javascript:alert(1)', '//evil.example', 'http://plain.example', 'https://a.example/"onmouseover="x'])
+    await ok(editor.c.put('/admin/settings/footer', { links: [{ label: { ru: 'X' }, url, col: 'contact' }] }), 422);
+  await ok(editor.c.put('/admin/settings/footer', { links: [{ label: { ru: ' ' }, url: 'https://t.me/gtc' }] }), 422);
+  const f = await ok(editor.c.put('/admin/settings/footer', {
+    blurb: { ru: 'Учебный центр', en: 'A training centre' },
+    links: [{ label: { ru: 'Телеграм', en: 'Telegram' }, url: 'https://t.me/gtc', col: 'contact' }, { label: { ru: 'Политика' }, url: '/privacy', col: 'odd' }],
+    hide: ['exams', 'nonsense'],
+  }));
+  assert.equal(f.links[1].col, 'center'); assert.deepEqual(f.hide, ['exams']);
+  let site = await (await fetch(`${API}/site?lang=en`)).json();
+  assert.equal(site.settings.footer.blurb, 'A training centre'); assert.equal(site.settings.footer.links[0].label, 'Telegram');
+  assert.equal(site.settings.footer.links[1].label, 'Политика', 'an untranslated label falls back to Russian');
+  // removing a link removes it: the footer is replaced, not merged
+  assert.equal((await ok(editor.c.put('/admin/settings/footer', { links: [] }))).links.length, 0);
+
+  await ok(editor.c.put('/admin/settings/dict', { ru: { 'nav.apply': 5 } }), 422);
+  await ok(editor.c.put('/admin/settings/dict', { ru: { '../x': 'y' } }), 422);
+  const d = await ok(editor.c.put('/admin/settings/dict', { ru: { 'nav.courses': 'Обучение', 'footer.learn': '  ' }, en: { 'nav.courses': 'Training' } }));
+  assert.deepEqual(d.ru, { 'nav.courses': 'Обучение' }, 'a blank text means the standard one');
+  site = await (await fetch(`${API}/site?lang=en`)).json();
+  assert.equal(site.settings.dict.en['nav.courses'], 'Training'); assert.equal(site.settings.dict.ru['nav.courses'], 'Обучение', 'both languages reach the site');
+  assert.deepEqual((await ok(editor.c.put('/admin/settings/dict', { ru: {}, en: {} }))).ru, {}, 'an emptied map stays empty');
+
+  await ok(editor.c.put('/admin/settings/texts', { badges: { trained: { value: 'lots' } } }), 422);
+  await ok(editor.c.put('/admin/settings/texts', { badges: { trained: { value: 12000, label: { ru: 'выпускников' } }, vue: { on: false } } }));
+  site = await (await fetch(`${API}/site?lang=ru`)).json();
+  assert.equal(site.settings.texts.badges.trained.value, 12000); assert.equal(site.settings.texts.badges.trained.label, 'выпускников');
+  await ok(editor.c.put('/admin/settings/texts', { badges: {} }));
+  await ok(editor.c.put('/admin/settings/footer', { links: [], hide: [] }));
+});
+
 test('media: upload, resize, use, protect, delete', async () => {
   const { editor, course } = ctx;
   const form = new FormData();
@@ -395,6 +502,11 @@ test('media: upload, resize, use, protect, delete', async () => {
 test('live preview drafts', async () => {
   const { editor } = ctx;
   await ok(editor.c.put('/admin/preview', { kind: 'nope', data: {} }), 422);
+  // the footer and the interface texts have drafts too; the interface texts keep both languages
+  await ok(editor.c.put('/admin/preview', { kind: 'footer', data: { blurb: { ru: 'Черновик подвала' } } }));
+  const dk = await ok(editor.c.put('/admin/preview', { kind: 'dict', data: { v: 1, ru: { 'nav.courses': 'Обучение' }, en: { 'nav.courses': 'Training' } } }));
+  const dd = await (await fetch(`${API}/preview/${dk.key}?lang=en`)).json();
+  assert.equal(dd.data.ru['nav.courses'], 'Обучение'); assert.equal(dd.data.en['nav.courses'], 'Training');
   const a = await ok(editor.c.put('/admin/preview', { kind: 'texts', data: { h1: { ru: 'Черновик', en: 'Draft' } } }));
   const b = await ok(editor.c.put('/admin/preview', { kind: 'texts', data: { h1: { ru: 'Черновик 2', en: 'Draft 2' } } }));
   assert.equal(a.key, b.key, 'one draft per person and kind');
@@ -431,7 +543,12 @@ test('notifications: connect Telegram, add e-mail, send a test', async () => {
   await until('the test message in Telegram', () => tg.sent.length > before);
   await until('the test e-mail', () => mails.length === 1);
   assert.deepEqual(mails[0].to, ['sales@gtc.test']);
-  assert.match(mails[0].body, /Subject: =\?utf-8\?/i);
+  if (GRAPH) {
+    assert.equal(mails[0].via, 'graph', 'Microsoft 365 is used instead of the mail server');
+    assert.equal(mails[0].from, 'site@gtc.test'); assert.equal(mails[0].auth, 'Bearer graph-token');
+    assert.match(mails[0].subject, /^Тестовое уведомление/); assert.match(mails[0].body, /Так будут приходить новые заявки/);
+    assert.deepEqual(graphLogins, [{ grant_type: 'client_credentials', client_id: 'client-1', client_secret: 'graph-secret', scope: 'https://graph.microsoft.com/.default' }]);
+  } else assert.match(mails[0].body, /Subject: =\?utf-8\?/i);
 });
 
 test('applications: from the form to «Записан», with history and notifications', async () => {
@@ -444,6 +561,10 @@ test('applications: from the form to «Записан», with history and notifi
   assert.equal((await send(form)).status, 200, 'a double click is answered ok');
   await until('the application in Telegram', () => tg.sent.length > tgBefore);
   await until('the application by e-mail', () => mails.length > mailBefore);
+  if (GRAPH) {
+    assert.match(mails.at(-1).subject, /^Новая заявка: Фируза Рахимова/); assert.match(mails.at(-1).body, /Фируза Рахимова/);
+    assert.equal(graphLogins.length, 1, 'the token is reused');
+  }
   const msg = tg.sent.at(-1);
   assert.equal(msg.chat_id, 555); assert.match(msg.text, /Новая заявка № \d+/); assert.match(msg.text, /&lt;на компанию&gt;/, 'visitor text is escaped');
   assert.match(msg.text, /\/admin\/leads\?id=\d+/);
@@ -548,6 +669,10 @@ try {
     SITE_URL: ORIGIN, WEB_URL: `http://127.0.0.1:${fakePort}`, REVALIDATE_SECRET: SECRET, TRUST_PROXY: 'false',
     TELEGRAM_BOT_TOKEN: 'test-token', TELEGRAM_API_URL: `http://127.0.0.1:${fakePort}`, TELEGRAM_CHAT_IDS: '',
     SMTP_URL: `smtp://127.0.0.1:${smtpPort}`, SMTP_FROM: 'GTC <site@gtc.test>', RUST_LOG: process.env.RUST_LOG ?? 'gtc_api=warn',
+    ...(GRAPH && {
+      MS_TENANT_ID: 'tenant-1', MS_CLIENT_ID: 'client-1', MS_CLIENT_SECRET: 'graph-secret', MS_SENDER: 'site@gtc.test',
+      MS_LOGIN_URL: `http://127.0.0.1:${fakePort}`, MS_GRAPH_URL: `http://127.0.0.1:${fakePort}`,
+    }),
   };
   const cli = (...args) => execFileSync(BIN, args, { env, cwd: path.join(root, 'api'), stdio: ['ignore', 'pipe', 'inherit'] }).toString();
   cli('seed');

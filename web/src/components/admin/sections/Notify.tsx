@@ -193,7 +193,7 @@ function Screen({ settings, status, sample }: { settings: Settings; status: Stat
             <button className="btn btn-secondary" type="submit">Добавить</button>
           </form>
           {mailError ? <p className="err" role="alert">{mailError}</p> : null}
-          {status && !status.email ? <p className="note warn"><Icon name="lock" /><span>Отправка почты не настроена на сервере (переменная SMTP_URL), поэтому письма пока не уходят. Адреса можно добавить заранее — письма пойдут, как только сервер настроят.</span></p> : null}
+          {status && !status.email ? <p className="note warn"><Icon name="lock" /><span>Отправка почты не настроена на сервере (Microsoft 365 или почтовый сервер), поэтому письма пока не уходят. Адреса можно добавить заранее — письма пойдут, как только сервер настроят.</span></p> : null}
         </section>
       </div>
 

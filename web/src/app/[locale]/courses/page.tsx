@@ -15,7 +15,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const [site, courses] = await Promise.all([getSite(locale), getCourses(locale)]), d = getDict(locale), seo = site.settings.seo.pages.courses;
+  const [site, courses] = await Promise.all([getSite(locale), getCourses(locale)]), d = getDict(locale, site), seo = site.settings.seo.pages.courses;
   return pageMeta(locale, '/courses', {
     title: seo?.title || `${d.catalog.title} — ${d.meta.siteName}`,
     description: seo?.description || `${count(locale, courses.length, d.plural.course)}: ${site.vendors.map(v => v.name).join(', ')}.`,
@@ -27,7 +27,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const [site, courses, q] = await Promise.all([getSite(locale), getCourses(locale), searchParams]);
-  const d = getDict(locale), vendor = site.vendors.find(v => v.id === one(q.v));
+  const d = getDict(locale, site), vendor = site.vendors.find(v => v.id === one(q.v));
   // Filters arrive in the address, so a filtered catalog opens exactly as it was shared
   const initial: CatalogState = {
     ...CATALOG_DEFAULT,

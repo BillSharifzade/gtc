@@ -9,6 +9,7 @@
 mod admin;
 mod config;
 mod error;
+mod graph;
 mod i18n;
 mod leads;
 mod notify;
@@ -47,6 +48,8 @@ pub struct AppState {
     pub http: reqwest::Client,
     /// The Telegram bot's @name, known once the bot has answered.
     pub bot_name: Arc<tokio::sync::RwLock<Option<String>>>,
+    /// The Microsoft 365 access token for sending e-mail, reused until it expires.
+    pub graph_token: Arc<graph::TokenCache>,
 }
 
 #[tokio::main]
@@ -102,6 +105,11 @@ async fn serve(db: PgPool, cfg: Config) -> Result<()> {
     if cfg.telegram_token.is_none() {
         tracing::warn!("TELEGRAM_BOT_TOKEN is not set: Telegram notifications are off");
     }
+    match (&cfg.graph, &cfg.smtp_url) {
+        (Some(g), _) => tracing::info!(sender = %g.sender, "e-mail goes through Microsoft 365"),
+        (None, Some(_)) => tracing::info!("e-mail goes through the SMTP server"),
+        (None, None) => tracing::warn!("no mail is set up (MS_* or SMTP_URL): e-mail notifications are off"),
+    }
     if cfg.revalidate_secret.is_none() {
         tracing::warn!("REVALIDATE_SECRET is not set: saved changes reach the site only when its cache expires");
     }
@@ -114,6 +122,7 @@ async fn serve(db: PgPool, cfg: Config) -> Result<()> {
         login_limit: Arc::new(ratelimit::Limiter::new(10, Duration::from_secs(600))),
         http: reqwest::Client::builder().timeout(Duration::from_secs(10)).build()?,
         bot_name: Arc::default(),
+        graph_token: Arc::default(),
         cfg: Arc::new(cfg),
     };
     tokio::spawn(telegram::poll(state.clone()));

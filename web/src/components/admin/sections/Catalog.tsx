@@ -5,9 +5,10 @@ import { useState } from 'react';
 import { VendorLogo, hasLogo } from '@/components/Icon';
 import { ApiFail, del, errorText, post, put } from '@/lib/admin/api';
 import { count, isSlug, ru, same, slugify } from '@/lib/admin/fmt';
-import { refresh, useLoad } from '@/lib/admin/store';
+import { refresh, remember, useLoad } from '@/lib/admin/store';
 import type { Category, Course, Direction, Loc, Settings, Vendor, VendorFilters } from '@/lib/admin/types';
 import type { SectionProps } from '../Admin';
+import { Shown, useShown } from '../Shown';
 import { go, useDirty } from '../nav';
 import { Empty, Field, Icon, LangSwitch, LoadState, LocField, Modal, PageHead, SaveBar, SelectField, SureButton, SwitchRow, TextField, fail, toast, useLang, type Option } from '../ui';
 
@@ -42,7 +43,7 @@ export async function saveOrder(res: string, order: string[], rows: { id: string
 
 // ---------- filters and categories ----------
 type AllFilters = Omit<VendorFilters, 'cat'>;
-type CatDraft = { key: string; id: string; name: Loc }; // id '' — not on the site yet
+type CatDraft = { key: string; id: string; name: Loc; hidden: boolean }; // id '' — not on the site yet
 type VendorDraft = { filters: VendorFilters; cats: CatDraft[] };
 /** Only what was touched: everything else is shown as it is saved. */
 type Draft = { all?: AllFilters; vendors: Record<string, VendorDraft> };
@@ -64,7 +65,7 @@ const F_GROUPS: [keyof AllFilters, string, string][] = [
 // Every key present, so a set saved before a filter existed compares equal to its draft
 const allOf = (f: Partial<AllFilters> | undefined): AllFilters => ({ dir: !!f?.dir, lvl: !!f?.lvl, len: !!f?.len, ex: !!f?.ex, dated: !!f?.dated });
 const filtersOf = (f: Partial<VendorFilters> | undefined): VendorFilters => ({ cat: !!f?.cat, ...allOf(f) });
-const flat = (d: VendorDraft) => JSON.stringify([d.filters, d.cats.map(c => [c.id, c.name.ru, c.name.en ?? ''])]);
+const flat = (d: VendorDraft) => JSON.stringify([d.filters, d.cats.map(c => [c.id, c.name.ru, c.name.en ?? '', c.hidden])]);
 
 /** The name of a category in the language being edited, as a bare input for a row of the list. */
 function LocInput({ value, onChange, label, invalid, fresh }: { value: Loc; onChange: (v: Loc) => void; label: string; invalid?: boolean; fresh?: boolean }) {
@@ -245,10 +246,22 @@ function Editor({ v, vendors, categories, courses, directions, saved, reload }: 
   // undefined: closed; null: a new one; a row: editing it
   const [vendorForm, setVendorForm] = useState<Vendor | null | undefined>(undefined);
   const [dirForm, setDirForm] = useState<Direction | null | undefined>(undefined);
+  // Vendors and subject areas are shown or hidden at once, outside the draft: the switch saves itself
+  const shown = useShown();
+  const showVendor = (x: Vendor, on: boolean) => shown.run(`v:${x.id}`, on, async () => {
+    const saved = await put<Vendor>(`/r/vendors/${x.id}`, { hidden: !on });
+    remember('/r/vendors', vendors.map(y => (y.id === saved.id ? saved : y)));
+    refresh('/r/courses', '/dashboard', '/feed');
+  }, on ? `${ru(x.name)} снова на сайте` : `${ru(x.name)} скрыт с сайта вместе с курсами — их можно вернуть тем же переключателем`);
+  const showDirection = (x: Direction, on: boolean) => shown.run(`d:${x.id}`, on, async () => {
+    const saved = await put<Direction>(`/r/directions/${x.id}`, { hidden: !on });
+    remember('/r/directions', directions.map(y => (y.id === saved.id ? saved : y)));
+    refresh('/dashboard', '/feed');
+  }, on ? 'Направление снова на сайте' : 'Направление скрыто: курсы остались на сайте, но без него');
 
   const fv = vendors.some(x => x.id === v) ? v : (vendors[0]?.id ?? ''), vendor = vendors.find(x => x.id === fv);
   const savedAll = allOf(saved);
-  const savedOf = (x: Vendor): VendorDraft => ({ filters: filtersOf(x.filters), cats: categories.filter(c => c.vendor_id === x.id).map(c => ({ key: c.id, id: c.id, name: c.name })) });
+  const savedOf = (x: Vendor): VendorDraft => ({ filters: filtersOf(x.filters), cats: categories.filter(c => c.vendor_id === x.id).map(c => ({ key: c.id, id: c.id, name: c.name, hidden: !!c.hidden })) });
   const viewOf = (x: Vendor): VendorDraft => draft.vendors[x.id] ?? savedOf(x);
   const all = draft.all ?? savedAll;
   const dirty = (!!draft.all && !same(draft.all, savedAll)) || vendors.some(x => draft.vendors[x.id] && flat(draft.vendors[x.id]) !== flat(savedOf(x)));
@@ -261,7 +274,7 @@ function Editor({ v, vendors, categories, courses, directions, saved, reload }: 
   const addCat = (x: Vendor) => {
     const key = `new-${seq}`;
     setSeq(seq + 1); setFresh(key); setLang('ru');
-    edit(x, d => ({ ...d, cats: [...d.cats, { key, id: '', name: { ru: 'Новая категория' } }] }));
+    edit(x, d => ({ ...d, cats: [...d.cats, { key, id: '', name: { ru: 'Новая категория' }, hidden: false }] }));
   };
   const moveCat = (x: Vendor, i: number, by: number) => edit(x, d => {
     const cats = [...d.cats], j = i + by;
@@ -297,11 +310,11 @@ function Editor({ v, vendors, categories, courses, directions, saved, reload }: 
           const name = tidyLoc(c.name), old = categories.find(k => k.id === c.id);
           if (!c.id) {
             const id = freeId(`${x.id}-${slugify(name.ru) || 'cat'}`, taken, `${x.id}-cat`);
-            await post('/r/categories', { id, vendor_id: x.id, position: i, name });
+            await post('/r/categories', { id, vendor_id: x.id, position: i, name, hidden: c.hidden });
             taken.add(id);
             c.id = id;
-          } else if (!old || old.position !== i || !same(tidyLoc(old.name), name)) {
-            await put(`/r/categories/${c.id}`, { position: i, name });
+          } else if (!old || old.position !== i || !same(tidyLoc(old.name), name) || !!old.hidden !== c.hidden) {
+            await put(`/r/categories/${c.id}`, { position: i, name, hidden: c.hidden });
           }
         }
       }
@@ -346,14 +359,15 @@ function Editor({ v, vendors, categories, courses, directions, saved, reload }: 
             <>
               <div className="vpick" role="group" aria-label="Вендор">
                 {vendors.map(x => (
-                  <button key={x.id} type="button" className="vtab" aria-pressed={x.id === fv} onClick={() => go(`/admin/filters?v=${x.id}`, { replace: true })}>
+                  <button key={x.id} type="button" className={x.hidden ? 'vtab is-off' : 'vtab'} aria-pressed={x.id === fv} onClick={() => go(`/admin/filters?v=${x.id}`, { replace: true })}>
                     <VendorLogo id={x.id} text={ru(x.name)} /><span className="vtab__n">{count(viewOf(x).cats.length, CATS)}</span>
                   </button>
                 ))}
               </div>
               <div className="vrow" style={{ flexWrap: 'wrap' }}>
-                <span><b>{name}</b><small>{KIND[vendor.kind]} · {count(inVendor.length, COURSES)} · {onSite ? `в каталоге: /courses?v=${vendor.id}` : 'на сайте появится с первым опубликованным курсом'}</small></span>
+                <span><b>{name}</b><small>{KIND[vendor.kind]} · {count(inVendor.length, COURSES)} · {vendor.hidden ? 'скрыт с сайта вместе с курсами' : onSite ? `в каталоге: /courses?v=${vendor.id}` : 'на сайте появится с первым опубликованным курсом'}</small></span>
                 <span className="cacts">
+                  <Shown on={shown.on(`v:${vendor.id}`, !vendor.hidden)} busy={shown.busy(`v:${vendor.id}`)} onChange={on => void showVendor(vendor, on)} label={`Показывать вендора ${name} на сайте`} off="Скрыт" note={vendor.hidden ? 'и все его курсы' : ''} />
                   <button type="button" className="btn btn-secondary btn-sm" onClick={() => setVendorForm(vendor)}><Icon name="edit" /> Изменить вендора</button>
                   <button type="button" className="btn btn-secondary btn-sm" onClick={() => setVendorForm(null)}><Icon name="plus" /> Добавить вендора</button>
                 </span>
@@ -362,9 +376,14 @@ function Editor({ v, vendors, categories, courses, directions, saved, reload }: 
                 <span className="flabel">Категории {name}</span>
                 <div className="catrows">
                   {V.cats.length ? V.cats.map((c, i) => (
-                    <div className="catrow" key={c.key}>
+                    <div className={c.hidden ? 'catrow is-off' : 'catrow'} key={c.key}>
                       <LocInput label={`Категория ${i + 1}`} value={c.name} invalid={problem?.key === c.key} fresh={fresh === c.key} onChange={n => edit(vendor, d => ({ ...d, cats: d.cats.map(k => (k.key === c.key ? { ...k, name: n } : k)) }))} />
-                      <span className="n">{c.id ? count(inVendor.filter(k => k.category_id === c.id).length, COURSES) : 'новая'}</span>
+                      <span className="n">{c.hidden ? 'скрыта · ' : ''}{c.id ? count(inVendor.filter(k => k.category_id === c.id).length, COURSES) : 'новая'}</span>
+                      <button
+                        type="button" className="btn btn-ghost btn-icon" aria-pressed={c.hidden} title={c.hidden ? 'Скрыта — показать на сайте' : 'Скрыть с сайта'}
+                        aria-label={c.hidden ? `Показать категорию ${ru(c.name)} на сайте` : `Скрыть категорию ${ru(c.name)} с сайта`}
+                        onClick={() => edit(vendor, d => ({ ...d, cats: d.cats.map(k => (k.key === c.key ? { ...k, hidden: !k.hidden } : k)) }))}
+                      ><Icon name={c.hidden ? 'eye-off' : 'eye'} /></button>
                       <button type="button" className="btn btn-ghost btn-icon" aria-label="Выше" disabled={!i} onClick={() => moveCat(vendor, i, -1)}><Icon name="chev-up" /></button>
                       <button type="button" className="btn btn-ghost btn-icon" aria-label="Ниже" disabled={i === V.cats.length - 1} onClick={() => moveCat(vendor, i, 1)}><Icon name="chev-down" /></button>
                       {/* A category that is on the site asks once more; one that was only just added goes at once */}
@@ -376,7 +395,7 @@ function Editor({ v, vendors, categories, courses, directions, saved, reload }: 
                 </div>
                 {problem && V.cats.some(c => c.key === problem.key) ? <p className="err" role="alert">{problem.text}</p> : null}
                 <button type="button" className="btn btn-secondary btn-sm" style={{ justifySelf: 'start' }} onClick={() => addCat(vendor)}><Icon name="plus" /> Добавить категорию</button>
-                <span className="hint">{none ? `Курсов без категории: ${none}. ` : ''}Категорию курса выбирают в его карточке в разделе «Курсы». Пустые категории посетитель не видит. Если категорию удалить, её курсы останутся на сайте без категории.</span>
+                <span className="hint">{none ? `Курсов без категории: ${none}. ` : ''}Категорию курса выбирают в его карточке в разделе «Курсы». Пустые категории посетитель не видит. Категория, скрытая кнопкой с глазом, пропадает с сайта вместе со своими курсами, пока её снова не покажут. Если категорию удалить, её курсы останутся на сайте без категории.</span>
               </div>
               <div className="field">
                 <span className="flabel">Фильтры на вкладке {name}</span>
@@ -394,9 +413,10 @@ function Editor({ v, vendors, categories, courses, directions, saved, reload }: 
           {directions.length ? (
             <div className="slots">
               {directions.map(d => (
-                <div className="chrow" key={d.id}>
+                <div className={d.hidden ? 'chrow is-off' : 'chrow'} key={d.id}>
                   <span className="feed__ic ok"><Icon name={d.icon} /></span>
-                  <span><b>{ru(d.name)}</b><small>{count(courses.filter(c => c.direction_id === d.id).length, COURSES)}</small></span>
+                  <span style={{ flex: 1, minWidth: 0 }}><b>{ru(d.name)}</b><small>{count(courses.filter(c => c.direction_id === d.id).length, COURSES)}</small></span>
+                  <Shown on={shown.on(`d:${d.id}`, !d.hidden)} busy={shown.busy(`d:${d.id}`)} onChange={on => void showDirection(d, on)} label={`Показывать направление ${ru(d.name)} на сайте`} />
                   <button type="button" className="btn btn-ghost btn-icon" aria-label={`Изменить направление ${ru(d.name)}`} title="Изменить" onClick={() => setDirForm(d)}><Icon name="edit" /></button>
                 </div>
               ))}

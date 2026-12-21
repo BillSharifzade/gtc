@@ -20,9 +20,13 @@ export type Office = {
   address: string;
   tz: string;
   phone: string;
+  /** A second number, shown under the first; may be empty. */
+  phone2?: string;
   phone_cc: string;
   telegram: string;
   whatsapp: string;
+  /** A short line under the address («совместно с …», hours); may be empty. */
+  note?: string;
 };
 
 export type SectionId = 'logos' | 'dirs' | 'steps' | 'corp' | 'news' | 'vue' | 'about' | 'cta' | 'contacts';
@@ -57,7 +61,25 @@ export type Texts = {
   ctaK: string; ctaH: string; ctaSub: string; ctaNote: string;
   team: { name: string; role: string; office_id: string; photo: string; telegram: string }[];
   contactsK: string; contactsH: string; email: string;
+  /** The badges beside the first screen's heading. Missing parts take the interface texts. */
+  badges?: {
+    auth?: { on?: boolean; title?: string; sub?: string };
+    trained?: { on?: boolean; value?: number; suffix?: string; label?: string };
+    vue?: { on?: boolean; title?: string; sub?: string };
+  };
 };
+/** Where an extra footer link goes: «Обучение», «Центр» or «Связаться». */
+export type FooterColumn = 'learn' | 'center' | 'contact';
+/** Standard footer links that can be hidden in the admin panel. */
+export type FooterStandard = 'catalog' | 'schedule' | 'exams' | 'corporate' | 'about' | 'news' | 'reviews' | 'offices' | 'email' | 'phones';
+export type FooterSettings = {
+  blurb?: string;
+  copyright?: string;
+  links?: { label: string; url: string; col: FooterColumn }[];
+  hide?: FooterStandard[];
+};
+/** Interface texts replaced in the admin panel, by language: «nav.apply» → text. Both languages come to every site. */
+export type DictOverrides = { v?: number; ru?: Record<string, string>; en?: Record<string, string> };
 export type SeoPage = { title: string; description: string; index: boolean };
 export type Settings = {
   design: Design;
@@ -65,6 +87,8 @@ export type Settings = {
   catalog: { filters: FilterGroups };
   slots: Record<string, string>;
   seo: { pages: Record<string, SeoPage>; ga: string; ym: string; webvisor: boolean; gsc: string; ywm: string; goals: Record<string, boolean> };
+  footer?: FooterSettings;
+  dict?: DictOverrides;
 };
 export type Site = {
   vendors: Vendor[];

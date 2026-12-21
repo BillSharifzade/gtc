@@ -129,7 +129,7 @@ pub async fn create(
     // What the application is about
     let course: Option<(Uuid, String, String)> = match input.course.as_deref().filter(|s| !s.is_empty()) {
         Some(slug) => {
-            sqlx::query_as("select id, coalesce(title->>'ru', ''), code from courses where slug = $1 and published")
+            sqlx::query_as("select c.id, coalesce(c.title->>'ru', ''), c.code from courses c where c.slug = $1 and course_public(c)")
                 .bind(slug)
                 .fetch_optional(&st.db)
                 .await?
@@ -141,7 +141,7 @@ pub async fn create(
         (Some(sid), Some(cid)) => {
             sqlx::query_as(
                 "select s.id, s.starts_on, (select o.city->>'ru' from offices o where o.id = s.office_id)
-                 from course_sessions s where s.id = $1 and s.course_id = $2 and s.starts_on >= (now() at time zone $3)::date",
+                 from course_sessions s where s.id = $1 and s.course_id = $2 and s.starts_on >= (now() at time zone $3)::date and session_public(s)",
             )
             .bind(sid)
             .bind(cid)

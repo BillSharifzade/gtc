@@ -3,7 +3,7 @@
 import type { HomeData } from '@/components/Home';
 import { todayISO } from './format';
 import { getDict } from './i18n';
-import type { BoardSession, Course, CourseCard, Design, Locale, NewsCard, NewsItem, Page, Review, Site, Texts } from './types';
+import type { BoardSession, Course, CourseCard, Design, DictOverrides, FooterSettings, Locale, NewsCard, NewsItem, Page, Review, Site, Texts } from './types';
 
 const API = process.env.API_URL || 'http://localhost:8080';
 const REVALIDATE = 60;
@@ -53,13 +53,15 @@ export async function loadHome(locale: Locale, site: Site): Promise<HomeData> {
   const [sessions, schedule, courses, reviews, news] = await Promise.all([
     getSessions(locale, 'home'), getSessions(locale, 'schedule'), getCourses(locale), getReviews(locale), getNews(locale),
   ]);
-  return { site, d: getDict(locale), locale, today: todayISO(), sessions, scheduleTotal: schedule.length, courses, reviews, news };
+  return { site, d: getDict(locale, site), locale, today: todayISO(), sessions, scheduleTotal: schedule.length, courses, reviews, news };
 }
 
 /** An unsaved draft from the admin panel's live preview (never cached). `null` when the key is unknown or a day old. */
 export type Draft =
   | { kind: 'design'; data: Design }
   | { kind: 'texts'; data: Texts }
+  | { kind: 'footer'; data: FooterSettings }
+  | { kind: 'dict'; data: DictOverrides }
   | { kind: 'page'; data: Partial<Page> }
   | { kind: 'news'; data: Partial<NewsItem> }
   | { kind: 'course'; data: Record<string, unknown> };
@@ -68,12 +70,15 @@ export async function getDraft(locale: Locale, key: string): Promise<Draft | nul
   const res = await fetch(`${API}/api/v1/preview/${key}?lang=${locale}`, { cache: 'no-store' });
   return res.ok ? ((await res.json()) as Draft) : null;
 }
-/** The saved site settings with a design or texts draft laid over them, plus the draft itself. */
+/** The saved site settings with a design, texts, footer or interface-texts draft laid over them, plus the draft itself. */
 export async function draftSite(locale: Locale, key: string): Promise<{ site: Site; draft: Draft } | null> {
   const [site, draft] = await Promise.all([getSite(locale), getDraft(locale, key)]);
   if (!draft) return null;
   const settings = { ...site.settings };
   if (draft.kind === 'design') settings.design = { ...settings.design, ...draft.data };
   if (draft.kind === 'texts') settings.texts = { ...settings.texts, ...draft.data };
+  if (draft.kind === 'footer') settings.footer = { ...settings.footer, ...draft.data };
+  // The draft carries both languages (its "v" keeps the API from reducing it); this page needs its own
+  if (draft.kind === 'dict') settings.dict = { [locale]: draft.data[locale] ?? {} };
   return { site: { ...site, settings }, draft };
 }
